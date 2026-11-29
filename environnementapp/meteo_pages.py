@@ -4,7 +4,6 @@ from django.conf import settings
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 
-from .meteo_permissions import meteo_admin_page_requis
 from .models import Environnement
 
 
@@ -22,7 +21,6 @@ def _api_urls(namespace):
     }
 
 
-@meteo_admin_page_requis
 def bo_meteo_liste(request):
     return render(
         request,
@@ -39,7 +37,6 @@ def bo_meteo_liste(request):
     )
 
 
-@meteo_admin_page_requis
 def bo_meteo_detail(request, pk):
     zone = get_object_or_404(Environnement, pk=pk)
     return render(
