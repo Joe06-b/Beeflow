@@ -4,7 +4,8 @@
 {% block title %}BeeFlow | Mon espace{% endblock %}
 {% block body_class %}page-espace{% endblock %}
 {% block body_attrs %}data-honeycomb="strong"{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/espace.css' %}?v=9">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/espace.css' %}?v=9">{% endblock %}
 
 {% block content %}
 <section class="espace">
@@ -14,7 +15,7 @@
         <p class="espace-hello">Bonjour {{ request.user.username|default:"apiculteur" }},</p>
         <h1>Par quelle face de la ruche commençons-nous ?</h1>
         <p class="espace-lead">Faites tourner la ruche en la glissant ou avec les flèches du clavier,
-           puis cliquez sur la face de devant pour ouvrir le module.</p>
+            puis cliquez sur la face de devant pour ouvrir le module.</p>
 
         <nav class="espace-list" aria-label="Modules">
             <button type="button" data-face="0">{% include "includes/icon.html" with i="hive" %}<span>Gestion des ruches</span></button>
@@ -28,8 +29,8 @@
 
     <!-- Scène 3D : prisme hexagonal = la ruche, une face par module -->
     <div class="hive-zone">
-        <div class="hive-stage" id="hiveStage" tabindex="0" role="group"
-             aria-roledescription="carrousel 3D" aria-label="Ruche des modules. Flèches gauche et droite pour tourner, Entrée pour ouvrir.">
+        <div class="hive-stage" id="hiveStage" tabindex="0" role="group" aria-roledescription="carrousel 3D"
+            aria-label="Ruche des modules. Flèches gauche et droite pour tourner, Entrée pour ouvrir.">
             <div class="hive" id="hive">
                 <div class="hive-cap hive-cap-top"><img src="{% static 'img/logo.svg' %}" alt=""></div>
                 <div class="hive-cap hive-cap-bottom"></div>
@@ -39,17 +40,18 @@
                     <p>Reines, populations, emplacements et état de chaque ruche.</p>
                     <span class="face-foot">Ouvrir mes ruches {% include "includes/icon.html" with i="arrow-right" %}</span>
                 </a>
-                <a class="face" href="#" data-soon data-title="Environnement">
+                <a class="face face-live" href="{% url 'environnement:liste' %}">
                     <span class="face-chip">{% include "includes/icon.html" with i="leaf" %}</span>
                     <h3>Environnement</h3>
                     <p>Flore mellifère, météo et conditions autour du rucher.</p>
-                    <span class="face-foot is-soon">Bientôt disponible</span>
+                    <span class="face-foot">Ouvrir le module {% include "includes/icon.html" with i="arrow-right" %}</span>
                 </a>
                 <a class="face face-live" href="{% url 'suivi_sanitaire:liste' %}">
                     <span class="face-chip">{% include "includes/icon.html" with i="sanitaire" %}</span>
                     <h3>Suivi sanitaire</h3>
                     <p>Contrôles, maladies, traitements et prochains rendez-vous.</p>
-                    <span class="face-status" id="faceSanitaire" data-url="{% url 'suivi_sanitaire:alertes_compte' %}"></span>
+                    <span class="face-status" id="faceSanitaire"
+                        data-url="{% url 'suivi_sanitaire:alertes_compte' %}"></span>
                     <span class="face-foot">Ouvrir le module {% include "includes/icon.html" with i="arrow-right" %}</span>
                 </a>
                 <a class="face face-live" href="{% url 'produits_front:liste' %}">
@@ -58,7 +60,7 @@
                     <p>Produits apicoles : stock, prix, états et codes-barres.</p>
                     <span class="face-foot">Ouvrir le module {% include "includes/icon.html" with i="arrow-right" %}</span>
                 </a>
-                 {# STOCK : face activée #}
+                {# STOCK : face activée #}
                 <a class="face face-live" href="{% url 'stocks:liste' %}">
                     <span class="face-chip">{% include "includes/icon.html" with i="box" %}</span>
                     <h3>Gestion du stock</h3>
@@ -87,4 +89,5 @@
 </section>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/hub.js' %}?v=9"></script>{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/hub.js' %}?v=9"></script>{% endblock %}
