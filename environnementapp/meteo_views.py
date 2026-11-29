@@ -6,7 +6,6 @@ from django.core.cache import cache
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
-from .meteo_permissions import meteo_admin_api_requis
 from .meteo_service import (
     ApiMeteoIndisponible,
     CoordonneesInvalides,
@@ -168,7 +167,6 @@ def api_actualiser_meteo(request, pk):
     return _refresh(zone, request)
 
 
-@meteo_admin_api_requis
 @require_GET
 def bo_api_liste_zones(request):
     """Liste administrative incluant les coordonnées GPS."""
@@ -179,7 +177,6 @@ def bo_api_liste_zones(request):
     )
 
 
-@meteo_admin_api_requis
 @require_GET
 def bo_api_meteo_zone(request, pk):
     zone = _zone(pk)
@@ -188,7 +185,6 @@ def bo_api_meteo_zone(request, pk):
     return _weather_payload(zone, request)
 
 
-@meteo_admin_api_requis
 @require_POST
 def bo_api_actualiser_meteo(request, pk):
     zone = _zone(pk)

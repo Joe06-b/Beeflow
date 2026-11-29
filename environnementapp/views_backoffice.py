@@ -1,7 +1,7 @@
 
 """
 Vues du BACK OFFICE (administration) de la Gestion des Environnements.
-Protégées par @admin_requis.
+Accès libre : le contrôle d'accès sera ajouté lors de l'intégration avec UtilisateursApp.
 Recherche, filtres avancés, tri, pagination et export CSV.
 """
 
@@ -15,7 +15,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .decorators import admin_requis
 from .forms import (
     EnvironnementForm,
     RechercheEnvironnementForm,
@@ -54,7 +53,6 @@ def _filtres(request):
 # A. Liste des zones avec recherche, filtres et tri
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_liste(request):
     form, donnees = _filtres(request)
 
@@ -86,7 +84,6 @@ def bo_liste(request):
 # B. Ajouter une zone
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_ajouter(request):
     form = EnvironnementForm(
         request.POST if request.method == "POST" else None
@@ -123,7 +120,6 @@ def bo_ajouter(request):
 # C. Consulter une zone
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_detail(request, pk):
     zone = get_object_or_404(Environnement, pk=pk)
 
@@ -141,7 +137,6 @@ def bo_detail(request, pk):
 # D. Modifier une zone
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_modifier(request, pk):
     zone = get_object_or_404(Environnement, pk=pk)
 
@@ -179,7 +174,6 @@ def bo_modifier(request, pk):
 # E. Supprimer une zone (unitaire)
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_supprimer(request, pk):
     zone = get_object_or_404(Environnement, pk=pk)
 
@@ -206,7 +200,6 @@ def bo_supprimer(request, pk):
 # F. Supprimer plusieurs zones (sélection multiple)
 # ---------------------------------------------------------------------------
 
-@admin_requis
 @require_POST
 def bo_supprimer_selection(request):
     ids = [
@@ -248,7 +241,6 @@ def bo_supprimer_selection(request):
 # G. Statistiques environnementales
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_statistiques(request):
     form = StatistiquesEnvironnementForm(request.GET or None)
     valide = form.is_valid()
@@ -273,7 +265,6 @@ def bo_statistiques(request):
 # Toutes les lignes correspondant aux filtres actifs, sans pagination.
 # ---------------------------------------------------------------------------
 
-@admin_requis
 def bo_export_csv(request):
     form, donnees = _filtres(request)
 
