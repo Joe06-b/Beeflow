@@ -13,6 +13,7 @@ from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 from UtilisateursApp.mixins import ApiculteurRequisMixin
 
+from .capacite import calculer_capacite_occupation
 from .forms import RucheForm, RucheFrontForm
 from .models import ActionHistorique, EtatPredit, HistoriqueRuche, RaceAbeilles, Ruche, TypeRuche
 from .pdf_export import generer_pdf_ruches
@@ -292,6 +293,17 @@ class RucheFrontDetailView(DetailView):
     model = Ruche
     template_name = "ruches/catalogue_detail.html"
     context_object_name = "ruche"
+
+
+class RucheCapaciteView(ApiculteurRequisMixin, DetailView):
+    model = Ruche
+    template_name = "ruches/capacite.html"
+    context_object_name = "ruche"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["capacite"] = calculer_capacite_occupation(self.object)
+        return context
 
 
 class RucheFrontCreateView(ApiculteurRequisMixin, CreateView):

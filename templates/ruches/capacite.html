@@ -1,0 +1,94 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Capacité de {{ ruche.code_ruche }} | BeeFlow{% endblock %}
+{% block body_class %}page-ruches-front{% endblock %}
+{% block body_attrs %}data-honeycomb="soft"{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ruches_front.css' %}?v=20261130-1">{% endblock %}
+
+{% block content %}
+<main class="rf-page rf-capacity-page">
+  <nav class="breadcrumb rf-breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:liste' %}">Gestion des ruches</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:detail' ruche.pk %}">{{ ruche.code_ruche }}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Capacité</span>
+  </nav>
+
+  <section class="rf-capacity-head">
+    <div>
+      <span class="rf-kicker">Suivi de l'occupation</span>
+      <h1>{{ ruche.code_ruche }}</h1>
+      <p>{{ ruche.type_label }} <b>•</b> Population et seuil d'occupation estimé</p>
+    </div>
+    <a class="rf-back" href="{% url 'ruches_front:detail' ruche.pk %}">
+      <span aria-hidden="true">←</span> Retour aux détails
+    </a>
+  </section>
+
+  <section class="rf-capacity-layout {{ capacite.classe_etat }}" aria-labelledby="capacity-status">
+    <article class="rf-capacity-gauge-card">
+      <div class="rf-capacity-gauge" style="--capacity-angle: {{ capacite.angle_jauge }}deg">
+        <div class="rf-capacity-gauge-value">
+          {% if capacite.disponible %}
+            <strong>{{ capacite.taux_occupation|floatformat:"-1" }}<small>%</small></strong>
+            <span>occupée</span>
+          {% else %}
+            <strong>—</strong>
+            <span>non calculable</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="rf-capacity-state">
+        <span>État de la capacité</span>
+        <h2 id="capacity-status">{{ capacite.etat }}</h2>
+      </div>
+    </article>
+
+    <div class="rf-capacity-content">
+      <div class="rf-capacity-metrics">
+        <article>
+          <span class="rf-capacity-metric-icon">{% include "includes/icon.html" with i="users" %}</span>
+          <div><span>Population actuelle</span><strong>{{ capacite.population }}</strong><small>abeilles</small></div>
+        </article>
+        <article>
+          <span class="rf-capacity-metric-icon">{% include "includes/icon.html" with i="hive" %}</span>
+          <div><span>Seuil de population estimé</span>{% if capacite.disponible %}<strong>{{ capacite.capacite_reference }}</strong><small>abeilles</small>{% else %}<strong class="is-text">Capacité non renseignée</strong>{% endif %}</div>
+        </article>
+        <article>
+          <span class="rf-capacity-metric-icon">{% include "includes/icon.html" with i="plus" %}</span>
+          <div><span>Marge avant le seuil</span>{% if capacite.disponible %}<strong>{{ capacite.capacite_restante }}</strong><small>abeilles estimées</small>{% else %}<strong class="is-text">Non calculable</strong>{% endif %}</div>
+        </article>
+      </div>
+
+      <article class="rf-capacity-progress-card">
+        <div class="rf-capacity-progress-title">
+          <span>Occupation par rapport au seuil</span>
+          {% if capacite.disponible %}<strong>{{ capacite.taux_occupation|floatformat:"-1" }} %</strong>{% else %}<strong>—</strong>{% endif %}
+        </div>
+        <div class="rf-capacity-progress" role="progressbar" aria-label="Taux d'occupation de la ruche" aria-valuemin="0" aria-valuemax="100"{% if capacite.disponible %} aria-valuenow="{{ capacite.progression }}"{% endif %}>
+          <span style="width: {{ capacite.progression }}%"></span>
+        </div>
+        <div class="rf-capacity-scale" aria-hidden="true"><span>0 %</span><span>50 %</span><span>80 %</span><span>100 %</span></div>
+      </article>
+
+      {% if capacite.avertissement %}
+        <aside class="rf-capacity-alert" role="alert">
+          <span class="rf-capacity-alert-icon">{% include "includes/icon.html" with i="alert" %}</span>
+          <div><strong>Avertissement</strong><p>{{ capacite.avertissement }}</p></div>
+        </aside>
+      {% endif %}
+
+      <article class="rf-capacity-recommendation">
+        <span class="rf-capacity-recommendation-icon">{% include "includes/icon.html" with i="check" %}</span>
+        <div><strong>Recommandation</strong><p>{{ capacite.recommandation }}</p></div>
+      </article>
+    </div>
+  </section>
+
+  <p class="rf-capacity-note">Indicateur d'aide à la décision fondé sur la population estimée. Il ne remplace pas l'inspection des cadres ou rayons occupés par l'apiculteur.</p>
+</main>
+{% endblock %}

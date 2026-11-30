@@ -117,8 +117,10 @@ class Ruche(models.Model):
             errors["code_ruche"] = "Utilisez uniquement des lettres, chiffres et tirets."
         if self.date_installation and self.date_installation > date.today():
             errors["date_installation"] = "La date d'installation ne peut pas être dans le futur."
-        if self.nombre_abeilles is not None and not 1 <= self.nombre_abeilles <= 2_000_000:
-            errors["nombre_abeilles"] = "La population doit être comprise entre 1 et 2 000 000."
+        if self.nombre_abeilles is not None and not 1 <= self.nombre_abeilles <= 100_000:
+            errors["nombre_abeilles"] = (
+                "La population estimée doit être comprise entre 1 et 100 000 abeilles."
+            )
         if self.race_abeilles and any(caractere.isdigit() for caractere in self.race_abeilles):
             errors["race_abeilles"] = "La race des abeilles ne doit pas contenir de chiffre."
 

@@ -7,8 +7,65 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from pypdf import PdfReader
 
+from .capacite import CAPACITES_REFERENCE_PAR_TYPE, calculer_capacite_occupation
 from .forms import RucheForm
-from .models import ActionHistorique, EtatPredit, HistoriqueRuche, Ruche
+from .models import ActionHistorique, EtatPredit, HistoriqueRuche, Ruche, TypeRuche
+
+
+class CapaciteRucheMetierTests(TestCase):
+    def setUp(self):
+        self.ruche = Ruche(
+            code_ruche="CAP-001",
+            type_ruche=TypeRuche.DADANT,
+            race_abeilles="Buckfast",
+            date_installation=date.today(),
+            presence_reine=True,
+            nombre_abeilles=30_000,
+            etat_predit=EtatPredit.BON,
+        )
+
+    def test_tous_les_types_du_formulaire_possedent_un_seuil_operationnel(self):
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.DADANT], 50_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.LANGSTROTH], 50_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.WARRE], 40_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.KENYANE], 30_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.TRADITIONNELLE], 30_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.AUTRE], 50_000)
+
+    def test_regles_metier_couvrent_tous_les_seuils(self):
+        cas = (
+            (24_999, "Faiblement occupée", "is-low"),
+            (25_000, "Occupation normale", "is-normal"),
+            (39_999, "Occupation normale", "is-normal"),
+            (40_000, "Presque pleine", "is-warning"),
+            (49_999, "Presque pleine", "is-warning"),
+            (50_000, "Capacité atteinte", "is-danger"),
+            (50_001, "Capacité dépassée", "is-danger"),
+        )
+
+        for population, etat, classe_etat in cas:
+            with self.subTest(population=population):
+                self.ruche.nombre_abeilles = population
+                resultat = calculer_capacite_occupation(self.ruche)
+                self.assertEqual(resultat["etat"], etat)
+                self.assertEqual(resultat["classe_etat"], classe_etat)
+
+    def test_capacite_restante_ne_devient_jamais_negative(self):
+        self.ruche.nombre_abeilles = 75_000
+        resultat = calculer_capacite_occupation(self.ruche)
+
+        self.assertEqual(resultat["capacite_restante"], 0)
+        self.assertEqual(resultat["taux_occupation"], 150.0)
+        self.assertTrue(resultat["avertissement"])
+
+    def test_type_sans_reference_ne_declenche_aucune_division(self):
+        self.ruche.type_ruche = "ModeleInconnu"
+        resultat = calculer_capacite_occupation(self.ruche)
+
+        self.assertFalse(resultat["disponible"])
+        self.assertIsNone(resultat["taux_occupation"])
+        self.assertIsNone(resultat["capacite_restante"])
+        self.assertEqual(resultat["etat"], "Capacité non renseignée")
 
 
 @override_settings(ROOT_URLCONF="rucheapp.test_urls")
@@ -434,6 +491,31 @@ class RucheFormTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("code_ruche", form.errors)
 
+    def test_population_estimee_est_limitee_a_une_plage_apicole_coherente(self):
+        for population in (0, 100_001):
+            with self.subTest(population=population):
+                form = RucheForm(
+                    data={
+                        "code_ruche": f"R-{population}",
+                        "type_ruche": TypeRuche.DADANT,
+                        "race_abeilles": "Buckfast",
+                        "date_installation": date.today().isoformat(),
+                        "presence_reine": "on",
+                        "nombre_abeilles": population,
+                        "etat_predit": EtatPredit.BON,
+                    }
+                )
+                self.assertFalse(form.is_valid())
+                self.assertIn("nombre_abeilles", form.errors)
+
+    def test_population_estimee_explique_qu_il_ne_s_agit_pas_des_cadres(self):
+        form = RucheForm()
+
+        self.assertEqual(form.fields["nombre_abeilles"].label, "Population estimée d'abeilles")
+        self.assertIn("pas le nombre de cadres", form.fields["nombre_abeilles"].help_text)
+        self.assertEqual(form.fields["nombre_abeilles"].widget.attrs["min"], 1)
+        self.assertEqual(form.fields["nombre_abeilles"].widget.attrs["max"], 100_000)
+
 
 @override_settings(ROOT_URLCONF="BeeFlow.urls")
 class RucheFrontCreateTests(TestCase):
@@ -525,6 +607,46 @@ class RucheFrontCreateTests(TestCase):
         self.assertNotContains(response, "<span>Supprimer</span>", html=False)
         self.assertContains(response, '<span class="sr-only">Modifier</span>', html=False)
         self.assertContains(response, '<span class="sr-only">Supprimer</span>', html=False)
+
+    def test_detail_propose_la_page_independante_de_capacite(self):
+        ruche = self.creer_ruche()
+        url_capacite = reverse("ruches_front:capacite", args=[ruche.pk])
+
+        detail = self.client.get(reverse("ruches_front:detail", args=[ruche.pk]))
+        self.assertContains(detail, url_capacite)
+        self.assertContains(detail, "Capacité")
+
+        page_capacite = self.client.get(url_capacite)
+        self.assertEqual(page_capacite.status_code, 200)
+        self.assertTemplateUsed(page_capacite, "ruches/capacite.html")
+        self.assertContains(page_capacite, "Suivi de l'occupation")
+        self.assertContains(page_capacite, "Population actuelle")
+        self.assertContains(page_capacite, "32000")
+        self.assertContains(page_capacite, "50000")
+        self.assertContains(page_capacite, "18000")
+        self.assertContains(page_capacite, "64")
+        self.assertContains(page_capacite, "Seuil de population estimé")
+        self.assertContains(page_capacite, "Marge avant le seuil")
+        self.assertNotContains(page_capacite, "places estimées")
+        self.assertContains(page_capacite, "Occupation normale")
+        self.assertContains(page_capacite, "Retour aux détails")
+        self.assertContains(
+            page_capacite,
+            reverse("ruches_front:detail", args=[ruche.pk]),
+        )
+
+    def test_page_capacite_fonctionne_aussi_pour_le_type_autre(self):
+        ruche = self.creer_ruche()
+        ruche.type_ruche = TypeRuche.AUTRE
+        ruche.save(update_fields=["type_ruche"])
+
+        response = self.client.get(reverse("ruches_front:capacite", args=[ruche.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "50000")
+        self.assertContains(response, "18000")
+        self.assertEqual(response.context["capacite"]["taux_occupation"], 64.0)
+        self.assertNotContains(response, "Capacité non renseignée")
 
     def test_modification_front_met_a_jour_le_tableau_du_dashboard(self):
         ruche = self.creer_ruche()

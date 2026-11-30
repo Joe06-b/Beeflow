@@ -78,7 +78,7 @@
         <ul class="rch-rules" id="rch-validation-rules">
           <li data-rule="code"><span class="rch-rule-mark" aria-hidden="true"></span><span>Le code est renseigné, valide et unique.</span></li>
           <li data-rule="date"><span class="rch-rule-mark" aria-hidden="true"></span><span>La date d'installation n'est pas future.</span></li>
-          <li data-rule="population"><span class="rch-rule-mark" aria-hidden="true"></span><span>La population est comprise entre 1 et 2 000 000.</span></li>
+          <li data-rule="population"><span class="rch-rule-mark" aria-hidden="true"></span><span>La population estimée est comprise entre 1 et 100 000 abeilles.</span></li>
           <li data-rule="zone"><span class="rch-rule-mark" aria-hidden="true"></span><span>L'identifiant de zone est vide ou positif.</span></li>
         </ul>
       </div>
@@ -122,7 +122,7 @@
     marquer("code", /^[A-Za-z0-9-]+$/.test(code.value.trim()) && !erreurCodeServeur);
     marquer("date", Boolean(date.value) && date.value <= aujourdHui);
     const nb = Number(population.value);
-    marquer("population", Number.isInteger(nb) && nb >= 1 && nb <= 2000000);
+    marquer("population", Number.isInteger(nb) && nb >= 1 && nb <= 100000);
     marquer("zone", entierOptionnelValide(zoneId));
 
     const avecReine = reine.checked;

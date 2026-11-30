@@ -54,7 +54,7 @@ class RucheForm(forms.ModelForm):
             ),
             "presence_reine": forms.CheckboxInput(attrs={"class": "rch-checkbox"}),
             "nombre_abeilles": forms.NumberInput(
-                attrs={"class": "bf-input", "min": 1, "max": 2_000_000, "step": 1}
+                attrs={"class": "bf-input", "min": 1, "max": 100_000, "step": 1}
             ),
             "etat_predit": forms.Select(attrs={"class": "bf-select"}),
             "idZone": forms.NumberInput(
@@ -67,13 +67,23 @@ class RucheForm(forms.ModelForm):
             "race_abeilles": "Sélectionnez la race principale de la colonie.",
             "date_installation": "La date ne peut pas être postérieure à aujourd'hui.",
             "presence_reine": "Décochez cette case si aucune reine n'est présente.",
-            "nombre_abeilles": "Valeur comprise entre 1 et 2 000 000.",
+            "nombre_abeilles": (
+                "Estimez le nombre total d'abeilles, pas le nombre de cadres "
+                "(entre 1 et 100 000)."
+            ),
             "etat_predit": "État courant ou résultat du modèle de prédiction.",
             "idZone": "Identifiant optionnel de la zone dans le module Environnement.",
+        }
+        labels = {
+            "nombre_abeilles": "Population estimée d'abeilles",
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        population = self.fields["nombre_abeilles"]
+        population.min_value = 1
+        population.max_value = 100_000
+        population.widget.attrs.update({"min": 1, "max": 100_000})
         if "user" in self.fields:
             self.fields["user"].queryset = get_user_model().objects.order_by("id")
         if self.instance and self.instance.pk:
