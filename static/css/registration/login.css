@@ -2,70 +2,6 @@
    BEEFLOW LOGIN — DESIGN IMMERSIF
    ========================================================== */
 
-/* ---------- CURSEUR ABEILLE SVG ---------- */
-body {
-    cursor: none !important;
-}
-
-body * {
-    cursor: none !important;
-}
-
-.bee-cursor {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    width: 32px;
-    height: 32px;
-    transform: translate(-50%, -50%);
-    transition: transform 0.05s ease-out;
-    filter: drop-shadow(0 2px 8px rgba(233, 185, 73, 0.5));
-    will-change: transform, left, top;
-}
-
-.bee-cursor svg {
-    display: block;
-    width: 32px;
-    height: 32px;
-    animation: beeWingFlap 0.15s ease-in-out infinite alternate;
-}
-
-@keyframes beeWingFlap {
-    from {
-        transform: scaleY(1) rotate(-5deg);
-    }
-
-    to {
-        transform: scaleY(0.95) rotate(5deg);
-    }
-}
-
-/* Traînée dorée */
-.bee-trail-dot {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    width: 6px;
-    height: 6px;
-    background: var(--honey);
-    border-radius: 50%;
-    opacity: 0.6;
-    transform: translate(-50%, -50%);
-    animation: trailFade 0.6s ease-out forwards;
-}
-
-@keyframes trailFade {
-    0% {
-        opacity: 0.6;
-        transform: translate(-50%, -50%) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.2);
-    }
-}
-
 /* ---------- FONTS & RESET (mêmes polices que front/back) ---------- */
 * {
     margin: 0;
@@ -111,7 +47,7 @@ body * {
 
     /* Couleurs dark mode adaptées avec haute lisibilité */
     --bg: #0F0A06;
-    --card-bg: rgba(43, 27, 15, 0.82);
+    --card-bg: rgba(43, 27, 15, 0.92);
     --card-border: rgba(233, 185, 73, 0.25);
     --text: var(--wax);
     --text-secondary: #E8D8C4;
@@ -181,7 +117,6 @@ a {
 .ambient-glow {
     position: fixed;
     border-radius: 50%;
-    filter: blur(100px);
     pointer-events: none;
     z-index: 0;
 }
@@ -417,7 +352,7 @@ a {
 
 .brand-tagline span {
     color: var(--honey-2);
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2.5px;
@@ -461,7 +396,7 @@ a {
 }
 
 .brand-desc {
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.75;
     color: var(--text-secondary);
     margin-bottom: 35px;
@@ -1094,12 +1029,10 @@ a {
 .form-card {
     width: 100%;
     max-width: 420px;
-    padding: 44px 40px;
+    padding: 32px 40px 40px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 24px;
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
     position: relative;
     overflow: hidden;
     animation: cardAppear 0.8s ease 0.2s both;
@@ -1156,13 +1089,13 @@ a {
 /* En-tête formulaire */
 .form-header {
     text-align: center;
-    margin-bottom: 36px;
+    margin-bottom: 26px;
 }
 
 .header-icon {
     width: 52px;
     height: 52px;
-    margin: 0 auto 16px;
+    margin: 0 auto 12px;
     background: linear-gradient(135deg, rgba(233, 185, 73, 0.15) 0%, rgba(233, 185, 73, 0.05) 100%);
     border: 1px solid rgba(233, 185, 73, 0.2);
     border-radius: 16px;
@@ -1191,53 +1124,82 @@ a {
     line-height: 1.5;
 }
 
-/* Messages */
+/* Messages (bulle flottante en haut au centre de la page) */
 .messages-container {
-    margin-bottom: 20px;
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: min(540px, calc(100vw - 32px));
+    pointer-events: none;
+    margin: 0;
 }
 
 .msg {
-    display: flex;
+    pointer-events: auto;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    margin-bottom: 8px;
-    animation: msgSlide 0.4s ease;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    cursor: var(--cursor-pointer);
+    animation: msgSlide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.msg.is-hiding {
+    opacity: 0;
+    transform: translateY(-10px);
 }
 
 .msg-error {
-    background: rgba(169, 60, 48, 0.15);
-    border: 1px solid rgba(169, 60, 48, 0.25);
+    background: rgba(58, 20, 16, 0.96);
+    border: 1px solid rgba(248, 180, 172, 0.45);
     color: #F8B4AC;
 }
 
 .msg-success {
-    background: rgba(63, 122, 74, 0.15);
-    border: 1px solid rgba(63, 122, 74, 0.25);
+    background: rgba(20, 48, 26, 0.96);
+    border: 1px solid rgba(163, 217, 172, 0.45);
     color: #A3D9AC;
 }
 
 .msg-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     flex-shrink: 0;
 }
 
 .msg-error .msg-dot {
-    background: var(--red);
+    background: #F87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
 }
 
 .msg-success .msg-dot {
-    background: var(--green);
+    background: #4ADE80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
 }
 
 @keyframes msgSlide {
     from {
         opacity: 0;
-        transform: translateX(-10px);
+        transform: translateY(-14px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -1363,7 +1325,7 @@ a {
     transform: translateY(-50%);
     background: none;
     border: none;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     color: var(--text-secondary);
     padding: 4px;
     display: flex;
@@ -1391,7 +1353,7 @@ a {
     display: flex;
     align-items: center;
     gap: 9px;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     font-size: 13.5px;
     color: var(--text-secondary);
     user-select: none;
@@ -1474,7 +1436,7 @@ a {
     font-size: 15px;
     font-weight: 700;
     font-family: inherit;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     position: relative;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1837,13 +1799,17 @@ a {
         margin-bottom: 18px;
     }
 
+    .brand-tagline span {
+        font-size: 12.5px;
+    }
+
     .brand-title {
-        font-size: 34px;
-        margin-bottom: 12px;
+        font-size: 40px;
+        margin-bottom: 14px;
     }
 
     .brand-desc {
-        font-size: 13px;
+        font-size: 15px;
         margin-bottom: 20px;
     }
 
@@ -1862,36 +1828,42 @@ a {
     }
 
     .form-col {
-        padding: 20px 40px 20px 20px;
+        padding: 16px 40px 18px 20px;
     }
 
     .form-card {
-        padding: 28px 28px;
-        max-width: 380px;
+        padding: 22px 30px 30px;
+        max-width: 420px;
     }
 
     .form-header {
-        margin-bottom: 20px;
+        margin-bottom: 16px;
+    }
+
+    .form-card .auth-tabs {
+        margin-bottom: 18px;
     }
 
     .header-icon {
-        width: 40px;
-        height: 40px;
-        margin-bottom: 10px;
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 8px;
+        border-radius: 12px;
     }
 
     .form-header h2 {
-        font-size: 20px;
+        font-size: 23px;
+        margin-bottom: 4px;
     }
 
     .field {
-        margin-bottom: 14px;
+        margin-bottom: 16px;
     }
 
     .field input,
     .password-wrapper input {
-        padding: 10px 14px;
-        font-size: 13px;
+        padding: 12px 15px;
+        font-size: 14px;
     }
 
     .form-row {
@@ -1899,16 +1871,16 @@ a {
     }
 
     .btn-submit {
-        padding: 12px 18px;
-        font-size: 14px;
+        padding: 13px 20px;
+        font-size: 15px;
     }
 
     .divider {
-        margin: 16px 0 14px;
+        margin: 14px 0 12px;
     }
 
     .form-footer {
-        margin-top: 12px;
+        margin-top: 14px;
     }
 }
 
@@ -1942,7 +1914,7 @@ a {
     color: var(--text-muted);
     font-size: 13.5px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all 0.25s ease;
 }
 
@@ -2016,7 +1988,8 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scaleX(-1); /* Effet miroir naturel */
+    transform: scaleX(-1);
+    /* Effet miroir naturel */
     display: block;
 }
 
@@ -2049,6 +2022,7 @@ a {
     0% {
         top: 10%;
     }
+
     100% {
         top: 90%;
     }
@@ -2166,18 +2140,22 @@ a {
     padding: 40px 38px;
 }
 
-/* Pilule utilisateur */
-.user-pill {
+/* Pilule utilisateur (en haut à gauche de la carte) */
+.premiere-wrapper .user-pill {
+    position: absolute;
+    top: 18px;
+    left: 22px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     background: rgba(233, 185, 73, 0.12);
     border: 1px solid rgba(233, 185, 73, 0.3);
     border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 12.5px;
+    padding: 5px 12px;
+    font-size: 12px;
     color: var(--wax);
-    margin: 0 auto 18px;
+    margin: 0;
+    z-index: 3;
 }
 
 .user-dot {
@@ -2304,7 +2282,12 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     flex: 1;
+}
+
+.premiere-wrapper .face-feedback:empty {
+    display: none;
 }
 
 .face-setup-box {
@@ -2362,7 +2345,7 @@ a {
     border: 1px solid rgba(233, 185, 73, 0.35);
     background: rgba(233, 185, 73, 0.1);
     color: var(--wax);
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     transition: all 0.2s ease;
 }
 
@@ -2398,8 +2381,166 @@ a {
     margin-top: 6px;
 }
 
+/* ===== RESPONSIVE PREMIÈRE CONNEXION : Laptops 15.6" (sans toucher à login) ===== */
+@media (max-width: 1280px) and (min-width: 901px) {
+    .premiere-wrapper .brand-col {
+        flex: 0.9;
+        padding: 36px 28px;
+    }
+
+    .premiere-wrapper .form-col {
+        flex: 1.1;
+        padding: 16px 32px 16px 16px;
+    }
+}
+
+@media (max-height: 820px) and (min-width: 901px) {
+    .premiere-wrapper .form-col {
+        padding: 10px 32px 10px 16px;
+    }
+
+    .premiere-wrapper .form-card {
+        max-width: 780px;
+        padding: 20px 28px 22px;
+    }
+
+    .premiere-wrapper .form-header {
+        margin-bottom: 12px;
+    }
+
+    .premiere-wrapper .header-icon {
+        width: 38px;
+        height: 38px;
+        margin: 0 auto 6px;
+        border-radius: 12px;
+    }
+
+    .premiere-wrapper .form-header h2 {
+        font-size: 22px;
+        margin-bottom: 3px;
+    }
+
+    .premiere-wrapper .form-header p {
+        font-size: 13.5px;
+    }
+
+    .premiere-wrapper .user-pill {
+        top: 16px;
+        left: 20px;
+        padding: 4px 12px;
+        font-size: 12px;
+    }
+
+    .premiere-wrapper .setup-columns {
+        gap: 16px;
+        margin-bottom: 14px;
+    }
+
+    .premiere-wrapper .setup-col {
+        padding: 14px 16px;
+    }
+
+    .premiere-wrapper .setup-col-header {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        font-size: 13px;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .premiere-wrapper .setup-col-header .badge-optional {
+        font-size: 10.5px;
+        padding: 2px 8px;
+    }
+
+    .premiere-wrapper .setup-col-password .field {
+        margin-bottom: 12px;
+    }
+
+    .premiere-wrapper .field label {
+        margin-bottom: 5px;
+        font-size: 12px;
+    }
+
+    .premiere-wrapper .field input,
+    .premiere-wrapper .password-wrapper input {
+        padding: 10px 14px;
+        font-size: 13.5px;
+    }
+
+    .premiere-wrapper .password-strength-hint {
+        padding-top: 6px;
+        font-size: 11.5px;
+    }
+
+    .premiere-wrapper .setup-col-faceid .face-setup-box {
+        padding: 10px 12px;
+        justify-content: space-between;
+    }
+
+    .premiere-wrapper .face-setup-box .face-viewfinder-wrap {
+        margin-bottom: 8px;
+    }
+
+    .premiere-wrapper .setup-col-faceid .face-viewfinder {
+        width: 135px;
+        height: 135px;
+    }
+
+    .premiere-wrapper .camera-placeholder {
+        text-align: center;
+        padding: 0 8px;
+    }
+
+    .premiere-wrapper .camera-placeholder svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .premiere-wrapper .camera-placeholder span {
+        font-size: 11.5px;
+        line-height: 1.2;
+    }
+
+    .premiere-wrapper .face-feedback {
+        min-height: 0;
+        padding: 6px 10px;
+        margin: 0 0 8px;
+        font-size: 11.5px;
+        line-height: 1.3;
+    }
+
+    .premiere-wrapper .btn-camera-action {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+
+    .premiere-wrapper .btn-submit {
+        padding: 12px 18px;
+        font-size: 14.5px;
+    }
+
+    .premiere-wrapper .divider {
+        margin: 10px 0 8px;
+    }
+
+    .premiere-wrapper .form-switch {
+        font-size: 13px;
+    }
+
+    .premiere-wrapper .form-footer {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+}
+
 /* ===== RESPONSIVE : empiler verticalement en dessous de 768px ===== */
 @media (max-width: 768px) {
+    .premiere-wrapper .user-pill {
+        position: static;
+        margin: 0 auto 14px;
+    }
+
     .premiere-wrapper .form-card {
         max-width: 420px;
         padding: 36px 24px;
@@ -2429,4 +2570,3 @@ a {
         font-size: 12.5px;
     }
 }
-

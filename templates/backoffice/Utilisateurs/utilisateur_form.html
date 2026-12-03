@@ -98,6 +98,27 @@ BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utili
 </div>
 </div>
 
+{% if form.instance.pk %}
+<dialog class="modal modal-sm" id="modal-confirm-edit" aria-labelledby="modal-confirm-edit-titre">
+    <div class="modal-box">
+        <div class="modal-body modal-center">
+            <span class="hex modal-confirm-icon">{% include "includes/icon.html" with i="alert" %}</span>
+            <h2 id="modal-confirm-edit-titre">Confirmer les modifications ?</h2>
+            <p class="muted">
+                Voulez-vous vraiment enregistrer les modifications apportées au compte de
+                <strong>{{ form.instance.username }}</strong> ?
+            </p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-ghost" data-modal-close>Annuler</button>
+            <button type="button" class="btn btn-honey" id="confirm-edit-submit">
+                {% include "includes/icon.html" with i="check" %} Confirmer
+            </button>
+        </div>
+    </div>
+</dialog>
+{% endif %}
+
 {% endblock %}
 
 {% block extra_js %}

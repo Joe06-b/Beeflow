@@ -71,6 +71,22 @@
 .user-form-actions { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
 .user-form-actions .btn { width: 100%; justify-content: center; }
 
+.modal-confirm-icon {
+    width: 60px;
+    height: 68px;
+    margin: 0 auto 14px;
+    background: var(--warn-bg);
+    color: var(--honey-ink);
+}
+.modal-confirm-icon .ico {
+    width: 26px;
+    height: 26px;
+}
+
+#modal-confirm-edit .modal-foot {
+    justify-content: center;
+}
+
 .user-rules-panel { padding: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); transition: border-color .3s, box-shadow .3s; }
 .user-rules-panel.is-complete { border-color: #CFE3CD; box-shadow: 0 0 0 4px rgba(63, 122, 74, .08); }
 .user-rules-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }

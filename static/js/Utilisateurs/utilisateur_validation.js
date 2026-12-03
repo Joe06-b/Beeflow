@@ -452,6 +452,23 @@
         // ==========================================
 
         let isSubmitting = false;
+        let isEditConfirmed = false;
+        const confirmModal = document.getElementById('modal-confirm-edit');
+        const confirmSubmitBtn = document.getElementById('confirm-edit-submit');
+
+        if (confirmModal && confirmSubmitBtn) {
+            confirmSubmitBtn.addEventListener('click', function () {
+                isEditConfirmed = true;
+                if (typeof confirmModal.close === 'function') {
+                    confirmModal.close();
+                }
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            });
+        }
 
         form.addEventListener('submit', function (e) {
             if (isSubmitting) {
@@ -481,6 +498,7 @@
                 e.preventDefault();
                 e.stopPropagation();
                 isSubmitting = false;
+                isEditConfirmed = false;
 
                 // Chercher le premier champ en erreur
                 const firstErrorField = form.querySelector('input[style*="rgb(220, 53, 69)"], select[style*="rgb(220, 53, 69)"]') ||
@@ -497,6 +515,19 @@
                     if (inputToFocus && typeof inputToFocus.scrollIntoView === 'function') {
                         inputToFocus.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
+                }
+                return;
+            }
+
+            // Demander confirmation avant d'enregistrer lors de la modification d'un compte
+            if (isEditMode && confirmModal && !isEditConfirmed) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (typeof confirmModal.showModal === 'function') {
+                    confirmModal.showModal();
+                } else if (window.confirm("Voulez-vous vraiment enregistrer les modifications apportées à ce compte ?")) {
+                    isEditConfirmed = true;
+                    form.submit();
                 }
                 return;
             }

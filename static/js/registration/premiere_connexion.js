@@ -5,23 +5,41 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ============================================================
-    //  1. CANVAS — ALVÉOLES INTERACTIVES + PARTICULES LUMINEUSES
+    //  1. CANVAS — ALVÉOLES INTERACTIVES + PARTICULES LUMINEUSES (optimisé)
     // ============================================================
     const canvas = document.getElementById('hiveCanvas');
     if (canvas) {
         const ctx = canvas.getContext('2d');
+        const bgCanvas = document.createElement('canvas');
+        const bgCtx = bgCanvas.getContext('2d');
         let W, H, mouse = { x: -1000, y: -1000 };
         let hexagons = [];
         let particles = [];
-
-        function resize() {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
-            buildHexGrid();
-        }
+        let rafId = null;
 
         const HEX_SIZE = 40;
         const HEX_GAP = 6;
+        const HEX_RADIUS = 200;
+        const HEX_RADIUS_SQ = HEX_RADIUS * HEX_RADIUS;
+        const HEX_OFFSETS = Array.from({ length: 6 }, (_, i) => {
+            const angle = Math.PI / 3 * i - Math.PI / 6;
+            return [HEX_SIZE * Math.cos(angle), HEX_SIZE * Math.sin(angle)];
+        });
+
+        function traceHex(targetCtx, x, y) {
+            targetCtx.beginPath();
+            targetCtx.moveTo(x + HEX_OFFSETS[0][0], y + HEX_OFFSETS[0][1]);
+            for (let i = 1; i < 6; i++) {
+                targetCtx.lineTo(x + HEX_OFFSETS[i][0], y + HEX_OFFSETS[i][1]);
+            }
+            targetCtx.closePath();
+        }
+
+        function resize() {
+            W = canvas.width = bgCanvas.width = window.innerWidth;
+            H = canvas.height = bgCanvas.height = window.innerHeight;
+            buildHexGrid();
+        }
 
         function buildHexGrid() {
             hexagons = [];
@@ -30,35 +48,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const cols = Math.ceil(W / w) + 2;
             const rows = Math.ceil(H / h) + 2;
 
+            bgCtx.clearRect(0, 0, W, H);
+            const grad = bgCtx.createRadialGradient(W * 0.3, H * 0.4, 0, W * 0.3, H * 0.4, W * 0.8);
+            grad.addColorStop(0, 'rgba(42, 28, 15, 0.3)');
+            grad.addColorStop(1, 'rgba(15, 10, 6, 0)');
+            bgCtx.fillStyle = grad;
+            bgCtx.fillRect(0, 0, W, H);
+            bgCtx.lineWidth = 1;
+
             for (let row = -1; row < rows; row++) {
                 for (let col = -1; col < cols; col++) {
                     const x = col * w + (row % 2 ? w / 2 : 0);
                     const y = row * h;
-                    hexagons.push({
-                        x, y,
-                        baseOpacity: Math.random() * 0.03 + 0.01,
-                        opacity: 0,
-                        glow: 0,
-                        pulseOffset: Math.random() * Math.PI * 2
-                    });
+                    const baseOpacity = Math.random() * 0.03 + 0.015;
+                    hexagons.push({ x, y, glow: 0 });
+                    traceHex(bgCtx, x, y);
+                    bgCtx.strokeStyle = `rgba(233, 185, 73, ${baseOpacity})`;
+                    bgCtx.stroke();
                 }
             }
         }
 
-        function drawHex(x, y, size) {
-            ctx.beginPath();
-            for (let i = 0; i < 6; i++) {
-                const angle = Math.PI / 3 * i - Math.PI / 6;
-                const px = x + size * Math.cos(angle);
-                const py = y + size * Math.sin(angle);
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-        }
-
         function spawnParticle() {
-            if (particles.length > 50) return;
+            if (particles.length >= 30) return;
             particles.push({
                 x: Math.random() * W,
                 y: Math.random() * H,
@@ -71,43 +83,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        let time = 0;
         function animate() {
-            time += 0.008;
+            if (document.hidden) {
+                rafId = null;
+                return;
+            }
+
             ctx.clearRect(0, 0, W, H);
+            ctx.drawImage(bgCanvas, 0, 0);
 
-            const grad = ctx.createRadialGradient(W * 0.3, H * 0.4, 0, W * 0.3, H * 0.4, W * 0.8);
-            grad.addColorStop(0, 'rgba(42, 28, 15, 0.3)');
-            grad.addColorStop(1, 'rgba(15, 10, 6, 0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, W, H);
+            const mx = mouse.x;
+            const my = mouse.y;
+            ctx.lineWidth = 1;
 
-            for (const hex of hexagons) {
-                const dx = mouse.x - hex.x;
-                const dy = mouse.y - hex.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                const radius = 200;
+            for (let i = 0; i < hexagons.length; i++) {
+                const hex = hexagons[i];
+                const dx = mx - hex.x;
+                const dy = my - hex.y;
+                let targetGlow = 0;
 
-                const proximity = Math.max(0, 1 - dist / radius);
-                const targetGlow = proximity * 0.35;
-                hex.glow += (targetGlow - hex.glow) * 0.08;
+                if (dx > -HEX_RADIUS && dx < HEX_RADIUS && dy > -HEX_RADIUS && dy < HEX_RADIUS) {
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq < HEX_RADIUS_SQ) {
+                        targetGlow = (1 - Math.sqrt(distSq) / HEX_RADIUS) * 0.35;
+                    }
+                }
 
-                const pulse = Math.sin(time * 1.5 + hex.pulseOffset) * 0.015 + 0.015;
-                hex.opacity = hex.baseOpacity + hex.glow + pulse;
+                if (targetGlow === 0 && hex.glow < 0.005) {
+                    hex.glow = 0;
+                    continue;
+                }
 
-                drawHex(hex.x, hex.y, HEX_SIZE);
-                ctx.strokeStyle = `rgba(233, 185, 73, ${hex.opacity})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
+                hex.glow += (targetGlow - hex.glow) * 0.1;
 
-                if (hex.glow > 0.02) {
-                    drawHex(hex.x, hex.y, HEX_SIZE);
-                    ctx.fillStyle = `rgba(233, 185, 73, ${hex.glow * 0.15})`;
-                    ctx.fill();
+                if (hex.glow > 0.01) {
+                    traceHex(ctx, hex.x, hex.y);
+                    ctx.strokeStyle = `rgba(233, 185, 73, ${hex.glow})`;
+                    ctx.stroke();
+
+                    if (hex.glow > 0.02) {
+                        ctx.fillStyle = `rgba(233, 185, 73, ${hex.glow * 0.15})`;
+                        ctx.fill();
+                    }
                 }
             }
 
-            if (Math.random() < 0.15) spawnParticle();
+            if (Math.random() < 0.12) spawnParticle();
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
@@ -122,68 +143,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `hsla(${p.hue}, 70%, 65%, ${p.life * 0.5})`;
+                ctx.fillStyle = `hsla(${p.hue}, 70%, 65%, ${p.life * 0.55})`;
                 ctx.fill();
             }
 
-            requestAnimationFrame(animate);
+            rafId = requestAnimationFrame(animate);
+        }
+
+        function startCanvas() {
+            if (!rafId && !document.hidden) {
+                rafId = requestAnimationFrame(animate);
+            }
         }
 
         window.addEventListener('resize', resize);
-        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
         window.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) startCanvas(); });
         resize();
-        animate();
+        startCanvas();
     }
 
 
     // ============================================================
-    //  2. CURSEUR ABEILLE
-    // ============================================================
-    const beeCursor = document.getElementById('beeCursor');
-    if (beeCursor) {
-        let cursorX = -100, cursorY = -100;
-        let beeX = -100, beeY = -100;
-        let prevBeeX = -100, prevBeeY = -100;
-
-        document.addEventListener('mousemove', e => {
-            cursorX = e.clientX;
-            cursorY = e.clientY;
-        });
-
-        document.addEventListener('mouseleave', () => {
-            beeCursor.style.opacity = '0';
-        });
-        document.addEventListener('mouseenter', () => {
-            beeCursor.style.opacity = '1';
-        });
-
-        function updateBeeCursor() {
-            beeX += (cursorX - beeX) * 0.15;
-            beeY += (cursorY - beeY) * 0.15;
-
-            const dx = beeX - prevBeeX;
-            const dy = beeY - prevBeeY;
-            const speed = Math.sqrt(dx * dx + dy * dy);
-            let angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-            beeCursor.style.left = beeX + 'px';
-            beeCursor.style.top = beeY + 'px';
-
-            if (speed > 0.5) {
-                beeCursor.style.transform = `translate(-50%, -50%) rotate(${angle + 90}deg)`;
-            }
-
-            prevBeeX = beeX;
-            prevBeeY = beeY;
-            requestAnimationFrame(updateBeeCursor);
-        }
-        requestAnimationFrame(updateBeeCursor);
-    }
-
-
-    // ============================================================
-    //  3. ABEILLES VOLANTES (SVG)
+    //  2. ABEILLES VOLANTES (SVG)
     // ============================================================
     const beesContainer = document.getElementById('flyingBees');
     if (beesContainer) {
@@ -489,5 +472,17 @@ document.addEventListener('DOMContentLoaded', () => {
             hiveStage.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
         });
     }
+
+    // ============================================================
+    //  BULLES DE NOTIFICATION (disparition auto + clic)
+    // ============================================================
+    document.querySelectorAll('.messages-container .msg').forEach((msg, index) => {
+        const hideMsg = () => {
+            msg.classList.add('is-hiding');
+            setTimeout(() => msg.remove(), 260);
+        };
+        msg.addEventListener('click', hideMsg);
+        setTimeout(hideMsg, 5500 + index * 400);
+    });
 
 });
