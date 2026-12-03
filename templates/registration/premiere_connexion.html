@@ -242,7 +242,7 @@
                     <span>{{ utilisateur.get_full_name|default:utilisateur.username }} · {{ utilisateur.get_role_display }}</span>
                 </div>
 
-                <form method="post" id="premiereConnexionForm" novalidate>
+                <form method="post" id="premiereConnexionForm" autocomplete="off" novalidate>
                     {% csrf_token %}
                     <input type="hidden" name="face_data" id="faceData" value="">
 

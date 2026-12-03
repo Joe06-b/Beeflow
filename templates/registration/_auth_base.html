@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BeeFlow | Mot de passe oublié{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/beeflow.css' %}">
+    <link rel="stylesheet" href="{% static 'css/registration/login.css' %}">
+</head>
+
+<body>
+
+    <canvas id="hiveCanvas"></canvas>
+
+    {% block floating_messages %}
+    {% if messages %}
+    <div class="messages-container" role="status" aria-live="polite">
+        {% for message in messages %}
+        <div class="msg msg-{{ message.tags }}">
+            <span class="msg-dot"></span>
+            <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endblock %}
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="flying-bees" id="flyingBees"></div>
+
+    <div class="login-wrapper">
+
+        <a href="{% url 'accueil' %}" class="top-nav-logo">
+            <img src="{% static 'img/logo.svg' %}" alt="BeeFlow" class="logo-img">
+            <div class="logo-name">
+                <span class="logo-bee">Bee</span><span class="logo-flow">Flow</span>
+            </div>
+        </a>
+
+        <div class="brand-col">
+            <div class="brand-content">
+
+                <div class="brand-tagline">
+                    <div class="tagline-line"></div>
+                    <span>{% block brand_tagline %}Récupération de compte{% endblock %}</span>
+                    <div class="tagline-line"></div>
+                </div>
+
+                <h1 class="brand-title">
+                    {% block brand_title %}Retrouvez votre accès<br>
+                    <span class="title-highlight">
+                        en toute sécurité
+                        <svg class="highlight-svg" viewBox="0 0 200 12" preserveAspectRatio="none">
+                            <path d="M2 10 Q50 2, 100 6 Q150 10, 198 3" stroke="#E9B949" stroke-width="3" fill="none"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>{% endblock %}
+                </h1>
+
+                <p class="brand-desc">
+                    {% block brand_desc %}
+                    Réinitialisez votre mot de passe en quelques instants pour retrouver
+                    l'accès à vos ruches, vos récoltes et votre suivi sanitaire.
+                    {% endblock %}
+                </p>
+
+                <div class="rotating-hive-stage" id="hiveStage">
+                    <div class="hive-ground-glow"></div>
+                    <div class="hive-shadow-3d"></div>
+
+                    <div class="hive-3d-box" id="hive3D">
+                        <div class="hive-level hive-roof">
+                            <div class="roof-top-cap"></div>
+                            <div class="roof-side r-front"></div>
+                            <div class="roof-side r-back"></div>
+                            <div class="roof-side r-left"></div>
+                            <div class="roof-side r-right"></div>
+                        </div>
+
+                        <div class="hive-level hive-tier tier-top">
+                            <div class="tier-face face-front">
+                                <span class="plank-line"></span>
+                                <span class="honey-glow-seam"></span>
+                            </div>
+                            <div class="tier-face face-back">
+                                <span class="plank-line"></span>
+                            </div>
+                            <div class="tier-face face-left">
+                                <span class="plank-line"></span>
+                                <span class="box-handle"></span>
+                            </div>
+                            <div class="tier-face face-right">
+                                <span class="plank-line"></span>
+                                <span class="box-handle"></span>
+                            </div>
+                        </div>
+
+                        <div class="hive-level hive-tier tier-bottom">
+                            <div class="tier-face face-front">
+                                <span class="plank-line"></span>
+                                <div class="hive-entrance">
+                                    <span class="entrance-gold-light"></span>
+                                </div>
+                            </div>
+                            <div class="tier-face face-back">
+                                <span class="plank-line"></span>
+                            </div>
+                            <div class="tier-face face-left">
+                                <span class="plank-line"></span>
+                                <span class="box-handle"></span>
+                            </div>
+                            <div class="tier-face face-right">
+                                <span class="plank-line"></span>
+                                <span class="box-handle"></span>
+                            </div>
+                        </div>
+
+                        <div class="hive-level hive-base-plate">
+                            <div class="base-board-3d"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-col">
+            <div class="form-card">
+                <div class="card-glow"></div>
+
+                <a href="{% url 'accueil' %}" class="form-mobile-logo">
+                    <img src="{% static 'img/logo.svg' %}" alt="BeeFlow" class="logo-img">
+                    <div class="logo-name">
+                        <span class="logo-bee">Bee</span><span class="logo-flow">Flow</span>
+                    </div>
+                </a>
+
+                {% block form_content %}{% endblock %}
+            </div>
+
+            <p class="form-footer">
+                © 2026 BeeFlow · Gestion apicole intelligente
+            </p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/registration/login.js' %}"></script>
+</body>
+
+</html>

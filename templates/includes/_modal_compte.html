@@ -6,7 +6,7 @@
      ============================================================ -->
 
 <dialog class="modal" id="modal-compte" aria-labelledby="modal-compte-titre">
-    <form method="post" action="{% url 'utilisateurs:modifier_mon_compte' %}" class="modal-box" data-account-form novalidate>
+    <form method="post" action="{% url 'utilisateurs:modifier_mon_compte' %}" class="modal-box" data-account-form autocomplete="off" novalidate>
         {% csrf_token %}
         <div class="modal-head">
             <div>
@@ -22,7 +22,7 @@
                     <label for="acc-username">Nom d'utilisateur <span class="req">*</span></label>
                     <input class="bf-input" id="acc-username" name="username"
                         value="{{ request.user.username|default:'' }}" placeholder="Nom d'utilisateur" required
-                        autocomplete="username">
+                        autocomplete="off">
                 </div>
                 <div class="field">
                     <label for="acc-email">Adresse e-mail</label>
@@ -69,7 +69,7 @@
                 <div class="field">
                     <label for="acc-mdp">Mot de passe actuel <span class="req">*</span></label>
                     <input class="bf-input" id="acc-mdp" name="old_password" type="password"
-                        placeholder="Obligatoire pour enregistrer" required>
+                        placeholder="Obligatoire pour enregistrer" autocomplete="new-password" required>
                 </div>
                 <div class="form-row">
                     <div class="field">

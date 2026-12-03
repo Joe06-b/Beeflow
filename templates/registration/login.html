@@ -262,7 +262,7 @@
                 </div>
 
                 <!-- Option 1 : Connexion par Identifiants -->
-                <form method="post" id="loginForm" novalidate>
+                <form method="post" id="loginForm" autocomplete="off" novalidate>
                     {% csrf_token %}
 
                     <div class="field" id="fieldUsername">
@@ -275,7 +275,7 @@
                             Nom d'utilisateur
                         </label>
                         <input type="text" id="username" name="username" placeholder="apiculteur ou nom@beeflow.fr"
-                            required autocomplete="username">
+                            required autocomplete="off">
                         <div class="field-bar"></div>
                         <span class="field-error"></span>
                     </div>
@@ -291,7 +291,7 @@
                         </label>
                         <div class="password-wrapper">
                             <input type="password" id="password" name="password" placeholder="••••••••" required
-                                autocomplete="current-password">
+                                autocomplete="new-password">
                             <button type="button" class="eye-toggle" id="eyeToggle" aria-label="Afficher">
                                 <svg class="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.5">
@@ -322,7 +322,7 @@
                             </span>
                             Se souvenir de moi
                         </label>
-                        <a href="#" class="link-forgot">Mot de passe oublié ?</a>
+                        <a href="{% url 'password_reset' %}" class="link-forgot">Mot de passe oublié ?</a>
                     </div>
 
                     <button type="submit" class="btn-submit" id="btnSubmit">
