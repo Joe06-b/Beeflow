@@ -1,0 +1,71 @@
+{
+  "algorithme": "RandomForestClassifier",
+  "date_entrainement_utc": "2026-12-02T22:31:31.829860+00:00",
+  "version_scikit_learn": "1.9.1",
+  "nombre_lignes": 1800,
+  "variables_entree": [
+    "type_ruche",
+    "race_abeilles",
+    "presence_reine",
+    "nombre_abeilles",
+    "anciennete_jours"
+  ],
+  "cible": "etat_ruche",
+  "repartition_classes": {
+    "Risque_Eleve": 600,
+    "Bon": 600,
+    "A_Surveiller": 600
+  },
+  "accuracy": 0.8511,
+  "balanced_accuracy": 0.8511,
+  "matrice_confusion": [
+    [
+      114,
+      17,
+      19
+    ],
+    [
+      11,
+      139,
+      0
+    ],
+    [
+      19,
+      1,
+      130
+    ]
+  ],
+  "rapport_classification": {
+    "A_Surveiller": {
+      "precision": 0.7916666666666666,
+      "recall": 0.76,
+      "f1-score": 0.7755102040816326,
+      "support": 150.0
+    },
+    "Bon": {
+      "precision": 0.8853503184713376,
+      "recall": 0.9266666666666666,
+      "f1-score": 0.9055374592833876,
+      "support": 150.0
+    },
+    "Risque_Eleve": {
+      "precision": 0.87248322147651,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8695652173913043,
+      "support": 150.0
+    },
+    "accuracy": 0.8511111111111112,
+    "macro avg": {
+      "precision": 0.849833402204838,
+      "recall": 0.851111111111111,
+      "f1-score": 0.8502042935854415,
+      "support": 450.0
+    },
+    "weighted avg": {
+      "precision": 0.849833402204838,
+      "recall": 0.8511111111111112,
+      "f1-score": 0.8502042935854416,
+      "support": 450.0
+    }
+  }
+}

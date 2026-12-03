@@ -9,6 +9,9 @@
     <a href="{% url 'ruches:historique' %}" class="{% if onglet == 'historique' %}is-active{% endif %}"{% if onglet == 'historique' %} aria-current="page"{% endif %}>
       {% include "includes/icon.html" with i="history" %} Historique
     </a>
+    <a href="{% url 'ruches:prediction' %}" class="{% if onglet == 'prediction' %}is-active{% endif %}"{% if onglet == 'prediction' %} aria-current="page"{% endif %}>
+      {% include "includes/icon.html" with i="flask" %} Prédiction IA
+    </a>
   </nav>
   <div class="page-actions">
     {% if onglet == "liste" %}

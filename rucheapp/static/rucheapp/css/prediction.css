@@ -1,0 +1,205 @@
+/* Page Prédiction IA — styles isolés dans rucheapp. */
+.rch-prediction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.rch-prediction-form { padding-bottom: 24px; }
+.rch-prediction-actions { padding-top: 19px; border-top: 1px solid var(--line-2); }
+.rch-prediction-actions .btn { min-width: 200px; }
+.rch-prediction-aside { display: grid; gap: 18px; }
+
+.rch-ai-guide {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border-color: #eadfc8;
+  background:
+    radial-gradient(circle at 100% 0, rgba(241, 177, 44, .14), transparent 42%),
+    linear-gradient(145deg, #fffefb 0%, #fffaf0 100%);
+}
+
+.rch-ai-guide::after {
+  position: absolute;
+  top: -32px;
+  right: -28px;
+  width: 104px;
+  height: 112px;
+  opacity: .18;
+  background: var(--honey);
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+  content: "";
+  pointer-events: none;
+}
+
+.rch-ai-guide-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee2ca;
+}
+
+.rch-ai-guide-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 52px;
+  color: #7b5011;
+  background: #f8e6b9;
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+}
+
+.rch-ai-guide-icon .ico { width: 23px; height: 23px; }
+.rch-ai-eyebrow { color: #9b6515; font-size: 10px; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+.rch-ai-guide h2 { margin: 4px 0 5px; color: var(--propolis); font-size: 21px; }
+.rch-ai-guide-head p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+.rch-ai-class-grid { display: grid; gap: 11px; margin-top: 18px; }
+.rch-ai-class {
+  --class-color: #567d45;
+  --class-soft: #eef6e8;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+  min-height: 82px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--class-color), white 65%);
+  border-left: 4px solid var(--class-color);
+  border-radius: 16px;
+  background: var(--class-soft);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.rch-ai-class:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(68, 43, 18, .08); }
+.rch-ai-class.is-watch { --class-color: #b77a12; --class-soft: #fff7df; }
+.rch-ai-class.is-risk { --class-color: #b64d3c; --class-soft: #fff0ed; }
+.rch-ai-class-icon { display: grid; place-items: center; width: 43px; height: 43px; color: var(--class-color); border-radius: 13px; background: #fff; box-shadow: 0 5px 14px rgba(68, 43, 18, .08); }
+.rch-ai-class-icon .ico { width: 20px; height: 20px; }
+.rch-ai-class small { display: block; margin-bottom: 2px; color: var(--class-color); font-size: 9px; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+.rch-ai-class h3 { margin: 0; color: var(--class-color); font-size: 16px; }
+.rch-ai-class p { margin: 3px 0 0; color: #68594a; font-size: 12.5px; }
+
+.rch-prediction-result {
+  --result-color: #567d45;
+  --result-soft: #eef6e8;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-color: #e8ddc7;
+  background: #fffefa;
+}
+
+.rch-prediction-result.rch-state-surveillance { --result-color: #b77a12; --result-soft: #fff6dd; }
+.rch-prediction-result.rch-state-risque { --result-color: #b64d3c; --result-soft: #fff0ed; }
+.rch-prediction-result::after {
+  position: absolute;
+  top: -52px;
+  right: -45px;
+  width: 150px;
+  height: 160px;
+  opacity: .12;
+  background: var(--result-color);
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+  content: "";
+  pointer-events: none;
+}
+
+.rch-result-title {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+  padding: 20px 23px;
+  border-bottom: 1px solid #eee3cf;
+  background: linear-gradient(100deg, var(--result-soft), rgba(255, 255, 255, .9));
+}
+
+.rch-result-title-icon { display: grid; place-items: center; width: 45px; height: 49px; color: var(--result-color); background: #fff; clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%); }
+.rch-result-title-icon .ico { width: 21px; height: 21px; }
+.rch-result-title div > span { color: var(--result-color); font-size: 9.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.rch-result-title h2 { margin: 3px 0 0; color: var(--propolis); font-size: 21px; }
+
+.rch-result-hero { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; align-items: center; padding: 25px 25px 21px; }
+.rch-result-state > small { display: block; margin-bottom: 9px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.rch-result-state-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 9px; color: var(--result-color); border: 1px solid color-mix(in srgb, var(--result-color), white 66%); border-radius: 999px; background: var(--result-soft); }
+.rch-result-state-pill > span { display: grid; place-items: center; width: 27px; height: 27px; color: #fff; border-radius: 50%; background: var(--result-color); }
+.rch-result-state-pill .ico { width: 15px; height: 15px; }
+.rch-result-state-pill strong { font-size: 16px; }
+.rch-result-state p { max-width: 330px; margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+.rch-confidence-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: conic-gradient(var(--result-color) calc(var(--confidence) * 1%), #ece6da 0);
+  box-shadow: 0 10px 24px rgba(65, 43, 22, .11);
+}
+
+.rch-confidence-ring::before { position: absolute; inset: 9px; border: 1px solid #efe6d7; border-radius: 50%; background: #fffefa; content: ""; }
+.rch-confidence-value { position: relative; z-index: 1; display: grid; justify-items: center; }
+.rch-confidence-value strong { color: var(--propolis); font-family: var(--font-display); font-size: 27px; line-height: 1; }
+.rch-confidence-value strong span { margin-left: 2px; color: var(--result-color); font-family: var(--font-body); font-size: 13px; }
+.rch-confidence-value small { margin-top: 5px; color: var(--muted); font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+
+.rch-result-age { display: flex; align-items: center; gap: 11px; margin: 0 25px 22px; padding: 11px 13px; border: 1px solid #eee3cf; border-radius: 13px; background: #fcf8ef; }
+.rch-result-age > span { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; color: #8d5b13; border-radius: 10px; background: #f7e6bd; }
+.rch-result-age .ico { width: 17px; height: 17px; }
+.rch-result-age small { display: block; color: var(--muted); font-size: 10px; }
+.rch-result-age strong { display: block; margin-top: 2px; color: var(--propolis); font-size: 13px; }
+
+.rch-probabilities { margin: 0 25px 25px; padding: 18px; border: 1px solid #e9deca; border-radius: 17px; background: #fff; }
+.rch-probabilities > header { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 17px; }
+.rch-probabilities > header > div { display: flex; align-items: center; gap: 9px; }
+.rch-probabilities-icon { display: grid; place-items: center; width: 31px; height: 31px; color: #835815; border-radius: 9px; background: #f8e8c3; }
+.rch-probabilities-icon .ico { width: 16px; height: 16px; }
+.rch-probabilities h3 { margin: 0; color: var(--propolis); font-size: 14px; }
+.rch-probabilities > header > small { color: var(--muted); font-size: 9.5px; }
+.rch-probability-list { display: grid; gap: 14px; }
+.rch-probability { --probability-color: #567d45; }
+.rch-probability.is-watch { --probability-color: #c18418; }
+.rch-probability.is-risk { --probability-color: #bd5140; }
+.rch-probability-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 7px; }
+.rch-probability-head > span { display: inline-flex; align-items: center; gap: 7px; color: #5f5144; font-size: 12px; font-weight: 700; }
+.rch-probability-head i { width: 8px; height: 8px; border-radius: 50%; background: var(--probability-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--probability-color), white 78%); }
+.rch-probability-head strong { color: var(--probability-color); font-size: 12.5px; }
+.rch-probability-track { overflow: hidden; height: 10px; border-radius: 999px; background: #eee9df; }
+.rch-probability-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--probability-color), white 24%), var(--probability-color)); transition: width 650ms ease; }
+
+@media (max-width: 1120px) {
+  .rch-prediction-grid { grid-template-columns: 1fr; }
+  .rch-ai-class-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rch-ai-class { grid-template-columns: 1fr; align-content: start; }
+}
+
+@media (max-width: 760px) {
+  .rch-ai-class-grid { grid-template-columns: 1fr; }
+  .rch-ai-class { grid-template-columns: 46px minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .rch-ai-guide { padding: 19px; }
+  .rch-ai-guide-head { grid-template-columns: 42px minmax(0, 1fr); gap: 11px; }
+  .rch-ai-guide-icon { width: 42px; height: 46px; }
+  .rch-result-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .rch-result-state p { margin-inline: auto; }
+  .rch-result-age { margin-inline: 18px; }
+  .rch-probabilities { margin-inline: 18px; padding: 15px; }
+  .rch-probabilities > header { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rch-ai-class,
+  .rch-probability-track > span { transition: none; }
+}

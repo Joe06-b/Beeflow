@@ -1,0 +1,78 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Fiche intelligente de {{ ruche.code_ruche }} | BeeFlow{% endblock %}
+{% block body_class %}page-ruches-front{% endblock %}
+{% block body_attrs %}data-honeycomb="soft"{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ruches_front.css' %}?v=20261202-1">{% endblock %}
+
+{% block content %}
+<main class="rf-page rf-ai-page">
+  <nav class="breadcrumb rf-breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:liste' %}">Gestion des ruches</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:detail' ruche.pk %}">{{ ruche.code_ruche }}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Fiche intelligente</span>
+  </nav>
+
+  <section class="rf-capacity-head">
+    <div>
+      <span class="rf-kicker">Description personnalisée par IA</span>
+      <h1>{{ ruche.code_ruche }}</h1>
+      <p>{{ ruche.type_label }} <b>•</b> {{ ruche.race_label }}</p>
+    </div>
+    <a class="rf-back" href="{% url 'ruches_front:detail' ruche.pk %}">
+      <span aria-hidden="true">←</span> Retour aux détails
+    </a>
+  </section>
+
+  <section class="rf-ai-layout">
+    <aside class="rf-ai-facts">
+      <div class="rf-ai-icon">{% include "includes/icon.html" with i="hive" %}</div>
+      <h2>Données utilisées</h2>
+      <dl>
+        <div><dt>Type</dt><dd>{{ ruche.type_label }}</dd></div>
+        <div><dt>Race</dt><dd>{{ ruche.race_label }}</dd></div>
+        <div><dt>Installation</dt><dd>{{ ruche.date_installation|date:"d/m/Y" }}</dd></div>
+        <div><dt>Population</dt><dd>{{ ruche.nombre_abeilles }} abeilles</dd></div>
+        <div><dt>Reine</dt><dd>{{ ruche.presence_reine|yesno:"Présente,Absente" }}</dd></div>
+        <div><dt>État</dt><dd>{{ ruche.get_etat_predit_display }}</dd></div>
+      </dl>
+    </aside>
+
+    <article class="rf-ai-sheet">
+      {% if erreur_ia %}
+        <div class="rf-ai-error" role="alert">
+          {% include "includes/icon.html" with i="alert" %}
+          <div><strong>La fiche n'a pas pu être générée</strong><p>{{ erreur_ia }}</p></div>
+        </div>
+      {% elif description_ia %}
+        <header>
+          <span>{% include "includes/icon.html" with i="flask" %}</span>
+          <div><small>Générée avec IA</small><h2>Fiche descriptive intelligente</h2></div>
+        </header>
+        <div class="rf-ai-description">{{ description_ia|linebreaks }}</div>
+      {% else %}
+        <div class="rf-ai-empty">
+          <span>{% include "includes/icon.html" with i="flask" %}</span>
+          <h2>Fiche prête à être générée</h2>
+          <p>La description utilisera uniquement les caractéristiques affichées de cette ruche.</p>
+        </div>
+      {% endif %}
+
+      <form method="post" class="rf-ai-generate-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-honey">
+          {% include "includes/icon.html" with i="flask" %}
+          {% if description_ia %}Régénérer la description{% else %}Générer la description{% endif %}
+        </button>
+      </form>
+    </article>
+  </section>
+
+  <p class="rf-capacity-note">Cette fiche est une aide descriptive générée à partir des données disponibles. Elle ne remplace pas une inspection sanitaire.</p>
+</main>
+{% endblock %}

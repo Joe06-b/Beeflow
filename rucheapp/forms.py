@@ -1,3 +1,5 @@
+from datetime import date
+
 from django import forms
 from django.contrib.auth import get_user_model
 
@@ -120,3 +122,45 @@ class RucheFrontForm(RucheForm):
 
     class Meta(RucheForm.Meta):
         fields = [champ for champ in RucheForm.Meta.fields if champ != "user"]
+
+
+class PredictionRucheForm(forms.Form):
+    type_ruche = forms.ChoiceField(
+        choices=TypeRuche.choices,
+        label="Type de ruche",
+        widget=forms.Select(attrs={"class": "bf-select"}),
+    )
+    race_abeilles = forms.ChoiceField(
+        choices=RaceAbeilles.choices,
+        label="Race des abeilles",
+        widget=forms.Select(attrs={"class": "bf-select"}),
+    )
+    date_installation = forms.DateField(
+        label="Date d'installation",
+        widget=forms.DateInput(attrs={"class": "bf-input", "type": "date"}),
+        help_text="Cette date permet de calculer automatiquement l'ancienneté de la ruche.",
+    )
+    presence_reine = forms.BooleanField(
+        required=False,
+        initial=True,
+        label="Présence de la reine",
+        widget=forms.CheckboxInput(attrs={"class": "rch-checkbox"}),
+    )
+    nombre_abeilles = forms.IntegerField(
+        min_value=1,
+        max_value=100_000,
+        label="Population estimée d'abeilles",
+        widget=forms.NumberInput(
+            attrs={"class": "bf-input", "min": 1, "max": 100_000, "step": 1}
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["date_installation"].widget.attrs["max"] = date.today().isoformat()
+
+    def clean_date_installation(self):
+        valeur = self.cleaned_data["date_installation"]
+        if valeur > date.today():
+            raise forms.ValidationError("La date d'installation ne peut pas être dans le futur.")
+        return valeur

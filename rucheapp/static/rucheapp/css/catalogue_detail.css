@@ -1,0 +1,11 @@
+/* Ajustement du bouton Fiche IA — palette miel BeeFlow. */
+.rf-detail-action-icon.is-ai {
+  color: #76501a;
+  border-color: #e3c77f;
+  background: #fff2c9;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5);
+}
+
+.rf-detail-action-icon.is-ai .ico { color: #8b5b19; }
+.rf-detail-action-icon.is-ai:hover { color: #58380f; background: #f8e3a3; border-color: #d8b660; }
+.rf-detail-action-icon.is-ai:focus-visible { box-shadow: 0 0 0 3px rgba(232, 163, 23, .28); }

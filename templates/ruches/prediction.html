@@ -1,0 +1,87 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Prédiction IA des ruches | BeeFlow administration{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ruche.css' %}">{% endblock %}
+
+{% block content %}
+{% include "ruches/_onglets.html" with onglet="prediction" %}
+
+<div class="rch-prediction-grid">
+  <form method="post" class="panel rch-form rch-prediction-form" novalidate>
+    {% csrf_token %}
+    <div class="rch-form-head">
+      <span class="hex hex-honey">{% include "includes/icon.html" with i="flask" %}</span>
+      <div>
+        <h1>Prédire l'état d'une ruche</h1>
+        <p>Renseignez les caractéristiques observées pour obtenir l'une des trois classes.</p>
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}<div>{{ form.non_field_errors }}</div></div>
+    {% endif %}
+
+    <fieldset class="rch-fieldset">
+      <legend>{% include "includes/icon.html" with i="hive" %} Caractéristiques de la ruche</legend>
+      <div class="form-row">
+        {% include "ruches/_field.html" with champ=form.type_ruche %}
+        {% include "ruches/_field.html" with champ=form.race_abeilles %}
+      </div>
+      <div class="form-row">
+        {% include "ruches/_field.html" with champ=form.date_installation %}
+        {% include "ruches/_field.html" with champ=form.nombre_abeilles %}
+      </div>
+      <div class="field{% if form.presence_reine.errors %} has-error{% endif %}">
+        <label class="rch-check-row" for="{{ form.presence_reine.id_for_label }}">
+          {{ form.presence_reine }}
+          <span><strong>{{ form.presence_reine.label }}</strong><small>Cochez si une reine est actuellement présente.</small></span>
+        </label>
+        {% for erreur in form.presence_reine.errors %}<span class="field-error">{{ erreur }}</span>{% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="rch-prediction-actions">
+      <button type="submit" class="btn btn-honey">{% include "includes/icon.html" with i="flask" %} Prédire l'état</button>
+    </div>
+  </form>
+
+  <aside class="stack">
+    {% if resultat_prediction %}
+      <section class="panel rch-prediction-result" aria-live="polite">
+        <span class="eyebrow">Résultat du modèle</span>
+        <div class="rch-prediction-result-head">
+          <div>
+            <h2>État prédit</h2>
+            <span class="badge {{ resultat_prediction.classe_css }}">{{ resultat_prediction.label }}</span>
+          </div>
+          <strong class="rch-confidence">{{ resultat_prediction.confiance }}<small>% de confiance</small></strong>
+        </div>
+        <p class="muted">Ancienneté calculée : {{ resultat_prediction.anciennete_jours }} jours.</p>
+        <div class="rch-probabilities">
+          {% for probabilite in resultat_prediction.probabilites %}
+            <div>
+              <span>{{ probabilite.label }}</span>
+              <strong>{{ probabilite.pourcentage }} %</strong>
+              <progress max="100" value="{{ probabilite.pourcentage|stringformat:'s' }}">{{ probabilite.pourcentage }} %</progress>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% else %}
+      <section class="panel rch-prediction-help">
+        <h2>{% include "includes/icon.html" with i="chart" %} Classification en 3 classes</h2>
+        <ul>
+          <li><span class="badge rch-state-bon">Bon</span> situation estimée stable.</li>
+          <li><span class="badge rch-state-surveillance">À surveiller</span> contrôle recommandé.</li>
+          <li><span class="badge rch-state-risque">Risque élevé</span> vérification rapide conseillée.</li>
+        </ul>
+      </section>
+    {% endif %}
+    <div class="notice is-warn">
+      {% include "includes/icon.html" with i="alert" %}
+      <div><strong>Aide à la décision</strong><p>Cette prédiction provient d'un modèle entraîné sur des données synthétiques. Elle ne remplace pas une inspection sanitaire.</p></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

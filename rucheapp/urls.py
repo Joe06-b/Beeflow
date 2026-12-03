@@ -6,6 +6,7 @@ from .views import (
     RucheDetailView,
     RucheExportPdfView,
     RucheListView,
+    RuchePredictionView,
     RucheHistoriqueView,
     HistoriqueRucheDeleteView,
     RucheStatistiquesView,
@@ -20,6 +21,7 @@ urlpatterns = [
     path("", RucheListView.as_view(), name="liste"),
     path("statistiques/", RucheStatistiquesView.as_view(), name="statistiques"),
     path("historique/", RucheHistoriqueView.as_view(), name="historique"),
+    path("prediction/", RuchePredictionView.as_view(), name="prediction"),
     path(
         "historique/<int:pk>/supprimer/",
         HistoriqueRucheDeleteView.as_view(),

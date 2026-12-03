@@ -1,0 +1,141 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Prédiction IA des ruches | BeeFlow administration{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/ruche.css' %}">
+  <link rel="stylesheet" href="{% static 'rucheapp/css/prediction.css' %}?v=20261203-2">
+{% endblock %}
+
+{% block content %}
+{% include "ruches/_onglets.html" with onglet="prediction" %}
+
+<div class="rch-prediction-grid">
+  <form method="post" class="panel rch-form rch-prediction-form" novalidate>
+    {% csrf_token %}
+    <div class="rch-form-head">
+      <span class="hex hex-honey">{% include "includes/icon.html" with i="flask" %}</span>
+      <div>
+        <h1>Prédire l'état d'une ruche</h1>
+        <p>Renseignez les caractéristiques observées pour obtenir l'une des trois classes.</p>
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}<div>{{ form.non_field_errors }}</div></div>
+    {% endif %}
+
+    <fieldset class="rch-fieldset">
+      <legend>{% include "includes/icon.html" with i="hive" %} Caractéristiques de la ruche</legend>
+      <div class="form-row">
+        {% include "ruches/_field.html" with champ=form.type_ruche %}
+        {% include "ruches/_field.html" with champ=form.race_abeilles %}
+      </div>
+      <div class="form-row">
+        {% include "ruches/_field.html" with champ=form.date_installation %}
+        {% include "ruches/_field.html" with champ=form.nombre_abeilles %}
+      </div>
+      <div class="field{% if form.presence_reine.errors %} has-error{% endif %}">
+        <label class="rch-check-row" for="{{ form.presence_reine.id_for_label }}">
+          {{ form.presence_reine }}
+          <span><strong>{{ form.presence_reine.label }}</strong><small>Cochez si une reine est actuellement présente.</small></span>
+        </label>
+        {% for erreur in form.presence_reine.errors %}<span class="field-error">{{ erreur }}</span>{% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="rch-prediction-actions">
+      <button type="submit" class="btn btn-honey">{% include "includes/icon.html" with i="flask" %} Prédire l'état</button>
+    </div>
+  </form>
+
+  <aside class="rch-prediction-aside">
+    {% if resultat_prediction %}
+      <section class="panel rch-prediction-result {{ resultat_prediction.classe_css }}" aria-live="polite">
+        <header class="rch-result-title">
+          <span class="rch-result-title-icon">{% include "includes/icon.html" with i="flask" %}</span>
+          <div><span>Résultat du modèle</span><h2>Analyse de la ruche</h2></div>
+        </header>
+
+        <div class="rch-result-hero">
+          <div class="rch-result-state">
+            <small>État prédit</small>
+            <div class="rch-result-state-pill">
+              <span>
+                {% if resultat_prediction.etat == "Bon" %}
+                  {% include "includes/icon.html" with i="check" %}
+                {% elif resultat_prediction.etat == "A_Surveiller" %}
+                  {% include "includes/icon.html" with i="eye" %}
+                {% else %}
+                  {% include "includes/icon.html" with i="alert" %}
+                {% endif %}
+              </span>
+              <strong>{{ resultat_prediction.label }}</strong>
+            </div>
+            <p>Classification obtenue à partir des caractéristiques renseignées.</p>
+          </div>
+
+          <div class="rch-confidence-ring" style="--confidence: {{ resultat_prediction.confiance|stringformat:'s' }}" aria-label="Confiance du modèle : {{ resultat_prediction.confiance }} pour cent">
+            <div class="rch-confidence-value">
+              <strong>{{ resultat_prediction.confiance }}<span>%</span></strong>
+              <small>confiance</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="rch-result-age">
+          <span>{% include "includes/icon.html" with i="clock" %}</span>
+          <div><small>Ancienneté calculée</small><strong>{{ resultat_prediction.anciennete_jours }} jours</strong></div>
+        </div>
+
+        <section class="rch-probabilities" aria-labelledby="rch-probabilities-title">
+          <header>
+            <div><span class="rch-probabilities-icon">{% include "includes/icon.html" with i="chart" %}</span><h3 id="rch-probabilities-title">Répartition des probabilités</h3></div>
+            <small>Comparaison des 3 classes</small>
+          </header>
+          <div class="rch-probability-list">
+            {% for probabilite in resultat_prediction.probabilites %}
+              <article class="rch-probability {% if probabilite.valeur == 'Bon' %}is-good{% elif probabilite.valeur == 'A_Surveiller' %}is-watch{% else %}is-risk{% endif %}">
+                <div class="rch-probability-head">
+                  <span><i></i>{{ probabilite.label }}</span>
+                  <strong>{{ probabilite.pourcentage }} %</strong>
+                </div>
+                <div class="rch-probability-track" role="progressbar" aria-label="Probabilité {{ probabilite.label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ probabilite.pourcentage|stringformat:'s' }}">
+                  <span style="width: {{ probabilite.pourcentage|stringformat:'s' }}%"></span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      </section>
+    {% else %}
+      <section class="panel rch-ai-guide">
+        <header class="rch-ai-guide-head">
+          <span class="rch-ai-guide-icon">{% include "includes/icon.html" with i="chart" %}</span>
+          <div>
+            <span class="rch-ai-eyebrow">Lecture du résultat</span>
+            <h2>Classification en 3 classes</h2>
+            <p>Le modèle estime le niveau d'attention à accorder à la colonie.</p>
+          </div>
+        </header>
+
+        <div class="rch-ai-class-grid">
+          <article class="rch-ai-class is-good">
+            <span class="rch-ai-class-icon">{% include "includes/icon.html" with i="check" %}</span>
+            <div><small>Classe 1</small><h3>Bon</h3><p>Situation estimée stable.</p></div>
+          </article>
+          <article class="rch-ai-class is-watch">
+            <span class="rch-ai-class-icon">{% include "includes/icon.html" with i="eye" %}</span>
+            <div><small>Classe 2</small><h3>À surveiller</h3><p>Un contrôle est recommandé.</p></div>
+          </article>
+          <article class="rch-ai-class is-risk">
+            <span class="rch-ai-class-icon">{% include "includes/icon.html" with i="alert" %}</span>
+            <div><small>Classe 3</small><h3>Risque élevé</h3><p>Une vérification rapide est conseillée.</p></div>
+          </article>
+        </div>
+      </section>
+    {% endif %}
+
+  </aside>
+</div>
+{% endblock %}

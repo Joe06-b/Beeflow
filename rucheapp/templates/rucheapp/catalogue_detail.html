@@ -1,0 +1,73 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}{{ ruche.code_ruche }} | BeeFlow{% endblock %}
+{% block body_class %}page-ruches-front{% endblock %}
+{% block body_attrs %}data-honeycomb="soft"{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/ruches_front.css' %}">
+  <link rel="stylesheet" href="{% static 'rucheapp/css/catalogue_detail.css' %}?v=20261203-1">
+{% endblock %}
+
+{% block content %}
+<main class="rf-page rf-detail-page">
+  <nav class="breadcrumb rf-breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:liste' %}">Gestion des ruches</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">{{ ruche.code_ruche }}</span>
+  </nav>
+  <article class="rf-detail-card {{ ruche.etat_css }}">
+    <header class="rf-detail-head">
+      <div class="rf-detail-identity">
+        <img class="rf-detail-thumb rf-photo-{{ ruche.type_ruche|slugify }}" src="{% get_static_prefix %}img/ruches/{{ ruche.type_ruche|slugify }}.png" alt="Photo d'une ruche {{ ruche.type_label }}">
+        <div><span>Détail de la colonie</span><h1>{{ ruche.code_ruche }}</h1><p>{{ ruche.type_label }} <b>•</b> {{ ruche.race_label }}</p></div>
+      </div>
+      <div class="rf-detail-side">
+        <span class="rf-state {{ ruche.etat_css }}"><i></i>{{ ruche.get_etat_predit_display }}</span>
+        {% if user.is_authenticated and user.role == "apiculteur" %}
+          <div class="rf-detail-actions">
+            <a class="rf-detail-action-icon is-capacity" href="{% url 'ruches_front:capacite' ruche.pk %}" title="Gérer la capacité de {{ ruche.code_ruche }}" aria-label="Gérer la capacité de la ruche {{ ruche.code_ruche }}">
+              <svg class="rf-gauge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 16.5a8 8 0 1 1 15.2 0"/><path d="m12 14 3.2-4.1"/><circle cx="12" cy="14" r="1.25"/></svg>
+              <span>Capacité</span>
+            </a>
+            <form method="post" action="{% url 'ruches_front:fiche_intelligente' ruche.pk %}" class="rf-detail-ai-form">
+              {% csrf_token %}
+              <button class="rf-detail-action-icon is-ai" type="submit" title="Générer la fiche intelligente de {{ ruche.code_ruche }}" aria-label="Générer la fiche intelligente de la ruche {{ ruche.code_ruche }}">
+                {% include "includes/icon.html" with i="flask" %}
+                <span>Fiche IA</span>
+              </button>
+            </form>
+            <a class="rf-detail-action-icon is-edit" href="{% url 'ruches_front:modifier' ruche.pk %}" title="Modifier {{ ruche.code_ruche }}" aria-label="Modifier la ruche {{ ruche.code_ruche }}">{% include "includes/icon.html" with i="edit" %}<span class="sr-only">Modifier</span></a>
+            <a class="rf-detail-action-icon is-delete" href="{% url 'ruches_front:supprimer' ruche.pk %}" title="Supprimer {{ ruche.code_ruche }}" aria-label="Supprimer la ruche {{ ruche.code_ruche }}">{% include "includes/icon.html" with i="trash" %}<span class="sr-only">Supprimer</span></a>
+          </div>
+        {% endif %}
+      </div>
+    </header>
+    <div class="rf-detail-body">
+      <section class="rf-hive-picture">
+        <div class="rf-hive-3d-stage" data-hive-3d tabindex="0" role="group" aria-label="Vue 3D interactive de la ruche {{ ruche.code_ruche }}">
+          <div class="rf-hive-3d-shell" data-hive-3d-shell>
+            <div class="rf-hive-3d-face rf-hive-3d-front"><img class="rf-detail-photo rf-photo-{{ ruche.type_ruche|slugify }}" src="{% get_static_prefix %}img/ruches/{{ ruche.type_ruche|slugify }}.png" alt="Photo d'une ruche {{ ruche.type_label }}"></div>
+            <div class="rf-hive-3d-face rf-hive-3d-back" aria-hidden="true"><span class="rf-hive-3d-back-icon">{% include "includes/icon.html" with i="hive" %}</span><strong>{{ ruche.code_ruche }}</strong><small>{{ ruche.type_label }} • {{ ruche.race_label }}</small></div>
+          </div>
+        </div>
+        <p>Ruche de type <strong>{{ ruche.type_label }}</strong></p>
+      </section>
+      <dl class="rf-detail-facts">
+        <div><dt>Type de ruche</dt><dd>{{ ruche.type_label }}</dd></div>
+        <div><dt>Race d'abeilles</dt><dd>{{ ruche.race_label }}</dd></div>
+        <div><dt>Date d'installation</dt><dd>{{ ruche.date_installation|date:"d/m/Y" }}</dd></div>
+        <div><dt>Population</dt><dd>{{ ruche.nombre_abeilles }} abeilles</dd></div>
+        <div><dt>Reine présente</dt><dd class="{% if ruche.presence_reine %}rf-yes{% else %}rf-no{% endif %}">{{ ruche.presence_reine|yesno:"Oui,Non" }}</dd></div>
+        <div><dt>État de la colonie</dt><dd>{{ ruche.get_etat_predit_display }}</dd></div>
+        <div><dt>Utilisateur</dt><dd>{% if ruche.user %}#{{ ruche.user_id }} — {{ ruche.user }}{% else %}Non renseigné{% endif %}</dd></div>
+        <div><dt>Environnement</dt><dd>{% if ruche.idZone %}Zone #{{ ruche.idZone }}{% else %}Non renseigné{% endif %}</dd></div>
+      </dl>
+    </div>
+  </article>
+</main>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/ruches_front.js' %}"></script>{% endblock %}
