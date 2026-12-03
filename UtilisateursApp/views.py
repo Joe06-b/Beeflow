@@ -512,6 +512,13 @@ class BeeFlowLoginView(DjangoLoginView):
         if request.user.is_authenticated:
             return redirect('dispatch_connexion')
         return super().dispatch(request, *args, **kwargs)
+    def form_valid(self, form):
+        if self.request.POST.get('remember'):
+            self.request.session.set_expiry(86400)  # 24 heures
+        else:
+            self.request.session.set_expiry(0)  # expire à la fermeture du navigateur
+        return super().form_valid(form)
+
     def form_invalid(self, form):
         messages.error(
             self.request,

@@ -78,8 +78,8 @@
     --ring: 0 0 0 3px rgba(233, 185, 73, .45);
 
     /* Curseur abeille */
-    --cursor: url("../img/cursor-bee.svg") 8 8, auto;
-    --cursor-pointer: url("../img/cursor-bee-pointer.svg") 8 8, pointer;
+    --cursor: url("/static/img/cursor-bee.svg") 8 8, auto;
+    --cursor-pointer: url("/static/img/cursor-bee-pointer.svg") 8 8, pointer;
 
     --sidebar-w: 264px;
 }
