@@ -7,8 +7,18 @@
 {% block content %}
 <section class="panel env-confirm env-confirm-bo">
   <span class="hex env-confirm-icon">{% include "includes/icon.html" with i="trash" %}</span>
-  <h1>{% if multiple %}Supprimer {{ zones|length }} zone{{ zones|length|pluralize }} ?{% else %}Supprimer cette zone ?{% endif %}</h1>
+  <h1>{% if multiple %}Supprimer {{ nb_supprimables }} zone{{ nb_supprimables|pluralize }} ?{% else %}Supprimer cette zone ?{% endif %}</h1>
   <p class="muted">Cette action est définitive : toutes les caractéristiques et mesures environnementales listées ci-dessous seront effacées.</p>
+
+  {% if not ruches_verifiables %}
+  <div class="notice is-bad" data-suppression-bloquee>{% include "includes/icon.html" with i="alert" %}
+    <div><strong>Suppression impossible</strong>La présence de ruches rattachées ne peut pas être vérifiée pour le moment. Par précaution, aucune zone ne sera supprimée.</div>
+  </div>
+  {% elif nb_supprimables < zones|length %}
+  <div class="notice is-bad" data-suppression-bloquee>{% include "includes/icon.html" with i="hive" %}
+    <div><strong>Zone{{ zones|length|pluralize }} avec ruches rattachées</strong>Les zones marquées « Conservée » ne seront pas supprimées : rattachez d'abord leurs ruches à une autre zone.</div>
+  </div>
+  {% endif %}
 
   <div class="table-scroll env-confirm-table">
     <table class="table">
@@ -21,6 +31,7 @@
           <th>Température</th>
           <th>Floraison</th>
           <th>Date mesure</th>
+          <th>Ruches rattachées</th>
         </tr>
       </thead>
       <tbody>
@@ -31,8 +42,13 @@
           <td><span class="badge badge-{{ z.typeVegetation|lower }}">{{ z.get_typeVegetation_display }}</span></td>
           <td>{{ z.surface }} ha</td>
           <td>{{ z.temperature }} °C</td>
-          <td><span class="badge lvl-{{ z.niveauFloraison|lower }}">{{ z.get_niveauFloraison_display }}</span></td>
+          <td><span class="badge {{ z.floraison_css }}">{{ z.get_niveauFloraison_display }}</span></td>
           <td>{{ z.dateMesure|date:"d/m/Y H:i" }}</td>
+          <td>
+            {% if not ruches_verifiables %}<span class="muted small">Vérification impossible</span>
+            {% elif z.ruches_rattachees %}<span class="badge is-bad">Conservée</span> <span class="small">{{ z.ruches_rattachees|join:", " }}</span>
+            {% else %}<span class="muted small">Aucune</span>{% endif %}
+          </td>
         </tr>
         {% endfor %}
       </tbody>
@@ -44,7 +60,7 @@
     {% csrf_token %}
     {% for z in zones %}<input type="hidden" name="ids" value="{{ z.pk }}">{% endfor %}
     <a href="{% url 'environnement_bo:liste' %}" class="btn btn-ghost">Annuler</a>
-    <button type="submit" name="confirmer" value="1" class="btn btn-danger">
+    <button type="submit" name="confirmer" value="1" class="btn btn-danger"{% if not nb_supprimables %} disabled aria-disabled="true"{% endif %}>
       {% include "includes/icon.html" with i="trash" %} Supprimer définitivement
     </button>
   </form>
@@ -52,7 +68,7 @@
   <form method="post" class="env-confirm-actions">
     {% csrf_token %}
     <a href="{% url 'environnement_bo:liste' %}" class="btn btn-ghost">Annuler</a>
-    <button type="submit" class="btn btn-danger">
+    <button type="submit" class="btn btn-danger"{% if not nb_supprimables %} disabled aria-disabled="true"{% endif %}>
       {% include "includes/icon.html" with i="trash" %} Supprimer définitivement
     </button>
   </form>

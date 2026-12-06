@@ -19,6 +19,9 @@
       <p>Zone environnementale n°{{ zone.idZone }}, mesure enregistrée le {{ zone.dateMesure|date:"j F Y à H:i" }}.</p>
     </div>
     <div class="page-actions">
+      <a href="{% url 'environnement_bo:meteo_detail' zone.pk %}" class="btn btn-ghost" data-lien-meteo-zone>
+        {% include "includes/icon.html" with i="sun" %} Météo de la zone
+      </a>
       <a href="{% url 'environnement_bo:modifier' zone.pk %}" class="btn btn-ghost">
         {% include "includes/icon.html" with i="edit" %} Modifier
       </a>
@@ -65,8 +68,12 @@
       <!-- Section 2 : Conditions météorologiques -->
       <section class="panel">
         <div class="panel-head">
-          <h2>{% include "includes/icon.html" with i="sun" %} Conditions météorologiques</h2>
+          <h2>{% include "includes/icon.html" with i="sun" %} Conditions météorologiques relevées</h2>
         </div>
+        <p class="muted small" data-dernier-releve>
+          Dernier relevé enregistré le {{ zone.dateMesure|date:"d/m/Y à H:i" }} (saisie manuelle, pas la météo actuelle).
+          {% if zone.releve_ancien %}<span class="badge is-warn">Relevé ancien</span>{% endif %}
+        </p>
         <div class="env-facts-row">
           <div>
             <dt>Température</dt>
@@ -96,7 +103,7 @@
           <div>
             <dt>Niveau de floraison</dt>
             <dd>
-              <span class="badge lvl-{{ zone.niveauFloraison|lower }}">
+              <span class="badge {{ zone.floraison_css }}">
                 {{ zone.get_niveauFloraison_display }}
               </span>
             </dd>
@@ -104,8 +111,8 @@
           <div>
             <dt>Niveau de risque</dt>
             <dd>
-              <span class="badge lvl-{{ zone.niveauRisque|lower }}">
-                {{ zone.get_niveauRisque_display }}
+              <span class="badge {{ zone.risque_css }}">
+                {{ zone.get_niveauRisque_display|default:"Non renseigné" }}
               </span>
             </dd>
           </div>
@@ -126,6 +133,21 @@
         </dl>
       </section>
 
+      <!-- Section 4 : Ruches rattachées (lecture seule du module Ruches) -->
+      <section class="panel" data-ruches-zone>
+        <div class="panel-head">
+          <h2>{% include "includes/icon.html" with i="hive" %} Ruches rattachées</h2>
+        </div>
+        {% if not ruches_verifiables %}
+        <p class="muted">Vérification impossible pour le moment : la suppression de la zone est refusée par précaution.</p>
+        {% elif ruches %}
+        <p><strong>{{ ruches|length }}</strong> ruche{{ ruches|length|pluralize }} : {{ ruches|join:", " }}</p>
+        <p class="muted small">La zone ne peut pas être supprimée tant que des ruches y sont rattachées.</p>
+        {% else %}
+        <p class="muted">Aucune ruche rattachée à cette zone.</p>
+        {% endif %}
+      </section>
+
     </div>
 
     <!-- Panneau latéral récapitulatif -->
@@ -141,12 +163,12 @@
 
       <div class="env-summary-row">
         <span class="muted small">Floraison</span>
-        <span class="badge lvl-{{ zone.niveauFloraison|lower }}">{{ zone.get_niveauFloraison_display }}</span>
+        <span class="badge {{ zone.floraison_css }}">{{ zone.get_niveauFloraison_display }}</span>
       </div>
 
       <div class="env-summary-row">
         <span class="muted small">Niveau de risque</span>
-        <span class="badge lvl-{{ zone.niveauRisque|lower }}">{{ zone.get_niveauRisque_display }}</span>
+        <span class="badge {{ zone.risque_css }}">{{ zone.get_niveauRisque_display|default:"Non renseigné" }}</span>
       </div>
 
       <div class="env-card-metric">

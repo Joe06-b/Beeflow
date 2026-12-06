@@ -24,6 +24,9 @@
       <p>Zones géographiques, flore mellifère et conditions météorologiques autour de vos ruchers.</p>
     </div>
     <div class="page-actions">
+      <a href="{% url 'environnement:alertes' %}" class="btn btn-ghost" data-lien-alertes>
+        {% include "includes/icon.html" with i="bell" %} Alertes
+      </a>
       <a href="{% url 'environnement:meteo' %}" class="btn btn-ghost">
         {% include "includes/icon.html" with i="sun" %} Météo des zones
       </a>
@@ -32,6 +35,17 @@
       </a>
     </div>
   </header>
+
+  {% if nb_zones_a_surveiller %}
+  <div class="notice is-warn" data-zones-a-surveiller>
+    {% include "includes/icon.html" with i="alert" %}
+    <div>
+      <strong>{{ nb_zones_a_surveiller }} zone{{ nb_zones_a_surveiller|pluralize }} à surveiller</strong>
+      Risque élevé ou critique, ou relevé de plus de 30 jours.
+      <a href="{% url 'environnement:alertes' %}">Voir les alertes</a>
+    </div>
+  </div>
+  {% endif %}
 
   <!-- Indicateurs de synthèse -->
   <section class="kpis kpis-3" aria-label="Résumé">
@@ -106,7 +120,7 @@
 
 
       <summary>
-        {% include "includes/icon.html" with i="sliders" %}
+        {% include "includes/icon.html" with i="filter" %}
         Filtres avancés
         <span class="muted small">Plages numériques et période de mesure</span>
       </summary>
@@ -253,9 +267,10 @@
             <th>Végétation</th>
             <th>Surface</th>
             <th>Coordonnées</th>
-            <th>Météo</th>
+            <th>Dernier relevé</th>
             <th>Vent</th>
             <th>Floraison</th>
+            <th>Risque</th>
             <th>Date mesure</th>
             <th><span class="sr-only">Actions</span></th>
           </tr>
@@ -301,12 +316,21 @@
             <td>{{ z.vitesseVent }} km/h</td>
 
             <td>
-              <span class="badge lvl-{{ z.niveauFloraison|lower }}">
+              <span class="badge {{ z.floraison_css }}">
                 {{ z.get_niveauFloraison_display }}
               </span>
             </td>
 
-            <td>{{ z.dateMesure|date:"d/m/Y H:i" }}</td>
+            <td>
+              <span class="badge {{ z.risque_css }}">
+                {{ z.get_niveauRisque_display|default:"Non renseigné" }}
+              </span>
+            </td>
+
+            <td>
+              {{ z.dateMesure|date:"d/m/Y H:i" }}
+              {% if z.releve_ancien %}<span class="badge is-warn" title="Relevé de plus de 30 jours">Relevé ancien</span>{% endif %}
+            </td>
 
             <td>
               <div class="actions">

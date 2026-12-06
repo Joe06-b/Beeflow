@@ -33,9 +33,17 @@
 </fieldset>
 
 <fieldset class="env-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="leaf" %}</span> Floraison et date de mesure</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="leaf" %}</span> Floraison, risque et date de mesure</legend>
+  {% if form.instance.pk %}
+  <div class="notice is-warn" data-avertissement-risque>{% include "includes/icon.html" with i="alert" %}
+    <div>Si cette zone a été enregistrée avant l'ajout du niveau de risque, elle a reçu « Faible » par défaut. Vérifiez que ce niveau correspond à votre appréciation.</div>
+  </div>
+  {% endif %}
   <div class="form-row">
     {% include "frontoffice/environnementapp/_champ.html" with field=form.niveauFloraison %}
+    {% include "frontoffice/environnementapp/_champ.html" with field=form.niveauRisque %}
+  </div>
+  <div class="form-row">
     {% include "frontoffice/environnementapp/_champ.html" with field=form.dateMesure %}
   </div>
 </fieldset>

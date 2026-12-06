@@ -18,6 +18,7 @@ urlpatterns = [
         name="api_actualiser_meteo",
     ),
     path("", views.liste_environnements, name="liste"),
+    path("alertes/", views.fo_alertes, name="alertes"),
     path("ajouter/", views.ajouter_environnement, name="ajouter"),
     path("<int:pk>/", views.detail_environnement, name="detail"),
     path("<int:pk>/modifier/", views.modifier_environnement, name="modifier"),

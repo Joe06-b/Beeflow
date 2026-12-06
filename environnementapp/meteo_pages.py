@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 
 from .models import Environnement
+from .regles_apicoles import contexte_regles_meteo
 
 
 def _api_urls(namespace):
@@ -51,6 +52,7 @@ def bo_meteo_detail(request, pk):
                 kwargs={"pk": zone.pk},
             ),
             "meteo_scenarios_enabled": settings.DEBUG,
+            "regles_vol": contexte_regles_meteo(),
             "refresh_url": reverse(
                 "environnement_bo:api_actualiser_meteo",
                 kwargs={"pk": zone.pk},
@@ -66,5 +68,6 @@ def fo_meteo(request):
         {
             **_api_urls("environnement"),
             "meteo_scenarios_enabled": settings.DEBUG,
+            "regles_vol": contexte_regles_meteo(),
         },
     )

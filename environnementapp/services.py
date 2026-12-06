@@ -7,15 +7,26 @@ Logique métier du module Environnement :
 - Tri dynamique avec ordre logique des énumérations.
 """
 
+import logging
+import unicodedata
+
+from django.apps import apps
+from django.core.exceptions import FieldError
+from django.db import DatabaseError, transaction
 from django.db.models import Avg, Case, Count, IntegerField, Q, Sum, Value, When
-from django.db.models.functions import TruncDate
+from django.utils import timezone
 
 from .models import (
+    RELEVE_ANCIEN_JOURS,
+    RELEVE_RECENT_JOURS,
     Environnement,
     NiveauFloraison,
     NiveauRisque,
     TypeVegetation,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 # Ordre logique des niveaux de risque
@@ -26,20 +37,30 @@ ORDRE_RISQUE = [
     NiveauRisque.CRITIQUE,
 ]
 
+# Ordre logique des niveaux de floraison
+ORDRE_FLORAISON = [
+    NiveauFloraison.ABSENTE,
+    NiveauFloraison.FAIBLE,
+    NiveauFloraison.MOYENNE,
+    NiveauFloraison.ABONDANTE,
+]
 
-def _ordre_enum(champ, valeurs):
+
+def _ordre_enum(champ, valeurs, decroissant=False):
     """
     Construit un ordre personnalisé pour un champ énuméré.
 
     Exemple :
     Floraison : Absente -> Faible -> Moyenne -> Abondante
     Risque    : Faible -> Moyen -> Élevé -> Critique
+    Les valeurs inconnues ou vides sont toujours placées en dernier.
     """
 
+    rangs = range(len(valeurs) - 1, -1, -1) if decroissant else range(len(valeurs))
     expression = Case(
         *[
-            When(**{champ: valeur}, then=Value(index))
-            for index, valeur in enumerate(valeurs)
+            When(**{champ: valeur}, then=Value(rang))
+            for rang, valeur in zip(rangs, valeurs)
         ],
         default=Value(len(valeurs)),
         output_field=IntegerField(),
@@ -48,11 +69,39 @@ def _ordre_enum(champ, valeurs):
     return expression.asc()
 
 
-# Critères de tri disponibles
+def normaliser_texte(texte):
+    """Texte sans accents ni casse, espaces superflus retirés.
+
+    Sert à la recherche et au tri alphabétique : sous SQLite, `icontains` et
+    `order_by("nomZone")` ne traitent correctement ni les lettres accentuées
+    (« É » / « é ») ni la casse pour le tri (« abeille » après « Zone »).
+    """
+    decompose = unicodedata.normalize("NFKD", texte or "")
+    sans_accents = "".join(c for c in decompose if not unicodedata.combining(c))
+    return " ".join(sans_accents.split()).casefold()
+
+
+def _ordre_par_nom(zones):
+    """Ordre alphabétique (sans accents ni casse) appliqué au queryset."""
+    paires = sorted(
+        zones.values_list("pk", "nomZone"),
+        key=lambda paire: (normaliser_texte(paire[1]), paire[0]),
+    )
+    if not paires:
+        return zones.order_by("idZone")
+    rang = Case(
+        *[When(pk=pk, then=Value(index)) for index, (pk, _) in enumerate(paires)],
+        default=Value(len(paires)),
+        output_field=IntegerField(),
+    )
+    return zones.order_by(rang.asc(), "idZone")
+
+
+# Critères de tri disponibles (les tris par énumération ou par nom sont
+# construits dans filtrer_environnements).
 TRIS = {
     "date_desc": ["-dateMesure", "-idZone"],
     "date_asc": ["dateMesure", "idZone"],
-    "nom_asc": ["nomZone", "idZone"],
     "surface_asc": ["surface", "idZone"],
     "surface_desc": ["-surface", "-idZone"],
 }
@@ -91,10 +140,17 @@ def filtrer_environnements(donnees=None):
     # 1. RECHERCHE TEXTUELLE
     # --------------------------------------------------
 
-    q = (donnees.get("q") or "").strip()
+    # Recherche sans tenir compte des accents ni de la casse (voir
+    # normaliser_texte) : comparaison faite en Python sur les noms.
+    q = normaliser_texte(donnees.get("q"))
 
     if q:
-        zones = zones.filter(nomZone__icontains=q)
+        ids = [
+            pk
+            for pk, nom in zones.values_list("pk", "nomZone")
+            if q in normaliser_texte(nom)
+        ]
+        zones = zones.filter(pk__in=ids)
 
     # --------------------------------------------------
     # 2. FILTRES PRINCIPAUX
@@ -175,6 +231,23 @@ def filtrer_environnements(donnees=None):
             "-idZone",
         )
 
+    elif tri == "risque_desc":
+        zones = zones.order_by(
+            _ordre_enum("niveauRisque", ORDRE_RISQUE, decroissant=True),
+            "-dateMesure",
+            "-idZone",
+        )
+
+    elif tri == "floraison_desc":
+        zones = zones.order_by(
+            _ordre_enum("niveauFloraison", ORDRE_FLORAISON, decroissant=True),
+            "-dateMesure",
+            "-idZone",
+        )
+
+    elif tri == "nom_asc":
+        zones = _ordre_par_nom(zones)
+
     else:
         ordre = TRIS.get(tri, TRIS["date_desc"])
         zones = zones.order_by(*ordre)
@@ -243,24 +316,31 @@ def calculer_statistiques_environnement(filtres=None):
         ),
     }
 
-    mesures_par_jour = list(
+    # Chaque zone ne conserve qu'un seul relevé (le dernier) : il n'existe pas
+    # d'historique permettant de tracer une évolution. On présente donc
+    # l'ancienneté des derniers relevés, calculée à partir de dateMesure.
+    aujourd_hui = timezone.localdate()
+    anciennete = [0, 0, 0]
+    dates = []
+    for date_mesure in zones.order_by().values_list("dateMesure", flat=True):
+        if date_mesure is None:
+            continue
+        jour = timezone.localtime(date_mesure).date()
+        dates.append(jour)
+        age = (aujourd_hui - jour).days
+        if age <= RELEVE_RECENT_JOURS:
+            anciennete[0] += 1
+        elif age <= RELEVE_ANCIEN_JOURS:
+            anciennete[1] += 1
+        else:
+            anciennete[2] += 1
+
+    surfaces_floraison = dict(
         zones.order_by()
-        .filter(Q(temperature__isnull=False) | Q(humidite__isnull=False))
-        .annotate(jour=TruncDate("dateMesure"))
-        .values("jour")
-        .annotate(
-            temperature=Avg("temperature"),
-            humidite=Avg("humidite"),
-        )
-        .order_by("jour")
+        .values("niveauFloraison")
+        .annotate(total=Sum("surface"))
+        .values_list("niveauFloraison", "total")
     )
-    jours_temperature = sum(
-        ligne["temperature"] is not None for ligne in mesures_par_jour
-    )
-    jours_humidite = sum(
-        ligne["humidite"] is not None for ligne in mesures_par_jour
-    )
-    evolution_disponible = jours_temperature >= 2 and jours_humidite >= 2
 
     statistiques = {
         "total": totaux["nombre"] or 0,
@@ -283,6 +363,9 @@ def calculer_statistiques_environnement(filtres=None):
             else None
         ),
         "types_vegetation": totaux["types_vegetation"] or 0,
+        # Période réellement couverte par les relevés pris en compte.
+        "releve_le_plus_ancien": min(dates) if dates else None,
+        "releve_le_plus_recent": max(dates) if dates else None,
     }
     graphiques = {
         cle: {
@@ -291,11 +374,71 @@ def calculer_statistiques_environnement(filtres=None):
         }
         for cle, lignes in repartitions.items()
     }
-    graphiques["evolution"] = {
-        "disponible": evolution_disponible,
-        "labels": [ligne["jour"].strftime("%d/%m/%Y") for ligne in mesures_par_jour],
-        "temperature": [ligne["temperature"] for ligne in mesures_par_jour],
-        "humidite": [ligne["humidite"] for ligne in mesures_par_jour],
+    # Surface (ha) par niveau de floraison, dans l'ordre des libellés.
+    graphiques["floraison"]["surfaces"] = [
+        round(surfaces_floraison.get(valeur) or 0, 2)
+        for valeur, _ in NiveauFloraison.choices
+    ]
+    if len(graphiques["floraison"]["labels"]) > len(NiveauFloraison.choices):
+        non_renseigne = (surfaces_floraison.get("") or 0) + (
+            surfaces_floraison.get(None) or 0
+        )
+        graphiques["floraison"]["surfaces"].append(round(non_renseigne, 2))
+    graphiques["anciennete"] = {
+        "labels": [
+            f"{RELEVE_RECENT_JOURS} jours ou moins",
+            f"{RELEVE_RECENT_JOURS + 1} à {RELEVE_ANCIEN_JOURS} jours",
+            f"Plus de {RELEVE_ANCIEN_JOURS} jours",
+        ],
+        "data": anciennete,
     }
 
     return statistiques, graphiques
+
+
+# ---------------------------------------------------------------------------
+# Ruches rattachées à une zone (lecture seule du module rucheapp)
+# ---------------------------------------------------------------------------
+
+def _modele_ruche():
+    """Modèle Ruche obtenu sans import direct (lève LookupError s'il est absent)."""
+    return apps.get_model("rucheapp", "Ruche")
+
+
+def ruches_par_zone(ids):
+    """
+    Retourne (ruches, verifiable) pour les zones dont les identifiants sont
+    donnés : `ruches` associe chaque idZone à la liste des codes de ruches
+    rattachées ; `verifiable` vaut False si la vérification est impossible
+    (application rucheapp absente, champ idZone introuvable, table absente).
+    Dans ce cas, l'appelant doit REFUSER toute suppression.
+
+    Lecture seule : aucune donnée de rucheapp n'est modifiée. Le modèle est
+    obtenu par apps.get_model pour ne pas importer rucheapp directement.
+
+    Limite connue : Ruche.idZone est un simple entier, sans clé étrangère.
+    Une ruche rattachée entre cette vérification et la suppression de la
+    zone (création simultanée) ne peut pas être détectée : elle garderait un
+    idZone vers une zone supprimée. Seule une clé étrangère PROTECT dans
+    rucheapp l'empêcherait ; elle n'est pas ajoutée (module d'un autre membre).
+    """
+    ids = [int(i) for i in ids]
+    ruches = {i: [] for i in ids}
+    if not ids:
+        return ruches, True
+    try:
+        Ruche = _modele_ruche()
+        # Point de sauvegarde : une erreur SQL ne doit pas casser la
+        # transaction englobante éventuelle.
+        with transaction.atomic():
+            lignes = list(
+                Ruche.objects.filter(idZone__in=ids)
+                .order_by("code_ruche")
+                .values_list("idZone", "code_ruche")
+            )
+    except (LookupError, FieldError, DatabaseError) as exc:
+        logger.warning("Vérification des ruches rattachées impossible : %s", exc)
+        return ruches, False
+    for id_zone, code in lignes:
+        ruches.setdefault(id_zone, []).append(code)
+    return ruches, True

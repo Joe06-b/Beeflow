@@ -50,7 +50,7 @@
   <details class="env-advanced" {% if form.filtres_avances_actifs %}open{% endif %}>
 
     <summary>
-      {% include "includes/icon.html" with i="sliders" %}
+      {% include "includes/icon.html" with i="filter" %}
       Filtres avancés
       <span class="muted small">Plages numériques et période de mesure</span>
     </summary>
@@ -221,7 +221,7 @@
           <th>Végétation</th>
           <th>Surface</th>
           <th>Coordonnées</th>
-          <th>Météo</th>
+          <th>Dernier relevé</th>
           <th>Vent</th>
           <th>Floraison</th>
           <th>Date mesure</th>
@@ -278,12 +278,15 @@
           <td>{{ z.vitesseVent }} km/h</td>
 
           <td>
-            <span class="badge lvl-{{ z.niveauFloraison|lower }}">
+            <span class="badge {{ z.floraison_css }}">
               {{ z.get_niveauFloraison_display }}
             </span>
           </td>
 
-          <td>{{ z.dateMesure|date:"d/m/Y H:i" }}</td>
+          <td>
+            {{ z.dateMesure|date:"d/m/Y H:i" }}
+            {% if z.releve_ancien %}<span class="badge is-warn" title="Relevé de plus de 30 jours">Relevé ancien</span>{% endif %}
+          </td>
 
           <td>
             <div class="actions">

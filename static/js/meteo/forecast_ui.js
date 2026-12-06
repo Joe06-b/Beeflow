@@ -5,6 +5,11 @@ import {
     formatValue,
 } from "./format.js";
 import { sceneWeather, weatherForSelectedTime } from "./weather_state.js";
+import {
+    renderAlertBlocks,
+    renderBusinessUnavailable,
+    renderFlightConditions,
+} from "./activite_ui.js";
 
 const SIMULATION_SCENARIOS = {
     sunny: {
@@ -343,6 +348,7 @@ export function connectForecastUI(root, data, scene, simulation = null) {
             scene.setWeather(state || { active: false });
         }
         renderDayCards();
+        renderFlightConditions(root, data, activeDay, activeHour);
     }
 
     function selectDay(day) {
@@ -363,6 +369,7 @@ export function connectForecastUI(root, data, scene, simulation = null) {
 
     fillHours(initialDay);
     renderDayCards();
+    renderAlertBlocks(root, data);
     updateView();
     const controller = {
         selectDay,
@@ -384,6 +391,7 @@ export function showApiFailure(root, error, scene, simulation = null) {
     root.querySelectorAll("[data-weather-description]").forEach(element => {
         element.textContent = "Conditions indisponibles";
     });
+    renderBusinessUnavailable(root);
     if (simulation) simulation.setForecastState({ active: false });
     else scene?.setWeather({ active: false });
 }
