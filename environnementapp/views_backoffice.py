@@ -10,6 +10,7 @@ import io
 
 from django.contrib import messages
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -21,7 +22,12 @@ from .forms import (
     StatistiquesEnvironnementForm,
 )
 from .models import Environnement
-from .services import calculer_statistiques_environnement, filtrer_environnements
+from .services import (
+    calculer_statistiques_environnement,
+    filtrer_environnements,
+    ruches_par_zone,
+)
+from .views import MESSAGE_VERIFICATION_IMPOSSIBLE
 
 
 TEMPLATE_DIR = "backoffice/environnementapp/"
@@ -122,6 +128,7 @@ def bo_ajouter(request):
 
 def bo_detail(request, pk):
     zone = get_object_or_404(Environnement, pk=pk)
+    ruches, verifiable = ruches_par_zone([zone.pk])
 
     return render(
         request,
@@ -129,8 +136,19 @@ def bo_detail(request, pk):
         _contexte(
             f"Zone : {zone.nomZone}",
             zone=zone,
+            ruches=ruches.get(zone.pk, []),
+            ruches_verifiables=verifiable,
         ),
     )
+
+
+def _annoter_ruches(zones):
+    """Ajoute à chaque zone la liste `ruches_rattachees` ; retourne verifiable."""
+    zones = list(zones)
+    ruches, verifiable = ruches_par_zone([z.pk for z in zones])
+    for z in zones:
+        z.ruches_rattachees = ruches.get(z.pk, [])
+    return zones, verifiable
 
 
 # ---------------------------------------------------------------------------
@@ -180,18 +198,40 @@ def bo_supprimer(request, pk):
     if request.method == "POST":
         numero = zone.idZone
 
-        zone.delete()
+        # Vérification refaite côté serveur au moment de la suppression.
+        with transaction.atomic():
+            ruches, verifiable = ruches_par_zone([zone.pk])
+            codes = ruches.get(zone.pk, [])
+            if verifiable and not codes:
+                zone.delete()
+
+        if not verifiable:
+            messages.error(request, MESSAGE_VERIFICATION_IMPOSSIBLE)
+            return redirect("environnement_bo:detail", pk=zone.pk)
+        if codes:
+            messages.error(
+                request,
+                f"Zone #{numero} non supprimée : {len(codes)} ruche(s) "
+                f"rattachée(s) ({', '.join(codes)}).",
+            )
+            return redirect("environnement_bo:detail", pk=zone.pk)
 
         messages.success(request, f"Zone #{numero} supprimée.")
 
         return redirect("environnement_bo:liste")
+
+    zones, verifiable = _annoter_ruches([zone])
 
     return render(
         request,
         TEMPLATE_DIR + "confirm_delete.html",
         _contexte(
             "Supprimer une zone",
-            zones=[zone],
+            zones=zones,
+            ruches_verifiables=verifiable,
+            nb_supprimables=(
+                sum(1 for z in zones if not z.ruches_rattachees) if verifiable else 0
+            ),
         ),
     )
 
@@ -217,14 +257,36 @@ def bo_supprimer_selection(request):
     zones = Environnement.objects.filter(pk__in=ids)
 
     if "confirmer" in request.POST:
-        nb, _ = zones.delete()
+        # Les zones et leurs ruches sont relues en base au moment de la
+        # confirmation : rien ne dépend de la page affichée auparavant.
+        with transaction.atomic():
+            zones_relues, verifiable = _annoter_ruches(zones)
+            libres = [z.pk for z in zones_relues if not z.ruches_rattachees]
+            conservees = [z for z in zones_relues if z.ruches_rattachees]
+            nb = 0
+            if verifiable and libres:
+                _, detail = Environnement.objects.filter(pk__in=libres).delete()
+                nb = detail.get(Environnement._meta.label, 0)
 
-        messages.success(
-            request,
-            f"{nb} zone(s) supprimée(s).",
-        )
+        if not verifiable:
+            messages.error(request, MESSAGE_VERIFICATION_IMPOSSIBLE)
+            return redirect("environnement_bo:liste")
+
+        message = f"{nb} zone(s) supprimée(s)."
+        if conservees:
+            message += (
+                f" {len(conservees)} zone(s) conservée(s) car des ruches y sont "
+                "rattachées : "
+                + ", ".join(f"#{z.idZone} {z.nomZone}" for z in conservees)
+                + "."
+            )
+            messages.warning(request, message)
+        else:
+            messages.success(request, message)
 
         return redirect("environnement_bo:liste")
+
+    zones, verifiable = _annoter_ruches(zones)
 
     return render(
         request,
@@ -233,6 +295,10 @@ def bo_supprimer_selection(request):
             "Supprimer des zones",
             zones=zones,
             multiple=True,
+            ruches_verifiables=verifiable,
+            nb_supprimables=(
+                sum(1 for z in zones if not z.ruches_rattachees) if verifiable else 0
+            ),
         ),
     )
 

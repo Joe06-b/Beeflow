@@ -33,16 +33,26 @@
             <td><span class="badge badge-{{ zone.typeVegetation|lower }}">{{ zone.get_typeVegetation_display }}</span></td>
             <td>{{ zone.surface }} ha</td>
             <td>{{ zone.temperature }} °C</td>
-            <td><span class="badge lvl-{{ zone.niveauFloraison|lower }}">{{ zone.get_niveauFloraison_display }}</span></td>
+            <td><span class="badge {{ zone.floraison_css }}">{{ zone.get_niveauFloraison_display }}</span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    {% if not ruches_verifiables %}
+    <div class="notice is-bad" data-suppression-bloquee>{% include "includes/icon.html" with i="alert" %}
+      <div><strong>Suppression impossible</strong>La présence de ruches rattachées à cette zone ne peut pas être vérifiée pour le moment. Par précaution, la suppression est refusée.</div>
+    </div>
+    {% elif ruches %}
+    <div class="notice is-bad" data-suppression-bloquee>{% include "includes/icon.html" with i="hive" %}
+      <div><strong>Suppression impossible</strong>{{ ruches|length }} ruche{{ ruches|length|pluralize }} rattachée{{ ruches|length|pluralize }} à cette zone : {{ ruches|join:", " }}. Rattachez-les à une autre zone avant de la supprimer.</div>
+    </div>
+    {% endif %}
+
     <form method="post" class="env-confirm-actions">
       {% csrf_token %}
       <a href="{% url 'environnement:detail' zone.pk %}" class="btn btn-ghost">Garder la zone</a>
-      <button type="submit" class="btn btn-danger">
+      <button type="submit" class="btn btn-danger"{% if suppression_bloquee %} disabled aria-disabled="true"{% endif %}>
         {% include "includes/icon.html" with i="trash" %} Supprimer définitivement
       </button>
     </form>

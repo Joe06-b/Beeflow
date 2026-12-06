@@ -104,10 +104,12 @@
     <div class="panel-head"><div><span class="meteo-kicker">TENDANCE JOURNALIÈRE</span><h2 id="meteo-detail-outlook-title">Prévisions disponibles</h2></div><span class="muted small" data-timezone></span></div>
     <div class="meteo-day-list" data-day-list aria-label="Choisir une journée"></div>
   </section>
+
+  {% include "frontoffice/environnementapp/_activite_meteo.html" %}
   <form class="meteo-csrf" aria-hidden="true">{% csrf_token %}</form>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script type="module" src="{% static 'js/meteo/meteo_backoffice.js' %}?v=3"></script>
+<script type="module" src="{% static 'js/meteo/meteo_backoffice.js' %}?v=4"></script>
 {% endblock %}

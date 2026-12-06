@@ -9,7 +9,7 @@
 {% include "backoffice/environnementapp/_onglets.html" with onglet="stats" %}
 
 {% if filtres_invalides %}
-<div class="alert error env-stats-alert" role="alert">
+<div class="alert danger env-stats-alert" role="alert">
   Certains filtres sont invalides. Les statistiques affichées ne tiennent pas compte des filtres soumis.
 </div>
 {% endif %}
@@ -76,21 +76,21 @@
     <span class="hex">{% include "includes/icon.html" with i="sun" %}</span>
     <div>
       <div class="kpi-value">{% if stats.temperature_moyenne is not None %}{{ stats.temperature_moyenne|floatformat:"1" }}{% else %}—{% endif %}<small> °C</small></div>
-      <div class="kpi-label">Température moyenne</div>
+      <div class="kpi-label">Température moyenne des derniers relevés</div>
     </div>
   </div>
   <div class="kpi">
     <span class="hex">{% include "includes/icon.html" with i="droplet" %}</span>
     <div>
       <div class="kpi-value">{% if stats.humidite_moyenne is not None %}{{ stats.humidite_moyenne|floatformat:"1" }}{% else %}—{% endif %}<small> %</small></div>
-      <div class="kpi-label">Humidité moyenne</div>
+      <div class="kpi-label">Humidité moyenne des derniers relevés</div>
     </div>
   </div>
   <div class="kpi">
     <span class="hex">{% include "includes/icon.html" with i="droplet" %}</span>
     <div>
       <div class="kpi-value">{% if stats.precipitation_moyenne is not None %}{{ stats.precipitation_moyenne|floatformat:"1" }}{% else %}—{% endif %}<small> mm</small></div>
-      <div class="kpi-label">Précipitations moyennes</div>
+      <div class="kpi-label">Précipitations moyennes des derniers relevés</div>
     </div>
   </div>
   <div class="kpi">
@@ -101,6 +101,15 @@
     </div>
   </div>
 </section>
+
+<p class="muted small env-stats-periode" data-periode-releves>
+  {% if stats.releve_le_plus_ancien %}
+  Moyennes calculées sur le dernier relevé de chaque zone (un relevé par zone), saisis du
+  {{ stats.releve_le_plus_ancien|date:"d/m/Y" }} au {{ stats.releve_le_plus_recent|date:"d/m/Y" }}.
+  {% else %}
+  Aucun relevé ne correspond aux filtres : aucune moyenne n'est calculée.
+  {% endif %}
+</p>
 
 <div class="grid-2 env-stats-grid">
   <section class="panel env-stat-chart">
@@ -135,15 +144,12 @@
   </section>
   <section class="panel env-stat-chart">
     <div class="panel-head">
-      <h2>{% include "includes/icon.html" with i="chart" %} Évolution des mesures environnementales</h2>
+      <h2>{% include "includes/icon.html" with i="clock" %} Ancienneté des derniers relevés</h2>
     </div>
-    {% if graphiques.evolution.disponible %}
-    <div class="env-chart"><canvas id="chart-evolution" role="img"
-        aria-label="Évolution quotidienne des moyennes de température et d'humidité"></canvas></div>
-    {% else %}
-    <p class="muted env-chart-empty">Les données filtrées ne couvrent pas au moins deux dates distinctes avec des
-      mesures suffisantes pour la température et l'humidité.</p>
-    {% endif %}
+    {% if stats.total %}
+    <div class="env-chart env-chart-short"><canvas id="chart-anciennete" role="img"
+        aria-label="Nombre de zones selon l'ancienneté de leur dernier relevé"></canvas></div>
+    {% else %}<p class="muted env-chart-empty">Aucune zone ne correspond aux filtres sélectionnés.</p>{% endif %}
   </section>
 </div>
 
@@ -219,7 +225,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: c => ` ${c.raw} zone(s)` } },
+            tooltip: { callbacks: { label: c => ` ${c.raw} zone(s) · ${(g.floraison.surfaces || [])[c.dataIndex] ?? 0} ha` } },
           },
           scales: {
             x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grille }, border: { display: false } },
@@ -227,50 +233,32 @@
           },
         },
       });
-    }
 
-    if (document.getElementById("chart-evolution")) {
-      new Chart(document.getElementById("chart-evolution"), {
-        type: "line",
+      new Chart(document.getElementById("chart-anciennete"), {
+        type: "bar",
         data: {
-          labels: g.evolution.labels,
-          datasets: [
-            {
-              label: "Température moyenne (°C)",
-              data: g.evolution.temperature,
-              yAxisID: "temperature",
-              borderColor: "#9C5A2E",
-              backgroundColor: "#9C5A2E",
-              borderWidth: 2,
-              pointRadius: 4,
-              tension: .3,
-            },
-            {
-              label: "Humidité moyenne (%)",
-              data: g.evolution.humidite,
-              yAxisID: "humidite",
-              borderColor: "#C98A00",
-              backgroundColor: "#C98A00",
-              borderWidth: 2,
-              pointRadius: 4,
-              tension: .3,
-            },
-          ],
+          labels: g.anciennete.labels,
+          datasets: [{
+            data: g.anciennete.data,
+            backgroundColor: ["#3F7A4A", "#E0A526", "#C65B32"],
+            borderRadius: 6,
+            maxBarThickness: 42,
+          }],
         },
         options: {
           maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
           plugins: {
-            legend: { position: "top", align: "start", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 16 } },
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => ` ${c.raw} zone(s)` } },
           },
           scales: {
+            y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grille }, border: { display: false } },
             x: { grid: { display: false }, border: { color: grille } },
-            temperature: { type: "linear", position: "left", title: { display: true, text: "°C" }, grid: { color: grille } },
-            humidite: { type: "linear", position: "right", min: 0, max: 100, title: { display: true, text: "%" }, grid: { drawOnChartArea: false } },
           },
         },
       });
     }
+
   })();
 </script>
 {% endblock %}

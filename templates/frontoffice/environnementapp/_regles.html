@@ -2,10 +2,16 @@
 <div class="panel">
   <div class="panel-head"><h2>{% include "includes/icon.html" with i="check" %} Avant d'enregistrer</h2></div>
   <ul class="env-rules">
+    <li>{% include "includes/icon.html" with i="leaf" class="ico-sm" %} Le nom de la zone doit être unique (les majuscules et minuscules ne sont pas distinguées).</li>
     <li>{% include "includes/icon.html" with i="pin" class="ico-sm" %} La surface doit être strictement positive (> 0 ha).</li>
-    <li>{% include "includes/icon.html" with i="globe" class="ico-sm" %} Coordonnées valides : lat (-90° à 90°), lon (-180° à 180°).</li>
+    <li>{% include "includes/icon.html" with i="pin" class="ico-sm" %} Coordonnées valides : lat (-90° à 90°), lon (-180° à 180°).</li>
+    <li>{% include "includes/icon.html" with i="sun" class="ico-sm" %} La température doit être comprise entre {{ form.temperature_min }} °C et {{ form.temperature_max }} °C.</li>
     <li>{% include "includes/icon.html" with i="droplet" class="ico-sm" %} L'humidité doit être comprise entre 0% et 100%.</li>
     <li>{% include "includes/icon.html" with i="sun" class="ico-sm" %} Précipitations et vitesse du vent positives ou nulles (≥ 0).</li>
     <li>{% include "includes/icon.html" with i="calendar" class="ico-sm" %} La date de mesure ne peut pas être dans le futur.</li>
+    <li>{% include "includes/icon.html" with i="alert" class="ico-sm" %} <span>Le niveau de risque est obligatoire. {{ form.mention_risque }}</span></li>
+    {% for libelle, definition in form.definitions_risque %}
+    <li data-definition-risque>{% include "includes/icon.html" with i="check" class="ico-sm" %} <span><strong>{{ libelle }}</strong> : {{ definition }}</span></li>
+    {% endfor %}
   </ul>
 </div>

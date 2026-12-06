@@ -6,11 +6,45 @@ from .models import (
     TypeVegetation,
     NiveauFloraison,
     NiveauRisque,
+    TEMPERATURE_MAX,
+    TEMPERATURE_MIN,
 )
+from .regles_apicoles import MENTION_RISQUE, definitions_risque
 
 
 class EnvironnementForm(forms.ModelForm):
     """Formulaire d'ajout et de modification d'une zone environnementale."""
+
+    # Choix obligatoire, sans valeur présélectionnée à la création.
+    niveauRisque = forms.ChoiceField(
+        label="Niveau de risque",
+        required=True,
+        choices=[("", "Sélectionner un niveau de risque")] + list(NiveauRisque.choices),
+        error_messages={"required": "Sélectionnez un niveau de risque."},
+        widget=forms.Select(attrs={
+            "class": "bf-select",
+        }),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Sans cela, la valeur par défaut du modèle (« Faible ») serait
+        # présélectionnée pour une nouvelle zone. En modification, la valeur
+        # enregistrée reste sélectionnée.
+        if not self.instance.pk and "niveauRisque" not in (kwargs.get("initial") or {}):
+            self.initial["niveauRisque"] = ""
+
+    # Bornes affichées dans le panneau de règles (source unique : models.py).
+    temperature_min = TEMPERATURE_MIN
+    temperature_max = TEMPERATURE_MAX
+
+    @property
+    def definitions_risque(self):
+        return definitions_risque()
+
+    @property
+    def mention_risque(self):
+        return MENTION_RISQUE
 
     class Meta:
         model = Environnement
@@ -26,6 +60,7 @@ class EnvironnementForm(forms.ModelForm):
             "precipitation",
             "vitesseVent",
             "niveauFloraison",
+            "niveauRisque",
             "dateMesure",
         ]
 
@@ -56,6 +91,8 @@ class EnvironnementForm(forms.ModelForm):
             "temperature": forms.NumberInput(attrs={
                 "class": "bf-input",
                 "step": "any",
+                "min": TEMPERATURE_MIN,
+                "max": TEMPERATURE_MAX,
             }),
             "humidite": forms.NumberInput(attrs={
                 "class": "bf-input",
@@ -277,6 +314,8 @@ class RechercheEnvironnementForm(forms.Form):
         ("surface_asc", "Surface : croissante"),
         ("surface_desc", "Surface : décroissante"),
         ("risque_asc", "Niveau de risque : faible à critique"),
+        ("risque_desc", "Niveau de risque : critique à faible"),
+        ("floraison_desc", "Floraison : abondante à absente"),
     ]
 
     tri = forms.ChoiceField(

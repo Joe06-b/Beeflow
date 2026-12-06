@@ -1,0 +1,14 @@
+{# 5.12 / 5.13 : règles et sources affichées sur les pages météo et la page des alertes. Contexte : regles_vol (regles_apicoles.contexte_regles_meteo). #}
+<details class="meteo-activity-rules" data-regles-activite>
+  <summary>{% include "includes/icon.html" with i="note" class="ico-sm" %} Règles, seuils et sources</summary>
+  <ul class="env-rules">
+    {% for regle in regles_vol.criteres %}
+    <li>{% include "includes/icon.html" with i="check" class="ico-sm" %} <span><strong>{{ regle.critere }}</strong> : {{ regle.regle }} <span class="muted small">Statut : {{ regle.statut }}. Source : {{ regle.source }}.</span></span></li>
+    {% endfor %}
+    {% for alerte in regles_vol.alertes %}
+    <li>{% include "includes/icon.html" with i="bell" class="ico-sm" %} <span><strong>{{ alerte.label }}</strong> : {{ alerte.threshold }} <span class="muted small">Statut : {{ alerte.status }}.</span></span></li>
+    {% endfor %}
+    <li>{% include "includes/icon.html" with i="clock" class="ico-sm" %} <span>{{ regles_vol.fenetre }}</span></li>
+    <li>{% include "includes/icon.html" with i="calendar" class="ico-sm" %} <span>{{ regles_vol.trois_jours }}</span></li>
+  </ul>
+</details>

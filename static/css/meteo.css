@@ -708,6 +708,54 @@
     }
 }
 
+/* 5.12 / 5.13 : créneaux d'activité de vol et blocs d'alertes */
+.meteo-alert-blocks {
+    margin-top: 18px;
+    align-items: start;
+}
+
+.meteo-alert-blocks .meteo-outlook {
+    margin-top: 0;
+}
+
+.meteo-activity-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 16px;
+}
+
+.meteo-activity-slot {
+    min-width: 52px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #F1ECE3;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.meteo-activity-slot.is-good { background: var(--good-bg); color: var(--good); }
+.meteo-activity-slot.is-warn { background: var(--warn-bg); color: var(--warn); }
+.meteo-activity-slot.is-bad { background: var(--bad-bg); color: var(--bad); }
+
+.meteo-activity-slot[aria-pressed="true"] {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+.meteo-activity-rules {
+    margin-top: 16px;
+}
+
+.meteo-activity-rules summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .meteo-day-card {
         transition: none;

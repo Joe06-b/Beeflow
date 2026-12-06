@@ -1,0 +1,42 @@
+{# 5.12 et 5.13 A/B : blocs remplis par static/js/meteo/activite_ui.js à partir de la réponse de l'API météo (aucun appel supplémentaire). #}
+<section class="meteo-outlook panel" data-flight-panel aria-labelledby="meteo-flight-title">
+  <div class="panel-head">
+    <div>
+      <span class="meteo-kicker">ACTIVITÉ DE VOL</span>
+      <h2 id="meteo-flight-title">{{ regles_vol.titre }}</h2>
+    </div>
+    <span class="muted small" data-flight-day></span>
+  </div>
+  <div class="notice is-warn" data-mention-vol>
+    {% include "includes/icon.html" with i="alert" %}
+    <div><strong>Estimation indicative</strong>{{ regles_vol.mention }}</div>
+  </div>
+  <div data-flight-summary><p class="muted small">En attente des prévisions…</p></div>
+  <div class="meteo-activity-slots" data-flight-slots aria-label="Créneaux horaires de la journée"></div>
+  <div data-flight-detail></div>
+  {% include "frontoffice/environnementapp/_regles_activite.html" %}
+</section>
+
+<div class="grid-2 meteo-alert-blocks">
+  <section class="meteo-outlook panel" data-alerts-panel aria-labelledby="meteo-alerts-title">
+    <div class="panel-head">
+      <div>
+        <span class="meteo-kicker">SEUILS ATTEINTS</span>
+        <h2 id="meteo-alerts-title">Alertes météo des 72 prochaines heures</h2>
+      </div>
+    </div>
+    <p class="muted small" data-alerts-window>Fenêtre en attente des prévisions</p>
+    <div data-alerts-body><p class="muted small">En attente des prévisions…</p></div>
+  </section>
+
+  <section class="meteo-outlook panel" data-three-days-panel aria-labelledby="meteo-three-days-title">
+    <div class="panel-head">
+      <div>
+        <span class="meteo-kicker">ACTIVITÉ DE VOL</span>
+        <h2 id="meteo-three-days-title">Prévisions sur les trois prochains jours complets</h2>
+      </div>
+    </div>
+    <p class="muted small">Demain et les deux jours suivants, de 00:00 à 24:00 (heure locale de la zone).</p>
+    <div data-three-days-body><p class="muted small">En attente des prévisions…</p></div>
+  </section>
+</div>

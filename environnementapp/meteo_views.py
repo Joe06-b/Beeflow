@@ -13,6 +13,7 @@ from .meteo_service import (
     obtenir_previsions,
 )
 from .models import Environnement
+from .regles_apicoles import blocs_meteo_metier
 
 
 ZONE_REFRESH_COOLDOWN = 15
@@ -103,6 +104,9 @@ def _weather_payload(zone, request, force=False):
             "status": "available",
             "zone": _zone_payload(zone),
             **previsions,
+            # 5.12 / 5.13 : calculés à chaque réponse à partir des prévisions
+            # (en cache ou non) ; aucun appel météo supplémentaire.
+            **blocs_meteo_metier(previsions),
         },
     )
 

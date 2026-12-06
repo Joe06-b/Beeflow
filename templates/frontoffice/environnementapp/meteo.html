@@ -158,10 +158,12 @@
     <div class="meteo-day-list" data-day-list aria-label="Choisir une journée"></div>
   </section>
 
+  {% include "frontoffice/environnementapp/_activite_meteo.html" %}
+
   <form class="meteo-csrf" aria-hidden="true">{% csrf_token %}</form>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script type="module" src="{% static 'js/meteo/meteo_frontoffice.js' %}?v=3"></script>
+<script type="module" src="{% static 'js/meteo/meteo_frontoffice.js' %}?v=5"></script>
 {% endblock %}

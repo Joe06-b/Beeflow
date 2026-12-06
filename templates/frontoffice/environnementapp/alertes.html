@@ -1,0 +1,144 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Alertes des zones | BeeFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/meteo.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container page"
+     data-meteo-alertes
+     data-weather-url-template="{{ weather_url_template }}">
+
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'environnement:liste' %}">Environnement</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Alertes</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Alertes des zones</h1>
+      <p>Alertes météo des 72 prochaines heures, prévisions d'activité de vol et zones à surveiller.</p>
+    </div>
+    <div class="page-actions">
+      <a href="{% url 'environnement:meteo' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="sun" %} Météo des zones</a>
+      <a href="{% url 'environnement:liste' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="list" %} Toutes les zones</a>
+    </div>
+  </header>
+
+  <section class="kpis kpis-3" aria-label="Résumé des alertes">
+    <div class="kpi is-bad">
+      <span class="hex">{% include "includes/icon.html" with i="bell" %}</span>
+      <div><div class="kpi-value" data-kpi-alertes>—</div><div class="kpi-label">Zones avec alerte (72 h)</div></div>
+    </div>
+    <div class="kpi is-warn">
+      <span class="hex">{% include "includes/icon.html" with i="alert" %}</span>
+      <div><div class="kpi-value" data-kpi-surveiller>{{ zones_a_surveiller|length }}</div><div class="kpi-label">Zones à surveiller</div></div>
+    </div>
+    <div class="kpi">
+      <span class="hex">{% include "includes/icon.html" with i="sun" %}</span>
+      <div><div class="kpi-value" data-kpi-indisponibles>—</div><div class="kpi-label">Météo indisponible</div></div>
+    </div>
+  </section>
+
+  <p class="muted small" data-alertes-status role="status" aria-live="polite">
+    {% if zones %}Chargement des prévisions des zones…{% else %}Aucune zone enregistrée.{% endif %}
+  </p>
+
+  <section class="table-card" data-bloc-alertes-72h>
+    <div class="table-card-head"><h2>{% include "includes/icon.html" with i="bell" %} Alertes météo des 72 prochaines heures</h2></div>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Zone</th><th>Alertes</th><th>État des données</th></tr></thead>
+        <tbody>
+          {% for zone in zones %}
+          <tr data-zone-row="{{ zone.pk }}">
+            <td><a href="{% url 'environnement:meteo' %}?zone={{ zone.pk }}">{{ zone.nomZone }}</a></td>
+            <td data-cell="alertes">En attente…</td>
+            <td data-cell="alertes-etat"><span class="badge is-neutral">Chargement</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3" class="muted">Aucune zone enregistrée.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="table-card" data-bloc-trois-jours>
+    <div class="table-card-head">
+      <h2>{% include "includes/icon.html" with i="calendar" %} Prévisions sur les trois prochains jours complets</h2>
+      <span class="muted small">Chaque journée est évaluée séparément : une seule journée sans créneau favorable suffit au signalement.</span>
+    </div>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Zone</th><th>Demain</th><th>Après-demain</th><th>Dans 3 jours</th><th>Synthèse</th></tr></thead>
+        <tbody>
+          {% for zone in zones %}
+          <tr data-zone-row="{{ zone.pk }}">
+            <td><a href="{% url 'environnement:meteo' %}?zone={{ zone.pk }}">{{ zone.nomZone }}</a></td>
+            <td data-cell="jour-1">En attente…</td>
+            <td data-cell="jour-2">En attente…</td>
+            <td data-cell="jour-3">En attente…</td>
+            <td data-cell="trois-jours"><span class="badge is-neutral">Chargement</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="muted">Aucune zone enregistrée.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="table-card" data-bloc-zones-a-surveiller>
+    <div class="table-card-head">
+      <h2>{% include "includes/icon.html" with i="alert" %} Zones à surveiller (données enregistrées)</h2>
+      <span class="muted small">Risque élevé ou critique, ou relevé de plus de 30 jours. Aucune donnée météo utilisée.</span>
+    </div>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Zone</th><th>Motifs</th><th>Risque</th><th>Dernier relevé</th></tr></thead>
+        <tbody>
+          {% for zone, raisons in zones_a_surveiller %}
+          <tr data-zone-a-surveiller="{{ zone.pk }}">
+            <td><a href="{% url 'environnement:detail' zone.pk %}">{{ zone.nomZone }}</a></td>
+            <td>{{ raisons|join:" ; " }}</td>
+            <td><span class="badge {{ zone.risque_css }}">{{ zone.get_niveauRisque_display|default:"Non renseigné" }}</span></td>
+            <td>{{ zone.dateMesure|date:"d/m/Y" }}{% if zone.releve_ancien %} <span class="badge is-warn">Relevé ancien</span>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="muted">Aucune zone à surveiller.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="table-card" data-bloc-meteo-indisponible>
+    <div class="table-card-head"><h2>{% include "includes/icon.html" with i="sun" %} Météo indisponible</h2></div>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Zone</th><th>Motif</th></tr></thead>
+        <tbody data-indisponibles>
+          <tr data-indisponibles-vide><td colspan="2" class="muted">{% if zones %}Vérification en cours…{% else %}Aucune zone enregistrée.{% endif %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="panel">
+    {% include "frontoffice/environnementapp/_regles_activite.html" %}
+    <p class="muted small">{{ regles_vol.mention }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'js/meteo/meteo_alertes.js' %}?v=2"></script>
+{% endblock %}

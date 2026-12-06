@@ -94,7 +94,10 @@ if (root) {
                 setStatus("Aucune zone environnementale n'est enregistrée.");
                 return;
             }
-            zoneSelect.value = String(payload.zones[0].id);
+            // Zone demandée depuis sa fiche (?zone=<id>) ; sinon la première.
+            const requested = new URLSearchParams(window.location.search).get("zone");
+            const initialZone = zones.find(zone => String(zone.id) === requested) || zones[0];
+            zoneSelect.value = String(initialZone.id);
             await loadWeather(zoneSelect.value);
         } catch (error) {
             if (error.name === "AbortError") return;
