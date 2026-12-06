@@ -8,6 +8,23 @@
 </head>
 <body class="frontoffice {% block body_class %}{% endblock %}" data-icons="{% static 'img/icons.svg' %}" {% block body_attrs %}{% endblock %}>
 
+    {# Transition depuis la ruche 3D : écran miel affiché tout de suite, puis ouvert par beeflow.js #}
+    <script>
+        (function () {
+            var d = null;
+            try { d = JSON.parse(sessionStorage.getItem("beeflow_entree") || "null"); sessionStorage.removeItem("beeflow_entree"); } catch (e) {}
+            if (!d) return;
+            var icons = document.body.getAttribute("data-icons");
+            var el = document.createElement("div");
+            el.id = "pageEnter"; el.className = "page-enter" + (d.theme ? " is-" + d.theme : "");
+            el.innerHTML = '<div class="page-enter-content"><span class="page-enter-chip"><svg class="ico" aria-hidden="true"><use href="' + icons + '#' + d.icon + '"></use></svg></span><strong></strong></div>';
+            el.querySelector("strong").textContent = d.title;
+            document.body.appendChild(el);
+        })();
+    </script>
+
+    {% block before_header %}{% endblock %}
+
     {% include "includes/frontoffice_header.html" %}
 
     <main class="front-main">
@@ -17,7 +34,7 @@
     {% include "includes/frontoffice_footer.html" %}
     {% include "includes/_toasts.html" %}
 
-    <script src="{% static 'js/beeflow.js' %}"></script>
+    <script src="{% static 'js/beeflow.js' %}?v=9"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

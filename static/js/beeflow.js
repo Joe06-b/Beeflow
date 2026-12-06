@@ -152,7 +152,61 @@
         return t;
     }
 
-    window.BeeFlow = { toast, icon };
+    /* ----------------------------------------------------------------------
+       EFFETS SONORES (Web Audio API, aucun fichier)
+       Préférence partagée avec l'intro : localStorage "beeflow_son" ("0" = coupé)
+       ---------------------------------------------------------------------- */
+    const sfx = (function () {
+        let A = null;
+        const on = () => { try { return localStorage.getItem("beeflow_son") !== "0"; } catch (e) { return true; } };
+        function ctxA() {
+            if (!A) { try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+            if (A.state === "suspended") A.resume().catch(() => {});
+            return A;
+        }
+        function tone(freq, type, start, dur, vol, freqEnd) {
+            const o = A.createOscillator(), g = A.createGain(), t = A.currentTime + start;
+            o.type = type; o.frequency.setValueAtTime(freq, t);
+            if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g).connect(A.destination); o.start(t); o.stop(t + dur + 0.05);
+        }
+        function noise(start, dur, f1, f2, vol) {
+            const t = A.currentTime + start;
+            const b = A.createBuffer(1, Math.floor(A.sampleRate * dur), A.sampleRate), d = b.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            const src = A.createBufferSource(); src.buffer = b;
+            const f = A.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.9;
+            f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+            const g = A.createGain(); g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(f).connect(g).connect(A.destination); src.start(t);
+        }
+        const SONS = {
+            turn()   { noise(0, 0.28, 500, 1300, 0.05); tone(340, "triangle", 0, 0.07, 0.06); },   // rotation de la ruche
+            select() { tone(660, "sine", 0, 0.09, 0.05); },                                         // choix dans la liste
+            open()   { noise(0, 0.75, 280, 2600, 0.12); tone(783.99, "sine", 0.18, 0.9, 0.08); tone(1046.5, "sine", 0.32, 1.1, 0.08); },
+            enter()  { noise(0, 0.6, 2200, 400, 0.07); tone(1046.5, "sine", 0.05, 0.8, 0.05); }, // arrivée sur un module
+            locked() { tone(150, "triangle", 0, 0.16, 0.16, 95); tone(150, "triangle", 0.15, 0.2, 0.14, 85); },
+            soon()   { tone(880, "sine", 0, 0.12, 0.06); tone(660, "sine", 0.11, 0.18, 0.06); },
+            // CRUD
+            ajout()        { tone(523.25, "sine", 0, 0.35, 0.09); tone(659.25, "sine", 0.1, 0.35, 0.09); tone(783.99, "sine", 0.2, 0.6, 0.1); },
+            modification() { tone(659.25, "sine", 0, 0.25, 0.08); tone(880, "sine", 0.12, 0.5, 0.08); noise(0, 0.12, 2500, 3500, 0.03); },
+            suppression()  { noise(0, 0.45, 2200, 300, 0.12); tone(392, "triangle", 0.05, 0.25, 0.07, 260); tone(260, "triangle", 0.22, 0.3, 0.06, 180); },
+            erreur()       { tone(220, "square", 0, 0.12, 0.035); tone(196, "square", 0.14, 0.2, 0.035); },
+            // Règles du formulaire
+            regleOk() { tone(1046.5, "sine", 0, 0.18, 0.05); tone(1318.5, "sine", 0.06, 0.25, 0.04); },
+            regleKo() { tone(330, "triangle", 0, 0.16, 0.06, 250); },
+        };
+        return {
+            play(name) { if (!on() || !SONS[name] || !ctxA()) return; try { SONS[name](); } catch (e) {} },
+            enabled: on,
+            set(v) { try { localStorage.setItem("beeflow_son", v ? "1" : "0"); } catch (e) {} },
+        };
+    })();
+
+    window.BeeFlow = { toast, icon, sfx };
 
     /* ----------------------------------------------------------------------
        3. INTERFACE
@@ -160,8 +214,10 @@
     document.addEventListener("DOMContentLoaded", () => {
         honeycomb();
 
-        // Messages Django déjà présents dans la page
+        // Messages Django déjà présents dans la page (+ son associé : data-son="son-ajout"...)
         document.querySelectorAll(".toasts .toast").forEach(t => armToast(t, 6000));
+        const sonMessage = document.querySelector(".toasts .toast[data-son]");
+        if (sonMessage) sfx.play(sonMessage.dataset.son.replace("son-", ""));
 
         // Date (back office)
         const dateElement = document.getElementById("currentDate");
@@ -204,6 +260,42 @@
             });
         });
 
+        // Boutons « son activé / coupé » (data-sound-toggle)
+        document.querySelectorAll("[data-sound-toggle]").forEach(btn => {
+            const draw = () => {
+                const v = sfx.enabled();
+                btn.innerHTML = icon(v ? "volume" : "volume-off");
+                btn.title = v ? "Couper le son" : "Activer le son";
+                btn.setAttribute("aria-label", btn.title);
+                btn.setAttribute("aria-pressed", v);
+            };
+            draw();
+            btn.addEventListener("click", () => { sfx.set(!sfx.enabled()); draw(); sfx.play("select"); });
+        });
+
+        // Arrivée depuis la ruche 3D : l'écran miel s'ouvre par une alvéole qui s'agrandit
+        const enter = document.getElementById("pageEnter");
+        if (enter) {
+            sfx.play("enter");
+            const W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
+            const maxR = Math.hypot(W, H) * 0.62, duree = reduceMotion ? 1 : 750, t0 = performance.now();
+            const hex = r => Array.from({ length: 6 }, (_, i) => {
+                const a = Math.PI / 180 * (60 * i - 90);
+                return `${(cx + r * Math.cos(a)).toFixed(1)}px ${(cy + r * Math.sin(a)).toFixed(1)}px`;
+            }).join(", ");
+            enter.classList.add("is-leaving");
+            const step = now => {
+                const k = Math.min(1, (now - t0 - 180) / duree);
+                if (k > 0) {
+                    const e = k * k * (3 - 2 * k);
+                    const r = 8 + e * maxR;
+                    enter.style.clipPath = `polygon(evenodd, 0 0, ${W}px 0, ${W}px ${H}px, 0 ${H}px, 0 0, ${hex(r)}, ${hex(r).split(", ")[0]})`;
+                }
+                if (k < 1) requestAnimationFrame(step); else enter.remove();
+            };
+            requestAnimationFrame(step);
+        }
+
         // Menu déroulant du compte (back office)
         document.querySelectorAll("[data-dropdown]").forEach(dd => {
             const btn = dd.querySelector("[data-dropdown-toggle]");
@@ -235,6 +327,10 @@
                 let msg = "";
                 if (!v("username")) msg = "Le nom d'utilisateur est obligatoire.";
                 else if (v("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) msg = "L'adresse e-mail n'est pas valide.";
+                else if (!v("telephone")) msg = "Le numéro de téléphone est obligatoire.";
+                else if (!/^\+?[0-9]{8,12}$/.test(v("telephone").replace(/\s+/g, ''))) msg = "Numéro de téléphone invalide (8 à 12 chiffres).";
+                else if (!v("date_naissance")) msg = "La date de naissance est obligatoire.";
+                else if (!v("sexe")) msg = "Veuillez sélectionner le sexe.";
                 else if (!v("old_password")) msg = "Saisissez votre mot de passe actuel pour enregistrer.";
                 else if (v("new_password1") && v("new_password1").length < 8) msg = "Le nouveau mot de passe doit contenir au moins 8 caractères.";
                 else if (v("new_password1") !== v("new_password2")) msg = "Les deux nouveaux mots de passe ne sont pas identiques.";
@@ -268,6 +364,7 @@
         document.querySelectorAll("[data-soon]").forEach(link => {
             link.addEventListener("click", event => {
                 event.preventDefault();
+                sfx.play("soon");
                 const title = link.dataset.title || link.textContent.replace(/bientôt/i, "").trim();
                 toast(`Le module <strong>${title}</strong> sera disponible après l'intégration de l'équipe.`, "info");
                 if (sidebar && window.innerWidth <= 860) sidebar.classList.remove("open");

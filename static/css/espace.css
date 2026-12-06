@@ -149,11 +149,25 @@ body.page-espace .front-main { min-height: calc(100vh - 70px); }
     transition: background-color .2s, color .2s;
 }
 .hive-btn:hover { background: var(--honey); color: var(--propolis); }
+.hive-sound { margin-left: 8px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(233, 185, 73, .25); background: none; color: #A8927A; }
+.hive-sound:hover { color: var(--honey); border-color: var(--honey); }
+.hive-sound .ico { width: 18px; height: 18px; }
 .hive-hint { display: inline-flex; align-items: center; gap: 8px; color: #A8927A; font-size: 13px; }
 
-/* Ouverture d'un module : la ruche s'approche */
-.hive-stage.is-opening .hive { transition: transform .55s cubic-bezier(.6, 0, .4, 1); transform: translateZ(520px) rotateX(0deg) rotateY(var(--angle)); }
-.hive-stage.is-opening .face:not(.is-front) { opacity: 0; transition: opacity .3s; }
+/* Ouverture d'un module :
+   1. les autres faces et le couvercle s'effacent, la ruche se redresse face à l'écran
+   2. la face de devant devient un panneau (.fly-panel, beeflow.css) qui s'agrandit en plein écran */
+.hive-stage.is-opening .hive { transition: transform .35s ease; transform: rotateX(0deg) rotateY(var(--angle)); }
+.hive-stage.is-opening .face:not(.is-front),
+.hive-stage.is-opening .hive-cap,
+.hive-stage.is-opening .hive-shadow { opacity: 0; transition: opacity .25s ease; }
+.page-espace .espace-intro, .hive-controls { transition: opacity .3s ease; }
+body.page-espace:has(.is-opening) .espace-intro,
+body.page-espace:has(.is-opening) .hive-controls { opacity: 0; }
+
+/* Face verrouillée : petit refus quand on essaie de l'ouvrir */
+.face.is-denied { animation: face-deny .4s ease; }
+@keyframes face-deny { 20%, 60% { margin-left: calc(var(--fw) / -2 - 8px); } 40%, 80% { margin-left: calc(var(--fw) / -2 + 8px); } }
 
 /* Entrée de la page : les faces s'assemblent une fois */
 @keyframes face-in { from { opacity: 0; } }

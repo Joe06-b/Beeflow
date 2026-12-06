@@ -78,8 +78,8 @@
     --ring: 0 0 0 3px rgba(233, 185, 73, .45);
 
     /* Curseur abeille */
-    --cursor: url("../img/cursor-bee.svg") 8 8, auto;
-    --cursor-pointer: url("../img/cursor-bee-pointer.svg") 8 8, pointer;
+    --cursor: url("/static/img/cursor-bee.svg") 8 8, auto;
+    --cursor-pointer: url("/static/img/cursor-bee-pointer.svg") 8 8, pointer;
 
     --sidebar-w: 264px;
 }
@@ -389,10 +389,6 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
 }
 .welcome h1 { color: var(--wax); }
 .welcome p { color: #DCC9AE; margin-top: 8px; }
-.welcome::after {
-    content: ""; position: absolute; right: -40px; top: -30px; width: 280px; height: 280px;
-    background: url("../img/logo.svg") center / contain no-repeat; opacity: .12; transform: rotate(12deg);
-}
 
 /* Graphique du tableau de bord */
 .chart { height: 190px; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 1px solid var(--line); padding-top: 20px; }
@@ -464,14 +460,27 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
 .account-head { padding: 10px 12px 12px; border-bottom: 1px solid var(--line-2); margin-bottom: 6px; }
 .account-head strong { display: block; color: var(--propolis); }
 .account-head span { font-size: 12.5px; color: var(--muted); }
-.account-menu button {
+.account-menu button, .account-menu a {
     width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
     border: 0; border-radius: 10px; background: none; font-size: 14px; font-weight: 500; color: var(--ink); text-align: left;
 }
-.account-menu button .ico { width: 18px; height: 18px; color: var(--brown-2); }
-.account-menu button:hover, .account-menu button:focus-visible { background: var(--wax); }
-.account-menu button.is-danger, .account-menu button.is-danger .ico { color: var(--bad); }
-.account-menu button.is-danger:hover { background: var(--bad-bg); }
+.account-menu button .ico, .account-menu a .ico { width: 18px; height: 18px; color: var(--brown-2); }
+.account-menu button:hover, .account-menu button:focus-visible, .account-menu a:hover, .account-menu a:focus-visible { background: var(--wax); }
+.account-menu .is-danger, .account-menu .is-danger .ico { color: var(--bad); }
+.account-menu .is-danger:hover { background: var(--bad-bg); }
+/* Front office : compte réduit à l'alvéole (même hauteur que le bouton « Mon espace ») */
+.avatar-btn { display: inline-grid; place-items: center; padding: 0; border: 0; background: none; border-radius: 50%; transition: transform .2s, filter .2s; }
+.avatar-btn .hex { width: 34px; height: 39px; }
+.avatar-btn .hex .ico { width: 18px; height: 18px; }
+.avatar-btn:hover, .avatar-btn[aria-expanded="true"] { transform: scale(1.08); filter: drop-shadow(0 0 8px rgba(233, 185, 73, .55)); }
+.avatar-btn:focus-visible { box-shadow: none; outline: 2px solid var(--honey); outline-offset: 4px; }
+.account-front .account-menu { top: calc(100% + 14px); }
+/* Variante sur le header sombre du front office */
+.profile-dark { background: rgba(255, 249, 237, .08); color: var(--wax); border-color: rgba(233, 185, 73, .25); }
+button.profile-dark:hover, .profile-dark[aria-expanded="true"] { background: rgba(255, 249, 237, .14); border-color: var(--honey); }
+.profile-dark .account-caret { color: #CDB89A; }
+.front-nav .account-menu a:not(.btn) { color: var(--ink); font-size: 14px; padding: 10px 12px; border-bottom: 0; }
+.front-nav .account-menu a.is-danger { color: var(--bad); }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
 
 /* FENÊTRES MODALES (<dialog>) */
@@ -479,6 +488,7 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
     width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 40px); margin: auto;
     padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg);
     background: var(--white); color: var(--ink); box-shadow: var(--shadow-lg);
+    overflow: hidden;
 }
 .modal-sm { width: min(440px, calc(100vw - 32px)); }
 .modal::backdrop { background: rgba(43, 27, 15, .55); backdrop-filter: blur(3px); }
@@ -500,6 +510,35 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
 .modal-danger-icon { width: 60px; height: 68px; margin: 0 auto 14px; background: var(--bad-bg); color: var(--bad); }
 .modal-danger-icon .ico { width: 26px; height: 26px; }
 .req { color: var(--bad); }
+
+/* TRANSITION RUCHE 3D → MODULE ------------------------------------------- */
+.page-enter, .fly-panel {
+    position: fixed; z-index: 9500; display: grid; place-items: center;
+    color: var(--propolis);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22.52' height='39.00'%3E%3Cpath d='M11.26 0.00L22.52 6.50L22.52 19.50L11.26 26.00L-0.00 19.50L0.00 6.50ZM0.00 19.50L11.26 26.00L11.26 39.00L0.00 45.50L-11.26 39.00L-11.26 26.00ZM22.52 19.50L33.77 26.00L33.77 39.00L22.52 45.50L11.26 39.00L11.26 26.00ZM11.26 39.00L22.52 45.50L22.52 58.50L11.26 65.00L-0.00 58.50L0.00 45.50Z' fill='none' stroke='%23654321' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E"),
+        linear-gradient(170deg, #F7D57F 0%, #E9B949 55%, #D49A2C 100%);
+}
+.page-enter { inset: 0; }
+.fly-panel {
+    border-radius: 6px; overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
+    transition: left .6s cubic-bezier(.7, 0, .2, 1), top .6s cubic-bezier(.7, 0, .2, 1),
+                width .6s cubic-bezier(.7, 0, .2, 1), height .6s cubic-bezier(.7, 0, .2, 1), border-radius .6s;
+}
+.fly-panel.is-expanding { left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; border-radius: 0; }
+.fly-content .face-chip { margin: 0; }
+.fly-content .face-chip .ico { width: 40px; height: 40px; }
+.fly-content { transition: transform .6s cubic-bezier(.7, 0, .2, 1); transform: scale(.55); }
+.fly-panel.is-expanding .fly-content { transform: scale(1); }
+.page-enter-content, .fly-content { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.page-enter-chip, .fly-content .face-chip {
+    width: 84px; height: 96px; display: grid; place-items: center; clip-path: var(--hex);
+    background: var(--propolis); color: var(--honey);
+}
+.page-enter-chip .ico { width: 40px; height: 40px; }
+.page-enter strong, .fly-content h3 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -.02em; color: var(--propolis); }
+.page-enter.is-leaving .page-enter-content { opacity: 0; transform: scale(.94); transition: opacity .25s ease, transform .25s ease; }
 
 /* 13. TOASTS --------------------------------------------------------------- */
 .toasts { position: fixed; top: 18px; right: 18px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 36px)); }
@@ -549,6 +588,9 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
     .front-nav.open { display: flex; }
     .front-nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
     .front-nav .btn { margin-top: 12px; }
+    .account-front { margin-top: 12px; }
+    .account-front .avatar-btn { justify-self: start; }
+    .account-front .account-menu { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
     .front-burger { display: inline-grid; }
     .front-footer-grid, .features { grid-template-columns: 1fr; }
     .hero { background: linear-gradient(rgba(43, 27, 15, .84), rgba(43, 27, 15, .84)), url("../img/hero.jpg") center / cover no-repeat; }
@@ -575,3 +617,5 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
 .section h2 .ico { color: var(--honey-ink); }
 .alert .ico { width: 18px; height: 18px; }
 .frontoffice .toasts { top: 84px; }
+.front-nav .account-menu a:not(.btn):hover { color: var(--propolis); }
+.front-nav .account-menu a.is-danger:hover { color: var(--bad); }

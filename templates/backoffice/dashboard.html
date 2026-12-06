@@ -49,6 +49,7 @@
         <div class="alert danger">{% include "includes/icon.html" with i="sanitaire" %} Ruche R-02 : contrôle sanitaire en retard.</div>
         <div class="alert">{% include "includes/icon.html" with i="box" %} Stock de traitement bientôt épuisé.</div>
         <div class="alert success">{% include "includes/icon.html" with i="leaf" %} Conditions environnementales favorables.</div>
+        <a href="{% url 'suivi_sanitaire_bo:liste' %}" class="btn btn-link">Voir le suivi sanitaire</a>
     </div>
 </section>
 

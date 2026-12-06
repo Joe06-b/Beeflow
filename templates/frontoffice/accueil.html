@@ -2,6 +2,13 @@
 {% load static %}
 
 {% block title %}BeeFlow | Gestion apicole{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/intro.css' %}?v=9">{% endblock %}
+
+{# Intro animée (ruche + essaim), affichée avant la page d'accueil #}
+{% block before_header %}{% include "includes/_intro.html" %}{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/intro.js' %}?v=9"></script>{% endblock %}
 
 {% block content %}
 
@@ -11,9 +18,10 @@
         <span class="hero-badge"><img src="{% static 'img/logo.svg' %}" alt="">Plateforme de gestion apicole</span>
         <h1>Votre rucher, suivi ruche par ruche.</h1>
         <p>Santé des colonies, traitements, production de miel et stock :
-           BeeFlow réunit tout le travail de l'apiculteur dans un seul espace.</p>
+            BeeFlow réunit tout le travail de l'apiculteur dans un seul espace.</p>
         <div class="hero-cta">
-            <a href="{% url 'espace' %}" class="btn btn-honey">{% include "includes/icon.html" with i="login" %} Accéder à mon espace</a>
+            <a href="{% url 'login' %}" class="btn btn-honey">{% include "includes/icon.html" with i="login" %} Accéder
+                à mon espace</a>
             <a href="#fonctionnalites" class="btn btn-outline">Voir les modules</a>
         </div>
 
@@ -29,7 +37,8 @@
 <section class="front-section" id="fonctionnalites">
     <div class="section-head">
         <h2 class="front-title">Tout votre rucher, une seule ruche</h2>
-        <p class="front-lead">Dans votre espace, chaque module est une face de la ruche : un clic suffit pour passer de la santé des colonies à la production.</p>
+        <p class="front-lead">Dans votre espace, chaque module est une face de la ruche : un clic suffit pour passer de
+            la santé des colonies à la production.</p>
     </div>
     <div class="features">
         <article class="feature">
@@ -70,7 +79,7 @@
     <div class="section-head">
         <h2 class="front-title">À propos de BeeFlow</h2>
         <p class="front-lead">BeeFlow aide les apiculteurs à digitaliser leur activité pour mieux protéger les colonies
-           et améliorer la production. Le projet est développé en équipe avec Django.</p>
+            et améliorer la production. Le projet est développé en équipe avec Django.</p>
     </div>
 </section>
 
