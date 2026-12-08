@@ -1,8 +1,9 @@
+{% load i18n ss_i18n %}
 {% if liste %}
 <div class="table-scroll">
   <table class="table">
     <thead>
-      <tr><th>Ruche</th><th>Suivi du</th><th>État</th><th>Risque</th><th>Maladie</th><th>Prochain contrôle</th><th><span class="sr-only">Ouvrir</span></th></tr>
+      <tr><th>{% translate "Ruche" %}</th><th>{% translate "Suivi du" %}</th><th>{% translate "État" %}</th><th>{% translate "Risque" %}</th><th>{% translate "Maladie" %}</th><th>{% translate "Prochain contrôle" %}</th><th><span class="sr-only">{% translate "Ouvrir" %}</span></th></tr>
     </thead>
     <tbody>
       {% for s in liste %}
@@ -11,12 +12,12 @@
         <td>{{ s.date_suivi|date:"d/m/Y" }}</td>
         <td><span class="badge lvl-{{ s.etat_sante|lower }}">{{ s.get_etat_sante_display }}</span></td>
         <td><span class="badge lvl-{{ s.niveau_risque|lower }}">{{ s.get_niveau_risque_display }}</span></td>
-        <td>{{ s.maladie_detectee|default:'<span class="muted">Aucune</span>' }}</td>
+        <td>{% if s.maladie_detectee %}{{ s.maladie_detectee|ss_maladie }}{% else %}<span class="muted">{% translate "Aucune" %}</span>{% endif %}</td>
         <td>
           {{ s.date_prochain_controle|date:"d/m/Y"|default:"—" }}
           {% if s.controle_en_retard %}<span class="ss-late">+{{ s.jours_de_retard }} j</span>{% endif %}
         </td>
-        <td><div class="actions"><a href="{% url 'suivi_sanitaire:detail' s.pk %}" class="icon-btn" title="Voir le suivi" aria-label="Voir le suivi {{ s.id_suivi }}">{% include "includes/icon.html" with i="arrow-right" %}</a></div></td>
+        <td><div class="actions"><a href="{% url 'suivi_sanitaire:detail' s.pk %}" class="icon-btn" title="{% translate "Voir le suivi" %}" aria-label="{% blocktranslate with v1=s.id_suivi %}Voir le suivi {{ v1 }}{% endblocktranslate %}">{% include "includes/icon.html" with i="arrow-right" %}</a></div></td>
       </tr>
       {% endfor %}
     </tbody>

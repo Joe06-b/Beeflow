@@ -1,0 +1,3209 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BeeFlow SuiviSanitaireApp\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " et "
+msgstr " and "
+
+#, python-format
+msgid "%(n)s abeilles"
+msgstr "%(n)s bees"
+
+#, python-format
+msgid "%(n)s an(s)"
+msgstr "%(n)s year(s)"
+
+#, python-format
+msgid "%(n)s contrôle(s) en retard"
+msgstr "%(n)s overdue check(s)"
+
+#, python-format
+msgid "%(n)s dans les %(j)s prochains jours"
+msgstr "%(n)s in the next %(j)s days"
+
+#, python-format
+msgid "%(n)s prévu(s) aujourd'hui"
+msgstr "%(n)s due today"
+
+#, python-format
+msgid "%(z)s — %(t)s °C, %(h)s %% d'humidité"
+msgstr "%(z)s — %(t)s °C, %(h)s %% humidity"
+
+msgid "(maladie :"
+msgstr "(disease:"
+
+msgid "(risque"
+msgstr "(risk"
+
+msgid "(seuil"
+msgstr "(threshold"
+
+#, python-format
+msgid "**%(m)s** est le plus probable (%(p)s), niveau de risque **%(r)s**."
+msgstr "**%(m)s** is the most likely (%(p)s), risk level **%(r)s**."
+
+msgid ", effectué le"
+msgstr ", carried out on"
+
+msgid ", le"
+msgstr ", on"
+
+msgid ", page"
+msgstr ", page"
+
+msgid ""
+", pas un diagnostic vétérinaire. Vérifiez les signes sur les cadres avant de"
+" traiter."
+msgstr ""
+", not a veterinary diagnosis. Check the signs on the frames before treating."
+
+msgid ""
+". Faites tourner l'abeille et cliquez sur une partie pour voir ce que la "
+"maladie lui fait."
+msgstr ". Rotate the bee and click a part to see what the disease does to it."
+
+msgid ""
+": Faible, Moyen ou Élevé, avec les indices qui ont pesé dans la décision."
+msgstr ": Low, Medium or High, with the clues that weighed in the decision."
+
+msgid ""
+": le suivi est pré-rempli, vous corrigez si besoin. Vos corrections "
+"améliorent l'IA."
+msgstr ""
+": the record is pre-filled, you correct it if needed. Your corrections "
+"improve the AI."
+
+msgid ""
+": un réseau de neurones entraîné sur 13 509 vraies photos d'abeilles détecte"
+" le varroa."
+msgstr ": a neural network trained on 13,509 real bee photos detects varroa."
+
+msgid ""
+": un second modèle estime la maladie la plus probable parmi les 8 de "
+"l'atlas."
+msgstr ""
+": a second model estimates the most likely disease among the 8 in the atlas."
+
+msgid ": évolution"
+msgstr ": progression"
+
+msgid ": évolution dans la ruche | BeeFlow"
+msgstr ": progression in the hive | BeeFlow"
+
+msgid "Abeille en 3D, à faire tourner"
+msgstr "3D bee you can rotate"
+
+msgid "Abeilles"
+msgstr "Bees"
+
+msgid "Abeilles aux ailes déformées"
+msgstr "Bees with deformed wings"
+
+msgid "Abeilles qui rampent devant la ruche"
+msgstr "Bees crawling in front of the hive"
+
+msgid "Acariens brun-rouge visibles"
+msgstr "Visible red-brown mites"
+
+msgid "Accord apiculteur / IA sur le risque"
+msgstr "Beekeeper / AI agreement on risk"
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Activer le son"
+msgstr "Turn sound on"
+
+msgid "Activité faible à l'entrée"
+msgstr "Low activity at the entrance"
+
+msgid "Affichage"
+msgstr "Display"
+
+msgid "Aigre, colle chaude ou orange pourrie"
+msgstr "Sour, hot glue or rotten orange"
+
+msgid "Ailes froissées, abdomen court"
+msgstr "Crumpled wings, short abdomen"
+
+msgid "Ajouter un suivi"
+msgstr "Add a record"
+
+msgid "Ajouter un suivi sanitaire"
+msgstr "Add a health record"
+
+msgid "Alertes"
+msgstr "Alerts"
+
+msgid "Alertes sanitaires"
+msgstr "Health alerts"
+
+msgid "Alertes sanitaires | BeeFlow"
+msgstr "Health alerts | BeeFlow"
+
+msgid "Analyse IA"
+msgstr "AI analysis"
+
+msgid "Analyse en cours…"
+msgstr "Analysing…"
+
+msgid "Analyse n°"
+msgstr "Analysis no. "
+
+msgid "Analyser une photo"
+msgstr "Analyse a photo"
+
+msgid "Analyses IA"
+msgstr "AI analyses"
+
+msgid "Analyses IA | BeeFlow administration"
+msgstr "AI analyses | BeeFlow administration"
+
+msgid "Anatomie"
+msgstr "Anatomy"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Architecture"
+msgstr "Architecture"
+
+msgid "Arrêter"
+msgstr "Stop"
+
+msgid "Assistante sanitaire · hors ligne"
+msgstr "Health assistant · offline"
+
+msgid "Atlas des maladies"
+msgstr "Disease atlas"
+
+msgid "Atlas des maladies | BeeFlow"
+msgstr "Disease atlas | BeeFlow"
+
+msgid "Atteinte"
+msgstr "Affected"
+
+#, python-format
+msgid ""
+"Attention : %(m)s est une maladie à signaler aux services vétérinaires."
+msgstr ""
+"Warning: %(m)s is a disease that must be reported to the veterinary "
+"services."
+
+msgid "Au test de l'allumette, la larve brune forme-t-elle un fil ?"
+msgstr "In the matchstick test, does the brown larva form a thread?"
+
+msgid "Aucun"
+msgstr "None"
+
+msgid "Aucun contrôle prévu cette semaine."
+msgstr "No check planned this week."
+
+msgid "Aucun indice marquant : profil habituel pour ce niveau."
+msgstr "No striking clue: usual profile for this level."
+
+msgid ""
+"Aucun indice particulier : c'est la situation la plus fréquente pour une "
+"ruche de ce profil, à cette saison."
+msgstr ""
+"No particular clue: this is the most common situation for a hive with this "
+"profile in this season."
+
+msgid "Aucun suivi ne correspond à ces filtres"
+msgstr "No record matches these filters"
+
+msgid "Aucun suivi pour l'instant"
+msgstr "No records yet"
+
+msgid "Aucun suivi sélectionné."
+msgstr "No record selected."
+
+msgid "Aucun suivi à afficher"
+msgstr "No records to display"
+
+msgid "Aucun symptôme signalé."
+msgstr "No symptom reported."
+
+msgid "Aucun traitement enregistré."
+msgstr "No treatment recorded."
+
+msgid "Aucun traitement n'a été appliqué lors de ce contrôle."
+msgstr "No treatment was applied during this check."
+
+msgid "Aucune"
+msgstr "None"
+
+msgid "Aucune analyse IA"
+msgstr "No AI analysis"
+
+msgid "Aucune maladie"
+msgstr "No disease"
+
+msgid "Aucune maladie détectée"
+msgstr "No disease detected"
+
+msgid "Aucune maladie enregistrée."
+msgstr "No disease recorded."
+
+msgid "Aucune maladie ne correspond à ce filtre."
+msgstr "No disease matches this filter."
+
+msgid "Aucune observation"
+msgstr "No observation"
+
+msgid ""
+"Aucune photo pour ce diagnostic : seuls les symptômes et le contexte de la "
+"ruche ont été utilisés."
+msgstr ""
+"No photo for this diagnosis: only the symptoms and the hive context were "
+"used."
+
+msgid "Aucune ruche en état critique."
+msgstr "No hive in critical condition."
+
+msgid ""
+"Aucune ruche n'est encore enregistrée. Ajoutez d'abord une ruche dans la "
+"gestion des ruches."
+msgstr "No hive is registered yet. First add a hive in hive management."
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+msgid "Avant d'enregistrer"
+msgstr "Before saving"
+
+msgid "Avec traitement"
+msgstr "With treatment"
+
+msgid "Besoin d'aide ?"
+msgstr "Need help?"
+
+msgid "Bon"
+msgstr "Good"
+
+msgid ""
+"Bonne nouvelle : aucune ruche ne demande d'attention particulière pour "
+"l'instant."
+msgstr "Good news: no hive needs special attention for now."
+
+msgid "Butineuse"
+msgstr "Butineuse"
+
+msgid "Butineuse, l'abeille assistante"
+msgstr "Butineuse, the assistant bee"
+
+msgid ""
+"Bzz ! Je suis Butineuse, l'abeille du suivi sanitaire. Je peux diagnostiquer"
+" une ruche en vous posant quelques questions, analyser une photo d'abeille, "
+"répondre sur les maladies ou vous dire quelles ruches surveiller."
+msgstr ""
+"Bzz! I'm Butineuse, the health-tracking bee. I can diagnose a hive by asking"
+" you a few questions, analyse a bee photo, answer questions about diseases "
+"or tell you which hives to watch."
+
+msgid "C'est annulé. Que voulez-vous faire ?"
+msgstr "Cancelled. What would you like to do?"
+
+msgid "C'est le seul suivi enregistré pour cette ruche."
+msgstr "This is the only record for this hive."
+
+msgid "Cadre de ruche en 3D, qui change au fil des semaines"
+msgstr "3D hive frame that changes week after week"
+
+msgid "Carte des zones décisives sur la photo"
+msgstr "Map of the decisive areas on the photo"
+
+msgid "Ce diagnostic a été validé dans un suivi : il sert à améliorer l'IA."
+msgstr "This diagnosis was confirmed in a record: it helps improve the AI."
+
+msgid "Ce que l'IA a pris en compte"
+msgstr "What the AI took into account"
+
+#, python-format
+msgid "Ce qui a pesé pour le risque : %(l)s."
+msgstr "What weighed on the risk: %(l)s."
+
+msgid "Ce qui mène à «"
+msgstr "What leads to «"
+
+msgid "Ce résultat est une"
+msgstr "This result is a"
+
+msgid "Ce suivi demande votre attention"
+msgstr "This record needs your attention"
+
+msgid "Cellules vides au milieu du couvain operculé"
+msgstr "Empty cells in the middle of capped brood"
+
+msgid ""
+"Ces fiches donnent des repères généraux. Elles ne remplacent pas l'avis d'un"
+" vétérinaire, et les règles de déclaration dépendent de votre pays."
+msgstr ""
+"These sheets give general guidance. They do not replace a vet's advice, and "
+"reporting rules depend on your country."
+
+msgid ""
+"Cette action est définitive : les diagnostics et traitements listés ci-"
+"dessous seront effacés."
+msgstr ""
+"This action is permanent: the diagnoses and treatments listed below will be "
+"deleted."
+
+msgid "Choisir ou prendre une photo"
+msgstr "Choose or take a photo"
+
+msgid "Choisir une ruche"
+msgstr "Choose a hive"
+
+msgid "Choisissez d'abord la date du suivi."
+msgstr "Choose the record date first."
+
+msgid "Choisissez un risque moyen ou élevé."
+msgstr "Choose a medium or high risk."
+
+msgid "Colonie"
+msgstr "Colony"
+
+msgid "Coléoptères ou larves dans les cadres"
+msgstr "Beetles or larvae in the frames"
+
+msgid "Comment ça marche"
+msgstr "How it works"
+
+msgid "Contrôle de la ruche"
+msgstr "Hive check"
+
+msgid "Contrôle en retard"
+msgstr "Overdue check"
+
+msgid "Contrôle sanitaire en retard"
+msgstr "Health check overdue"
+
+msgid "Contrôle sanitaire à venir"
+msgstr "Upcoming health check"
+
+msgid "Contrôles dans les 7 jours"
+msgstr "Checks in the next 7 days"
+
+msgid "Contrôles en retard"
+msgstr "Overdue checks"
+
+msgid "Contrôles prévus dans les 7 prochains jours"
+msgstr "Checks planned in the next 7 days"
+
+msgid "Contrôles, maladies et traitements de vos ruches."
+msgstr "Checks, diseases and treatments of your hives."
+
+msgid "Corrigez la règle en rouge avant d'enregistrer."
+msgstr "Fix the rule in red before saving."
+
+msgid "Couper le son"
+msgstr "Mute"
+
+msgid "Courbe du nombre d'abeilles avec et sans traitement"
+msgstr "Curve of the number of bees with and without treatment"
+
+msgid "Couvain atteint"
+msgstr "Affected brood"
+
+msgid "Couvain en mosaïque"
+msgstr "Patchy (mosaic) brood"
+
+msgid "Critique"
+msgstr "Critical"
+
+msgid "Critiques"
+msgstr "Critical"
+
+msgid "Critiques ou risque élevé ("
+msgstr "Critical or high risk ("
+
+msgid "Critiques ou à risque élevé"
+msgstr "Critical or high risk"
+
+msgid "Créer le suivi"
+msgstr "Create the record"
+
+msgid "Créer le suivi avec ce diagnostic"
+msgstr "Create the record with this diagnosis"
+
+msgid "D'accord, on va diagnostiquer une ruche ensemble. Laquelle ?"
+msgstr "OK, let's diagnose a hive together. Which one?"
+
+msgid "Dans"
+msgstr "In"
+
+msgid "Dans l'autre sens :"
+msgstr "The other way:"
+
+msgid "Dans les cellules ouvertes, larves mal enroulées"
+msgstr "In open cells, poorly coiled larvae"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date de l'analyse"
+msgstr "Analysis date"
+
+msgid "Date du prochain contrôle"
+msgstr "Next check date"
+
+msgid "Date du suivi"
+msgstr "Record date"
+
+msgid "Date du traitement"
+msgstr "Treatment date"
+
+msgid "Derniers diagnostics"
+msgstr "Latest diagnoses"
+
+msgid "Dernière page"
+msgstr "Last page"
+
+msgid "Des abeilles rampent-elles devant la ruche sans pouvoir voler ?"
+msgstr "Are bees crawling in front of the hive, unable to fly?"
+
+msgid "Des frelons chassent-ils devant l'entrée ?"
+msgstr "Are hornets hunting in front of the entrance?"
+
+msgid "Des opercules sont-ils affaissés, foncés ou percés ?"
+msgstr "Are some cappings sunken, dark or perforated?"
+
+msgid "Diagnostic"
+msgstr "Diagnosis"
+
+msgid "Diagnostic IA"
+msgstr "AI diagnosis"
+
+msgid "Diagnostic IA d'origine"
+msgstr "Original AI diagnosis"
+
+msgid "Diagnostic IA d'une ruche"
+msgstr "AI diagnosis of a hive"
+
+msgid "Diagnostic IA de cette ruche"
+msgstr "AI diagnosis of this hive"
+
+msgid "Diagnostic IA de la ruche"
+msgstr "AI diagnosis of hive"
+
+msgid "Diagnostic IA n°"
+msgstr "AI diagnosis no. "
+
+msgid "Diagnostic IA | BeeFlow"
+msgstr "AI diagnosis | BeeFlow"
+
+#, python-format
+msgid "Diagnostic guidé de %(r)s"
+msgstr "Guided diagnosis of %(r)s"
+
+msgid "Diagnostics IA"
+msgstr "AI diagnoses"
+
+msgid "Diagnostics précédents"
+msgstr "Previous diagnoses"
+
+#, python-format
+msgid "Diagnostiquer %(r)s"
+msgstr "Diagnose %(r)s"
+
+msgid "Diagnostiquer une ruche"
+msgstr "Diagnose a hive"
+
+msgid "Données"
+msgstr "Data"
+
+msgid "Dont critiques"
+msgstr "Of which critical"
+
+msgid "Dose"
+msgstr "Dose"
+
+msgid "Décision de l'apiculteur"
+msgstr "Beekeeper's decision"
+
+msgid "Déjà détectées dans vos suivis"
+msgstr "Already detected in your records"
+
+msgid "Détectée"
+msgstr "Detected"
+
+msgid "Effacer les filtres"
+msgstr "Clear filters"
+
+msgid "Effacez les filtres ou ajoutez un premier suivi sanitaire."
+msgstr "Clear the filters or add a first health record."
+
+msgid "En retard de"
+msgstr "Overdue by"
+
+msgid ""
+"En rouge : zones qui ont le plus influencé la détection (méthode par "
+"occlusion)."
+msgstr "In red: areas that most influenced the detection (occlusion method)."
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Enregistrer et en ajouter un autre"
+msgstr "Save and add another"
+
+msgid "Enregistrer le suivi"
+msgstr "Save the record"
+
+msgid "Enregistrer les modifications"
+msgstr "Save changes"
+
+msgid "Enregistrer un nouveau contrôle"
+msgstr "Record a new check"
+
+msgid ""
+"Enregistrez votre première visite sanitaire pour commencer l'historique de "
+"vos ruches."
+msgstr "Record your first health visit to start your hives' history."
+
+msgid "Entraînement"
+msgstr "Training"
+
+msgid "Entraîner"
+msgstr "Train"
+
+msgid "Envoyer"
+msgstr "Send"
+
+msgid "Envoyer une photo d'abeille"
+msgstr "Send a bee photo"
+
+msgid "Envoyez une photo avec le bouton photo, ou passez cette étape."
+msgstr "Send a photo with the photo button, or skip this step."
+
+msgid ""
+"Envoyez une photo rapprochée et nette d'une seule abeille avec le bouton "
+"photo : je vous dirai si du varroa est visible."
+msgstr ""
+"Send a sharp close-up photo of a single bee with the photo button: I'll tell"
+" you if varroa is visible."
+
+msgid "Ex : 5 ml / cadre"
+msgstr "E.g. 5 ml / frame"
+
+msgid "Ex : Acide oxalique"
+msgstr "E.g. Oxalic acid"
+
+msgid "Ex : Varroase, Loque américaine..."
+msgstr "E.g. Varroosis, American foulbrood..."
+
+msgid "Ex : abeilles traînantes, ailes déformées..."
+msgstr "E.g. crawling bees, deformed wings..."
+
+#, python-format
+msgid "Explorer %(v1)s en 3D"
+msgstr "Explore %(v1)s in 3D"
+
+msgid "Explorer en 3D"
+msgstr "Explore in 3D"
+
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+msgid "Exécutez"
+msgstr "Run"
+
+msgid "Faible"
+msgstr "Low"
+
+msgid "Faire battre les ailes"
+msgstr "Flap the wings"
+
+msgid "Faire voler"
+msgstr "Make it fly"
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "Fiche"
+msgstr "Sheet"
+
+msgid "Fiche :"
+msgstr "Sheet:"
+
+#, python-format
+msgid "Fiche : %(m)s"
+msgstr "Sheet: %(m)s"
+
+#, python-format
+msgid "Fiche complète : %(m)s"
+msgstr "Full sheet: %(m)s"
+
+msgid "Fiche de l'atlas"
+msgstr "Atlas sheet"
+
+msgid "Fil d'Ariane"
+msgstr "Breadcrumb"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Filtrer les maladies"
+msgstr "Filter diseases"
+
+msgid "Filtrer par risque prédit"
+msgstr "Filter by predicted risk"
+
+msgid "Frelons devant l'entrée"
+msgstr "Hornets at the entrance"
+
+msgid "Frise des semaines"
+msgstr "Week timeline"
+
+msgid "Garder le suivi"
+msgstr "Keep the record"
+
+msgid "Gestion des suivis"
+msgstr "Record management"
+
+msgid "Glisser pour tourner, molette ou pincement pour zoomer"
+msgstr "Drag to rotate, scroll or pinch to zoom"
+
+#, python-format
+msgid "Gravité %(g)s/5."
+msgstr "Severity %(g)s/5."
+
+#, python-format
+msgid "Gravité %(v1)s sur 5"
+msgstr "Severity %(v1)s out of 5"
+
+msgid "Gravité faible"
+msgstr "Low severity"
+
+msgid "Gravité moyenne"
+msgstr "Medium severity"
+
+msgid "Gravité très faible"
+msgstr "Very low severity"
+
+msgid "Gravité très élevée"
+msgstr "Very high severity"
+
+msgid "Gravité élevée"
+msgstr "High severity"
+
+msgid "Historique de la ruche"
+msgstr "Hive history"
+
+msgid "Humidité de la zone"
+msgstr "Area humidity"
+
+#, python-format
+msgid "Il manque %(x)s."
+msgstr "%(x)s is missing."
+
+msgid "Incapables de voler, traînantes"
+msgstr "Unable to fly, crawling"
+
+msgid "Indicateurs"
+msgstr "Indicators"
+
+msgid "Indicateurs IA"
+msgstr "AI indicators"
+
+msgid "Indiquez la date du traitement."
+msgstr "Enter the treatment date."
+
+msgid "Indiquez la dose du traitement."
+msgstr "Enter the treatment dose."
+
+msgid "Jamais détectée"
+msgstr "Never detected"
+
+msgid ""
+"Je connais les 8 maladies de l'atlas. Laquelle vous intéresse ? Vous pouvez "
+"aussi écrire votre question, par exemple « comment traiter la nosémose ? »."
+msgstr ""
+"I know the 8 diseases in the atlas. Which one interests you? You can also "
+"type your question, for example “how to treat nosema?”."
+
+msgid "Je n'ai pas bien compris. Je sais faire ces quatre choses :"
+msgstr "I didn't quite understand. I can do these four things:"
+
+msgid "Je n'ai pas trouvé cette ruche."
+msgstr "I couldn't find this hive."
+
+msgid "Je ne sais pas"
+msgstr "I don't know"
+
+msgid ""
+"Je vais vous poser quelques questions. À chaque fois, je choisis celle qui "
+"m'apprend le plus."
+msgstr ""
+"I'll ask you a few questions. Each time, I pick the one that teaches me the "
+"most."
+
+msgid "L'activité à l'entrée est-elle faible pour la saison ?"
+msgstr "Is the activity at the entrance low for the season?"
+
+#, python-format
+msgid "L'analyse IA n°%(n)s a été supprimée."
+msgstr "AI analysis no. %(n)s has been deleted."
+
+msgid ""
+"La 3D n'est pas disponible sur cet appareil. La frise, les chiffres et la "
+"courbe restent utilisables."
+msgstr ""
+"3D is not available on this device. The timeline, figures and curve remain "
+"usable."
+
+msgid ""
+"La 3D n'est pas disponible sur cet appareil. Voici l'illustration de la "
+"maladie."
+msgstr ""
+"3D is not available on this device. Here is the illustration of the disease."
+
+msgid "La date choisie est dans le futur."
+msgstr "The chosen date is in the future."
+
+msgid "La date du suivi ne peut pas être dans le futur."
+msgstr "The record date cannot be in the future."
+
+msgid ""
+"La date du traitement doit être postérieure ou égale à la date du suivi."
+msgstr "The treatment date must be on or after the record date."
+
+msgid "La larve brune forme un fil quand on retire l'allumette"
+msgstr "The brown larva forms a thread when the matchstick is pulled out"
+
+msgid "La photo dépasse 8 Mo."
+msgstr "The photo exceeds 8 MB."
+
+msgid "La plus fréquente dans vos ruches"
+msgstr "The most frequent in your hives"
+
+msgid "La population a-t-elle baissé depuis le dernier contrôle ?"
+msgstr "Has the population dropped since the last check?"
+
+msgid ""
+"La reine, la taille de la colonie, la zone (météo) et l'historique sanitaire"
+" de la ruche sont pris en compte automatiquement."
+msgstr ""
+"The queen, colony size, area (weather) and the hive's health history are "
+"taken into account automatically."
+
+msgid "Lancer l'évolution"
+msgstr "Start the progression"
+
+msgid "Lancer le diagnostic"
+msgstr "Run the diagnosis"
+
+msgid "Larves filantes (test de l'allumette)"
+msgstr "Ropy larvae (matchstick test)"
+
+msgid "Larves jaunâtres et tordues"
+msgstr "Yellowish, twisted larvae"
+
+msgid "Larves momifiées (blanches/grises)"
+msgstr "Mummified larvae (white/grey)"
+
+#, python-format
+msgid "Le contrôle doit être après le %(d)s."
+msgstr "The check must be after %(d)s."
+
+msgid "Le contrôle prévu le"
+msgstr "The check planned on"
+
+msgid ""
+"Le couvain est-il en mosaïque (cellules vides au milieu du couvain operculé)"
+" ?"
+msgstr "Is the brood patchy (empty cells in the middle of capped brood)?"
+
+msgid "Le fichier n'a pas pu être lu comme une image."
+msgstr "The file could not be read as an image."
+
+msgid "Le formulaire contient des erreurs."
+msgstr "The form contains errors."
+
+msgid "Le formulaire contient des erreurs. Veuillez les corriger."
+msgstr "The form contains errors. Please correct them."
+
+msgid ""
+"Le formulaire est pré-rempli : vous pouvez tout corriger avant "
+"d'enregistrer."
+msgstr "The form is pre-filled: you can correct everything before saving."
+
+msgid "Le miel coule-t-il ou fermente-t-il (mousseux, odeur d'orange) ?"
+msgstr "Is the honey leaking or fermenting (foamy, orange smell)?"
+
+msgid ""
+"Le modèle de diagnostic n'est pas installé (SuiviSanitaireApp/ia/modeles/)."
+msgstr "The diagnosis model is not installed (SuiviSanitaireApp/ia/modeles/)."
+
+msgid "Le modèle de diagnostic n'est pas installé."
+msgstr "The diagnosis model is not installed."
+
+msgid ""
+"Le modèle photo n'est pas encore installé (voir "
+"notebooks/1_varroa_photo.ipynb)."
+msgstr ""
+"The photo model is not installed yet (see notebooks/1_varroa_photo.ipynb)."
+
+msgid ""
+"Le modèle photo n'est pas encore installé : je ne peux pas analyser la "
+"photo."
+msgstr "The photo model is not installed yet: I can't analyse the photo."
+
+msgid "Le prochain contrôle doit être après la date du suivi."
+msgstr "The next check must be after the record date."
+
+msgid "Le prochain contrôle se place après la date du suivi."
+msgstr "The next check comes after the record date."
+
+#, python-format
+msgid "Le suivi #%(n)s a été ajouté avec succès."
+msgstr "Record #%(n)s was added successfully."
+
+#, python-format
+msgid "Le suivi #%(n)s a été modifié avec succès."
+msgstr "Record #%(n)s was updated successfully."
+
+#, python-format
+msgid "Le suivi #%(n)s a été supprimé."
+msgstr "Record #%(n)s has been deleted."
+
+msgid "Le suivi de la ruche"
+msgstr "The record of hive"
+
+msgid "Le traitement est daté avant le suivi."
+msgstr "The treatment is dated before the record."
+
+msgid "Les 3 hypothèses les plus probables"
+msgstr "The 3 most likely hypotheses"
+
+msgid "Les champs marqués"
+msgstr "Fields marked"
+
+msgid ""
+"Les diagnostics lancés par les apiculteurs depuis le front office "
+"apparaîtront ici."
+msgstr "Diagnoses run by beekeepers from the front office will appear here."
+
+msgid "Les graphiques apparaîtront dès le premier suivi enregistré."
+msgstr "Charts will appear as soon as the first record is saved."
+
+msgid ""
+"Les principales menaces pour vos colonies, de la plus grave à la moins "
+"grave. Retournez une carte pour lire sa fiche."
+msgstr ""
+"The main threats to your colonies, from most to least serious. Flip a card "
+"to read its sheet."
+
+msgid "Les réserves de miel et de pollen sont-elles faibles ?"
+msgstr "Are the honey and pollen stores low?"
+
+msgid "Les signes"
+msgstr "The signs"
+
+#, python-format
+msgid "Les signes de %(m)s :"
+msgstr "Signs of %(m)s:"
+
+msgid "Les étapes"
+msgstr "The stages"
+
+msgid "Ligne marquée : suivi en alerte"
+msgstr "Highlighted row: record on alert"
+
+msgid "Lire la fiche"
+msgstr "Read the sheet"
+
+#, python-format
+msgid "Lire la fiche %(v1)s"
+msgstr "Read the sheet %(v1)s"
+
+msgid "Légende des cellules"
+msgstr "Cell legend"
+
+msgid "Maladie"
+msgstr "Disease"
+
+msgid "Maladie (9 classes)"
+msgstr "Disease (9 classes)"
+
+msgid "Maladie + risque"
+msgstr "Disease + risk"
+
+msgid "Maladie détectée"
+msgstr "Detected disease"
+
+msgid "Maladie la plus fréquente dans vos suivis"
+msgstr "Most frequent disease in your records"
+
+msgid "Maladie la plus probable"
+msgstr "Most likely disease"
+
+msgid "Maladie probable"
+msgstr "Likely disease"
+
+msgid "Maladie proposée"
+msgstr "Suggested disease"
+
+msgid "Maladie à signaler aux services vétérinaires dès le moindre doute."
+msgstr "Disease to report to the veterinary services at the slightest doubt."
+
+msgid "Maladie à signaler aux services vétérinaires."
+msgstr "Disease to report to the veterinary services."
+
+msgid "Maladies et menaces répertoriées"
+msgstr "Listed diseases and threats"
+
+msgid "Maladies les plus fréquentes"
+msgstr "Most frequent diseases"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Mes suivis ("
+msgstr "My records ("
+
+msgid "Mesures d'environnement disponibles"
+msgstr "Environmental measurements available"
+
+msgid "Miel mousseux, odeur d'orange pourrie"
+msgstr "Foamy honey, rotten orange smell"
+
+msgid "Miel qui coule ou fermente"
+msgstr "Leaking or fermenting honey"
+
+msgid "Modifier"
+msgstr "Edit"
+
+#, python-format
+msgid "Modifier le suivi #%(n)s"
+msgstr "Edit record #%(n)s"
+
+#, python-format
+msgid "Modifier le suivi %(v1)s"
+msgstr "Edit record %(v1)s"
+
+msgid ""
+"Modifiez la recherche ou effacez les filtres pour revoir tous les suivis."
+msgstr "Change the search or clear the filters to see all records again."
+
+msgid "Modèle 1 — photo → varroa"
+msgstr "Model 1 — photo → varroa"
+
+msgid "Modèle 2 — maladie et risque"
+msgstr "Model 2 — disease and risk"
+
+msgid "Modèle de diagnostic entraîné le"
+msgstr "Diagnosis model trained on"
+
+msgid "Modèle photo :"
+msgstr "Photo model:"
+
+msgid "Modèle photo non installé"
+msgstr "Photo model not installed"
+
+msgid "Modèle photo pas encore installé :"
+msgstr "Photo model not installed yet:"
+
+msgid ""
+"Modèle simplifié à but pédagogique : les proportions sont arrangées pour "
+"bien voir chaque partie."
+msgstr ""
+"Simplified teaching model: proportions are adjusted so each part is easy to "
+"see."
+
+msgid "Modèles"
+msgstr "Models"
+
+msgid "Moins de cadres couverts qu'au contrôle précédent"
+msgstr "Fewer frames covered than at the previous check"
+
+msgid "Mois"
+msgstr "Month"
+
+msgid "Mon espace"
+msgstr "My space"
+
+msgid "Moyen"
+msgstr "Medium"
+
+msgid "Météo de la zone"
+msgstr "Area weather"
+
+msgid "Niveau de risque"
+msgstr "Risk level"
+
+msgid "Nombre d'abeilles, semaine par semaine"
+msgstr "Number of bees, week by week"
+
+msgid "Nombre de suivis par niveau de risque"
+msgstr "Number of records by risk level"
+
+msgid "Nombre de suivis par ruche"
+msgstr "Number of records per hive"
+
+msgid "Nombre de suivis par état de santé"
+msgstr "Number of records by health status"
+
+msgid "Non"
+msgstr "No"
+
+msgid "Non installé"
+msgstr "Not installed"
+
+msgid "Non prévu"
+msgstr "Not planned"
+
+msgid "Non renseignés"
+msgstr "Not provided"
+
+msgid "Non validé"
+msgstr "Not confirmed"
+
+msgid "Nouveau diagnostic"
+msgstr "New diagnosis"
+
+msgid "Nouveau suivi"
+msgstr "New record"
+
+#, python-format
+msgid "Nouveau suivi pour %(r)s"
+msgstr "New record for %(r)s"
+
+msgid "Nouvelle conversation"
+msgstr "New conversation"
+
+msgid "Observation"
+msgstr "Observation"
+
+msgid "Odeur anormale dans la ruche"
+msgstr "Abnormal smell in the hive"
+
+msgid "Opercules affaissés ou percés"
+msgstr "Sunken or perforated cappings"
+
+msgid "Opercules foncés, creusés, gras"
+msgstr "Dark, sunken, greasy cappings"
+
+msgid "Oui"
+msgstr "Yes"
+
+msgid "Oups, je n'ai pas pu répondre. Réessayez dans un instant."
+msgstr "Oops, I couldn't answer. Try again in a moment."
+
+msgid "Ouvrir"
+msgstr "Open"
+
+msgid "Ouvrir Butineuse, l'abeille assistante"
+msgstr "Open Butineuse, the assistant bee"
+
+msgid "Ouvrir dans l'atlas"
+msgstr "Open in the atlas"
+
+msgid "Page précédente"
+msgstr "Previous page"
+
+msgid "Page suivante"
+msgstr "Next page"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Parties de l'abeille"
+msgstr "Parts of the bee"
+
+msgid "Pas de photo"
+msgstr "No photo"
+
+msgid "Pas de varroa visible sur l'abeille."
+msgstr "No visible varroa on the bee."
+
+msgid "Pas encore de statistiques"
+msgstr "No statistics yet"
+
+msgid "Passer en mode clair"
+msgstr "Switch to light mode"
+
+msgid "Passer en mode sombre"
+msgstr "Switch to dark mode"
+
+msgid "Passer la photo"
+msgstr "Skip the photo"
+
+msgid "Petites momies dures comme de la craie"
+msgstr "Small mummies hard as chalk"
+
+msgid "Petits insectes noirs, galeries dans les rayons"
+msgstr "Small black insects, tunnels in the combs"
+
+msgid "Peu d'entrées et sorties pour la saison"
+msgstr "Few comings and goings for the season"
+
+msgid "Peu de cellules de réserve"
+msgstr "Few store cells"
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Photo analysée"
+msgstr "Analysed photo"
+
+#, python-format
+msgid "Photo analysée par l'IA : varroa %(p)s"
+msgstr "Photo analysed by the AI: varroa %(p)s"
+
+msgid "Photo d'abeille"
+msgstr "Bee photo"
+
+msgid "Photo d'une abeille"
+msgstr "Photo of a bee"
+
+msgid "Photo de l'abeille"
+msgstr "Photo of the bee"
+
+msgid "Photo envoyée"
+msgstr "Photo sent"
+
+msgid "Photo inexploitable"
+msgstr "Unusable photo"
+
+msgid ""
+"Photo rapprochée et nette d'une seule abeille (JPG ou PNG, 8 Mo maximum)."
+msgstr "Sharp close-up photo of a single bee (JPG or PNG, 8 MB maximum)."
+
+msgid "Photo → varroa"
+msgstr "Photo → varroa"
+
+msgid "Photos analysées"
+msgstr "Analysed photos"
+
+msgid "Population en baisse"
+msgstr "Declining population"
+
+#, python-format
+msgid "Pour l'instant, je pense à : %(m)s (%(p)s)."
+msgstr "For now, I'm thinking of: %(m)s (%(p)s)."
+
+#, python-format
+msgid "Pour prévenir %(m)s :"
+msgstr "To prevent %(m)s:"
+
+msgid ""
+"Pour un diagnostic complet de la ruche (photo + symptômes), choisissez « "
+"Diagnostiquer une ruche »."
+msgstr ""
+"For a full hive diagnosis (photo + symptoms), choose “Diagnose a hive”."
+
+msgid "Pourquoi cette hypothèse ?"
+msgstr "Why this hypothesis?"
+
+#, python-format
+msgid "Premier geste conseillé : %(g)s."
+msgstr "Recommended first step: %(g)s."
+
+msgid "Première page"
+msgstr "First page"
+
+msgid "Probabilité de varroa"
+msgstr "Varroa probability"
+
+msgid "Probabilité de varroa sur l'abeille"
+msgstr "Varroa probability on the bee"
+
+#, python-format
+msgid "Probabilité de varroa sur l'abeille : **%(p)s**. %(m)s"
+msgstr "Varroa probability on the bee: **%(p)s**. %(m)s"
+
+msgid "Probabilité estimée :"
+msgstr "Estimated probability:"
+
+msgid "Prochain contrôle"
+msgstr "Next check"
+
+msgid "Produit"
+msgstr "Product"
+
+msgid "Pré-rempli par le diagnostic IA n°"
+msgstr "Pre-filled by AI diagnosis no. "
+
+msgid "Préparation de l'abeille…"
+msgstr "Preparing the bee…"
+
+msgid "Préparation du cadre…"
+msgstr "Preparing the frame…"
+
+msgid "Présence de la reine"
+msgstr "Queen present"
+
+msgid "Prévention"
+msgstr "Prevention"
+
+msgid "Que faire"
+msgstr "What to do"
+
+msgid "Que faire ?"
+msgstr "What to do?"
+
+#, python-format
+msgid "Que faire contre %(m)s :"
+msgstr "What to do against %(m)s:"
+
+#, python-format
+msgid "Question %(n)s : %(q)s"
+msgstr "Question %(n)s: %(q)s"
+
+msgid "Recentrer"
+msgstr "Recenter"
+
+msgid "Recentrer la vue"
+msgstr "Recenter the view"
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Rechercher une maladie, un traitement, une ruche…"
+msgstr "Search a disease, a treatment, a hive…"
+
+msgid "Reine"
+msgstr "Queen"
+
+msgid "Remarques de l'apiculteur"
+msgstr "Beekeeper's notes"
+
+msgid "Remarques libres (non utilisées par l'IA, reprises dans le suivi)"
+msgstr "Free notes (not used by the AI, copied into the record)"
+
+msgid "Retourner la carte"
+msgstr "Flip the card"
+
+msgid "Revoir le diagnostic"
+msgstr "Review the diagnosis"
+
+msgid "Risque"
+msgstr "Risk"
+
+msgid "Risque (3 classes)"
+msgstr "Risk (3 classes)"
+
+msgid "Risque proposé"
+msgstr "Suggested risk"
+
+msgid "Risque prédit"
+msgstr "Predicted risk"
+
+msgid "Rotation automatique"
+msgstr "Auto-rotate"
+
+msgid "Ruche"
+msgstr "Hive"
+
+#, python-format
+msgid ""
+"Ruche %(r)s, c'est noté. Avez-vous une photo rapprochée d'une abeille de "
+"cette ruche ? Envoyez-la avec le bouton photo, ou passez cette étape."
+msgstr ""
+"Hive %(r)s, noted. Do you have a close-up photo of a bee from this hive? "
+"Send it with the photo button, or skip this step."
+
+msgid "Ruche et date"
+msgstr "Hive and date"
+
+msgid "Ruche revisitée depuis : un suivi plus récent existe"
+msgstr "Hive revisited since: a more recent record exists"
+
+msgid "Ruches en état critique ou à risque élevé"
+msgstr "Hives in critical condition or at high risk"
+
+msgid "Ruches suivies"
+msgstr "Tracked hives"
+
+msgid "Ruches à surveiller"
+msgstr "Hives to watch"
+
+msgid "Ré-entraîner avec les suivis validés :"
+msgstr "Retrain with confirmed records:"
+
+msgid "Répartition par niveau de risque"
+msgstr "Breakdown by risk level"
+
+msgid "Répartition par état de santé"
+msgstr "Breakdown by health status"
+
+msgid "Répondez par Oui, Non ou Je ne sais pas (ou « annuler » pour arrêter)."
+msgstr "Answer Yes, No or I don't know (or “cancel” to stop)."
+
+msgid "Réserves de miel/pollen faibles"
+msgstr "Low honey/pollen stores"
+
+msgid "Résultat de la photo"
+msgstr "Photo result"
+
+msgid "Résultat incertain"
+msgstr "Uncertain result"
+
+msgid ""
+"Résultat incertain : reprenez une photo plus nette et rapprochée d'une seule"
+" abeille."
+msgstr "Uncertain result: take a sharper, closer photo of a single bee."
+
+msgid "Résultat n°"
+msgstr "Result no. "
+
+msgid "Résumé"
+msgstr "Summary"
+
+msgid "Saine"
+msgstr "Healthy"
+
+msgid "Saison"
+msgstr "Season"
+
+msgid "Sans traitement"
+msgstr "Without treatment"
+
+msgid "Scénario"
+msgstr "Scenario"
+
+msgid "Sections du suivi sanitaire"
+msgstr "Health tracking sections"
+
+msgid "Semaine"
+msgstr "Week"
+
+msgid "Semaine 0"
+msgstr "Week 0"
+
+msgid "Semaine affichée"
+msgstr "Displayed week"
+
+msgid "Sentez-vous une odeur anormale (aigre, colle chaude, orange pourrie) ?"
+msgstr "Do you smell an abnormal odour (sour, hot glue, rotten orange)?"
+
+msgid "Seulement celles détectées chez moi"
+msgstr "Only those detected in my hives"
+
+msgid ""
+"Simulation simplifiée à but pédagogique : le déroulé et les ordres de "
+"grandeur sont réalistes, les chiffres exacts varient d'une colonie à "
+"l'autre."
+msgstr ""
+"Simplified teaching simulation: the course and orders of magnitude are "
+"realistic, exact figures vary from one colony to another."
+
+msgid "Situation au"
+msgstr "Situation as of"
+
+msgid "Statistiques"
+msgstr "Statistics"
+
+msgid "Statistiques sanitaires"
+msgstr "Health statistics"
+
+msgid "Statistiques sanitaires | BeeFlow administration"
+msgstr "Health statistics | BeeFlow administration"
+
+msgid ""
+"Suivez un cadre de couvain semaine après semaine, et comparez ce qui arrive "
+"si l'on traite ou si l'on ne fait rien."
+msgstr ""
+"Follow a brood frame week after week, and compare what happens if you treat "
+"or do nothing."
+
+#, python-format
+msgid "Suivi #%(n)s ajouté."
+msgstr "Record #%(n)s added."
+
+#, python-format
+msgid "Suivi #%(n)s modifié."
+msgstr "Record #%(n)s updated."
+
+#, python-format
+msgid "Suivi #%(n)s supprimé."
+msgstr "Record #%(n)s deleted."
+
+msgid "Suivi créé à partir de l'analyse"
+msgstr "Record created from analysis"
+
+msgid "Suivi du"
+msgstr "Record of"
+
+msgid "Suivi n°"
+msgstr "Record no. "
+
+msgid "Suivi sanitaire"
+msgstr "Health tracking"
+
+msgid "Suivi sanitaire | BeeFlow"
+msgstr "Health tracking | BeeFlow"
+
+msgid "Suivi sanitaire | BeeFlow administration"
+msgstr "Health tracking | BeeFlow administration"
+
+msgid "Suivis"
+msgstr "Records"
+
+msgid "Suivis avec traitement"
+msgstr "Records with treatment"
+
+msgid "Suivis critiques (90 j)"
+msgstr "Critical records (90 d)"
+
+msgid "Suivis critiques récents"
+msgstr "Recent critical records"
+
+msgid "Suivis enregistrés"
+msgstr "Saved records"
+
+msgid "Suivis et suivis critiques par mois"
+msgstr "Records and critical records per month"
+
+msgid "Suivis par ruche"
+msgstr "Records per hive"
+
+msgid "Suivis sanitaires"
+msgstr "Health records"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Supprimer ce suivi"
+msgstr "Delete this record"
+
+msgid "Supprimer ce suivi ?"
+msgstr "Delete this record?"
+
+msgid "Supprimer des suivis"
+msgstr "Delete records"
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
+
+#, python-format
+msgid "Supprimer l'analyse %(v1)s"
+msgstr "Delete analysis %(v1)s"
+
+msgid "Supprimer la sélection ("
+msgstr "Delete selection ("
+
+#, python-format
+msgid "Supprimer le suivi %(v1)s"
+msgstr "Delete record %(v1)s"
+
+msgid "Supprimer le suivi n°"
+msgstr "Delete record no. "
+
+msgid "Supprimer un suivi"
+msgstr "Delete a record"
+
+msgid "Sur les abeilles, le lange ou dans les cellules ouvertes"
+msgstr "On the bees, the bottom board or in open cells"
+
+msgid "Symptômes"
+msgstr "Symptoms"
+
+msgid "Symptômes + ruche + météo + historique"
+msgstr "Symptoms + hive + weather + history"
+
+msgid "Symptômes cochés"
+msgstr "Ticked symptoms"
+
+msgid "Symptômes observés"
+msgstr "Observed symptoms"
+
+msgid "Symptômes à repérer"
+msgstr "Symptoms to look for"
+
+#, python-format
+msgid "Sélectionner le suivi %(v1)s"
+msgstr "Select record %(v1)s"
+
+msgid "Taches brunes sur les cadres ou la planche d'envol"
+msgstr "Brown stains on the frames or the landing board"
+
+msgid "Taille de la colonie"
+msgstr "Colony size"
+
+msgid "Température de la zone"
+msgstr "Area temperature"
+
+msgid "Test (vraies images)"
+msgstr "Test (real images)"
+
+msgid "Tourner"
+msgstr "Rotate"
+
+msgid "Tous les contrôles sont à jour."
+msgstr "All checks are up to date."
+
+msgid "Tous les risques"
+msgstr "All risks"
+
+msgid "Tous les suivis"
+msgstr "All records"
+
+msgid "Tous les états"
+msgstr "All statuses"
+
+msgid "Tout sélectionner"
+msgstr "Select all"
+
+msgid "Toutes"
+msgstr "All"
+
+msgid "Toutes les ruches"
+msgstr "All hives"
+
+msgid "Traces de diarrhée"
+msgstr "Signs of diarrhoea"
+
+msgid "Traitement"
+msgstr "Treatment"
+
+msgid "Traitement en semaine"
+msgstr "Treatment in week"
+
+msgid "Traitement récent (60 j)"
+msgstr "Recent treatment (60 d)"
+
+msgid "Traitement récent (60 jours)"
+msgstr "Recent treatment (60 days)"
+
+msgid "Traitements"
+msgstr "Treatments"
+
+msgid "Traitements les plus utilisés"
+msgstr "Most used treatments"
+
+msgid "Tri : critiques"
+msgstr "Sort: critical"
+
+msgid "Tri : par ruche"
+msgstr "Sort: by hive"
+
+msgid "Tri : plus anciens"
+msgstr "Sort: oldest"
+
+msgid "Tri : plus récents"
+msgstr "Sort: newest"
+
+msgid "Tri : prochain contrôle"
+msgstr "Sort: next check"
+
+msgid "Tri : risque élevé"
+msgstr "Sort: high risk"
+
+msgid ""
+"Trouvez-vous des larves momifiées, blanches ou grises, dures comme de la "
+"craie ?"
+msgstr "Do you find mummified larvae, white or grey, hard as chalk?"
+
+msgid "Type de traitement"
+msgstr "Treatment type"
+
+msgid "Un suivi plus récent existe pour cette ruche"
+msgstr "A more recent record exists for this hive"
+
+msgid "Un traitement doit avoir une dose et une date."
+msgstr "A treatment must have a dose and a date."
+
+msgid "Un état critique ne peut pas avoir un risque faible."
+msgstr "A critical condition cannot have a low risk."
+
+msgid "Une autre maladie"
+msgstr "Another disease"
+
+msgid ""
+"Une photo d'abeille et ce que vous observez : l'IA propose la maladie la "
+"plus probable et le niveau de risque."
+msgstr ""
+"A bee photo and what you observe: the AI suggests the most likely disease "
+"and the risk level."
+
+msgid "Une question sur une maladie"
+msgstr "A question about a disease"
+
+msgid "Valeurs envoyées au modèle"
+msgstr "Values sent to the model"
+
+msgid "Validés dans un suivi"
+msgstr "Confirmed in a record"
+
+msgid "Varroa détecté sur la photo"
+msgstr "Varroa detected on the photo"
+
+msgid "Varroa probablement présent sur l'abeille."
+msgstr "Varroa probably present on the bee."
+
+msgid "Versions des modèles"
+msgstr "Model versions"
+
+msgid "Voici les ruches à contrôler en priorité :"
+msgstr "Here are the hives to check first:"
+
+#, python-format
+msgid "Voilà mon diagnostic pour la ruche %(r)s après %(n)s questions."
+msgstr "Here is my diagnosis for hive %(r)s after %(n)s questions."
+
+msgid "Voir"
+msgstr "View"
+
+#, python-format
+msgid "Voir l'analyse %(v1)s"
+msgstr "View analysis %(v1)s"
+
+msgid "Voir la ruche"
+msgstr "View the hive"
+
+msgid "Voir le diagnostic"
+msgstr "View the diagnosis"
+
+msgid "Voir le diagnostic complet"
+msgstr "View the full diagnosis"
+
+msgid "Voir le détail"
+msgstr "View details"
+
+msgid "Voir le suivi"
+msgstr "View the record"
+
+#, python-format
+msgid "Voir le suivi %(v1)s"
+msgstr "View record %(v1)s"
+
+msgid "Voir le suivi n°"
+msgstr "View record no. "
+
+msgid "Voir les alertes"
+msgstr "View alerts"
+
+msgid "Voir les données du graphique"
+msgstr "View the chart data"
+
+msgid "Voir les suivis concernés"
+msgstr "View the related records"
+
+msgid "Voir une autre maladie"
+msgstr "See another disease"
+
+msgid "Vol stationnaire, chasse des butineuses"
+msgstr "Hovering, hunting foragers"
+
+msgid "Votre message"
+msgstr "Your message"
+
+msgid "Vous validez"
+msgstr "You confirm"
+
+msgid ""
+"Voyez-vous de petits acariens brun-rouge sur les abeilles, le lange ou dans "
+"les cellules ?"
+msgstr ""
+"Do you see small red-brown mites on the bees, the bottom board or in the "
+"cells?"
+
+msgid ""
+"Voyez-vous de petits coléoptères noirs ou leurs larves dans les cadres ?"
+msgstr "Do you see small black beetles or their larvae in the frames?"
+
+msgid "Voyez-vous des larves jaunâtres, tordues, mal enroulées ?"
+msgstr "Do you see yellowish, twisted, poorly coiled larvae?"
+
+msgid "Vues"
+msgstr "Views"
+
+msgid ""
+"Vérifiez la maladie et le niveau de risque proposés et corrigez-les si "
+"besoin : votre décision sert à améliorer l'IA."
+msgstr ""
+"Check the suggested disease and risk level and correct them if needed: your "
+"decision helps improve the AI."
+
+msgid "Y a-t-il des abeilles aux ailes froissées ou déformées ?"
+msgstr "Are there bees with crumpled or deformed wings?"
+
+msgid "Y a-t-il des traces de diarrhée sur les cadres ou la planche d'envol ?"
+msgstr "Are there signs of diarrhoea on the frames or the landing board?"
+
+msgid "Zone"
+msgstr "Area"
+
+msgid "Zones qui ont fait penser au varroa (en rouge) :"
+msgstr "Areas that suggested varroa (in red):"
+
+msgid "Zones qui ont influencé la décision"
+msgstr "Areas that influenced the decision"
+
+msgid "absente"
+msgstr "absent"
+
+msgid "aide à la décision"
+msgstr "decision aid"
+
+msgid "analyse"
+msgstr "analysis"
+
+msgid "au départ"
+msgstr "at the start"
+
+msgid "aucun suivi enregistré"
+msgstr "no record saved"
+
+msgid "aucune"
+msgstr "none"
+
+msgid "avec"
+msgstr "with"
+
+msgid "coché(s) — ne rien cocher si la ruche paraît saine)"
+msgstr "ticked — tick nothing if the hive looks healthy)"
+
+msgid "confiance"
+msgstr "confidence"
+
+msgid "dans"
+msgstr "in"
+
+msgid "dans la ruche"
+msgstr "in the hive"
+
+#, python-format
+msgid "dernier contrôle il y a %(n)s jours"
+msgstr "last check %(n)s days ago"
+
+msgid "dernier risque Moyen"
+msgstr "last risk Medium"
+
+msgid "dernier risque Élevé"
+msgstr "last risk High"
+
+msgid "diagnostic IA récent à risque Élevé, non encore validé"
+msgstr "recent High-risk AI diagnosis, not yet confirmed"
+
+msgid "du"
+msgstr "of"
+
+msgid "en 3D"
+msgstr "in 3D"
+
+msgid "en 3D | BeeFlow"
+msgstr "in 3D | BeeFlow"
+
+msgid ""
+"est une maladie à signaler : en cas de doute, contactez les services "
+"vétérinaires."
+msgstr ""
+"is a reportable disease: if in doubt, contact the veterinary services."
+
+msgid "et"
+msgstr "and"
+
+msgid "fait"
+msgstr "done"
+
+msgid "fois"
+msgstr "time(s)"
+
+msgid "jour"
+msgstr "day"
+
+msgid "la date"
+msgstr "the date"
+
+msgid "la dose"
+msgstr "the dose"
+
+msgid "la photo sera enregistrée mais pas analysée."
+msgstr "the photo will be saved but not analysed."
+
+msgid "le produit"
+msgstr "the product"
+
+msgid "n'a pas encore été fait."
+msgstr "has not been done yet."
+
+msgid "non"
+msgstr "no"
+
+msgid "non renseignée (valeurs moyennes utilisées)"
+msgstr "not provided (average values used)"
+
+msgid "oui"
+msgstr "yes"
+
+msgid "pour le créer."
+msgstr "to create it."
+
+msgid "présente"
+msgstr "present"
+
+msgid "rappel"
+msgstr "recall"
+
+msgid "reine absente"
+msgstr "queen absent"
+
+msgid "respectée"
+msgstr "met"
+
+msgid "sera définitivement effacé, avec son diagnostic et son traitement."
+msgstr "will be permanently deleted, along with its diagnosis and treatment."
+
+msgid "sont obligatoires."
+msgstr "are required."
+
+msgid "suivi"
+msgstr "record"
+
+msgid "suivi(s) réel(s)"
+msgstr "real record(s)"
+
+msgid "suivis réels"
+msgstr "real records"
+
+msgid "suivis réels (poids ×"
+msgstr "real records (weight ×"
+
+msgid "sur"
+msgstr "of"
+
+msgid "sur Google Colab (GPU), puis copier"
+msgstr "on Google Colab (GPU), then copy"
+
+msgid "varroa"
+msgstr "varroa"
+
+msgid "visites simulées +"
+msgstr "simulated visits +"
+
+msgid "| BeeFlow"
+msgstr "| BeeFlow"
+
+msgid "| BeeFlow administration"
+msgstr "| BeeFlow administration"
+
+msgid "· AUC"
+msgstr "· AUC"
+
+msgid "· F1-macro"
+msgstr "· F1-macro"
+
+msgid "· accuracy"
+msgstr "· accuracy"
+
+msgid "· précision"
+msgstr "· precision"
+
+msgid "· rappel test"
+msgstr "· test recall"
+
+msgid "· top-3"
+msgstr "· top-3"
+
+msgid "À signaler"
+msgstr "Reportable"
+
+msgid "À signaler aux services vétérinaires"
+msgstr "To report to the veterinary services"
+
+msgid "Âge de la ruche"
+msgstr "Hive age"
+
+msgid "Écrivez à Butineuse…"
+msgstr "Write to Butineuse…"
+
+msgid "Élevé"
+msgstr "High"
+
+msgid "État"
+msgstr "Status"
+
+msgid "État critique ou risque élevé."
+msgstr "Critical condition or high risk."
+
+msgid "État de l'abeille"
+msgstr "Bee condition"
+
+msgid "État de la colonie"
+msgstr "Colony condition"
+
+msgid "État de santé"
+msgstr "Health status"
+
+msgid "État observé"
+msgstr "Observed status"
+
+msgid "Évolution"
+msgstr "Progression"
+
+msgid "Évolution dans la ruche"
+msgstr "Progression in the hive"
+
+msgid "Évolution mensuelle (12 derniers mois)"
+msgstr "Monthly trend (last 12 months)"
+
+msgid "à compléter"
+msgstr "to complete"
+
+msgid "à corriger"
+msgstr "to fix"
+
+msgid "à entraîner"
+msgstr "to train"
+
+msgid "à entraîner (notebook 1)"
+msgstr "to train (notebook 1)"
+
+msgid "état Critique"
+msgstr "Critical status"
+
+msgid "— facultative"
+msgstr "— optional"
+
+msgid "Varroase"
+msgstr "Varroosis"
+
+msgid ""
+"Un acarien qui se nourrit des abeilles et du couvain, et transmet des virus."
+" C'est la première cause d'affaiblissement des colonies."
+msgstr ""
+"A mite that feeds on bees and brood and transmits viruses. It is the leading"
+" cause of colony weakening."
+
+msgid "Petits acariens brun-rouge sur les abeilles ou dans le couvain"
+msgstr "Small red-brown mites on the bees or in the brood"
+
+msgid "Abeilles aux ailes déformées, incapables de voler"
+msgstr "Bees with deformed wings, unable to fly"
+
+msgid "Couvain irrégulier, en mosaïque"
+msgstr "Irregular, patchy brood"
+
+msgid "Colonie qui s'affaiblit à la fin de l'été"
+msgstr "Colony weakening at the end of summer"
+
+msgid "Compter la chute naturelle d'acariens sur un lange graissé"
+msgstr "Count the natural mite drop on a greased bottom board"
+
+msgid ""
+"Traiter avec un produit autorisé (acide oxalique, acide formique, thymol…)"
+msgstr "Treat with an approved product (oxalic acid, formic acid, thymol…)"
+
+msgid "Traiter toutes les ruches du rucher en même temps"
+msgstr "Treat all the hives in the apiary at the same time"
+
+msgid "Surveiller le niveau d'infestation chaque mois"
+msgstr "Monitor the infestation level every month"
+
+msgid "Retirer le couvain de mâles, très recherché par l'acarien"
+msgstr "Remove drone brood, which the mite strongly prefers"
+
+msgid "Prévoir un traitement après la dernière récolte"
+msgstr "Plan a treatment after the last harvest"
+
+msgid "Loque américaine"
+msgstr "American foulbrood"
+
+msgid ""
+"Une bactérie très contagieuse qui tue les larves après l'operculation. Ses "
+"spores survivent des dizaines d'années dans le matériel."
+msgstr ""
+"A highly contagious bacterium that kills larvae after capping. Its spores "
+"survive for decades in the equipment."
+
+msgid "Opercules affaissés, gras et parfois percés"
+msgstr "Sunken, greasy and sometimes perforated cappings"
+
+msgid "Larves brunes et filantes (test de l'allumette : un fil se forme)"
+msgstr "Brown, ropy larvae (matchstick test: a thread forms)"
+
+msgid "Couvain en mosaïque et odeur désagréable"
+msgstr "Patchy brood and unpleasant smell"
+
+msgid "Écailles sèches collées au fond des cellules"
+msgstr "Dry scales stuck to the bottom of the cells"
+
+msgid "Ne déplacer aucun cadre ni aucune ruche"
+msgstr "Do not move any frame or hive"
+
+msgid "Prévenir les services vétérinaires : c'est une maladie à signaler"
+msgstr "Notify the veterinary services: it is a reportable disease"
+
+msgid "Suivre les mesures imposées (destruction ou transvasement)"
+msgstr "Follow the required measures (destruction or shook swarm)"
+
+msgid "Ne jamais nourrir avec du miel d'origine inconnue"
+msgstr "Never feed with honey of unknown origin"
+
+msgid "Renouveler régulièrement les cadres"
+msgstr "Renew the frames regularly"
+
+msgid "Désinfecter le matériel à la flamme"
+msgstr "Disinfect the equipment with a flame"
+
+msgid "Loque européenne"
+msgstr "European foulbrood"
+
+msgid ""
+"Une bactérie qui touche les jeunes larves avant l'operculation, souvent "
+"quand la colonie manque de nourriture ou de force."
+msgstr ""
+"A bacterium that affects young larvae before capping, often when the colony "
+"lacks food or strength."
+
+msgid "Larves jaunâtres puis brunes, tordues dans les cellules ouvertes"
+msgstr "Yellowish then brown larvae, twisted in open cells"
+
+msgid "Odeur aigre dans la ruche"
+msgstr "Sour smell in the hive"
+
+msgid "Couvain irrégulier"
+msgstr "Irregular brood"
+
+msgid "Signaler la maladie aux services vétérinaires"
+msgstr "Report the disease to the veterinary services"
+
+msgid "Renforcer la colonie et renouveler les cadres atteints"
+msgstr "Strengthen the colony and renew the affected frames"
+
+msgid "Envisager le remplacement de la reine"
+msgstr "Consider replacing the queen"
+
+msgid "Garder des colonies fortes et bien nourries"
+msgstr "Keep colonies strong and well fed"
+
+msgid "Éviter les échanges de cadres entre ruches"
+msgstr "Avoid swapping frames between hives"
+
+msgid "Nosémose"
+msgstr "Nosemosis"
+
+msgid ""
+"Des micro-champignons qui envahissent l'intestin des abeilles adultes et "
+"raccourcissent leur vie."
+msgstr ""
+"Microscopic fungi that invade the gut of adult bees and shorten their lives."
+
+msgid "Traces de diarrhée sur la planche d'envol et les cadres"
+msgstr "Signs of diarrhoea on the landing board and frames"
+
+msgid "Abeilles traînantes devant la ruche"
+msgstr "Bees crawling in front of the hive"
+
+msgid "Dépopulation au printemps, parfois sans autre signe"
+msgstr "Population loss in spring, sometimes with no other sign"
+
+msgid "Confirmer par une analyse au microscope en laboratoire"
+msgstr "Confirm with a microscope analysis in a laboratory"
+
+msgid "Remplacer les cadres souillés"
+msgstr "Replace soiled frames"
+
+msgid "Regrouper ou renforcer les colonies faibles"
+msgstr "Merge or strengthen weak colonies"
+
+msgid "Hiverner les ruches au sec, à l'abri de l'humidité"
+msgstr "Overwinter hives in a dry place, away from moisture"
+
+msgid "Nourrir avec une nourriture de qualité"
+msgstr "Feed with good-quality food"
+
+msgid "Renouveler les cires régulièrement"
+msgstr "Renew the wax regularly"
+
+msgid "Couvain plâtré"
+msgstr "Chalkbrood"
+
+msgid ""
+"Un champignon qui transforme les larves en petites momies dures, favorisé "
+"par l'humidité et le froid."
+msgstr ""
+"A fungus that turns larvae into small hard mummies, favoured by damp and "
+"cold."
+
+msgid "Larves momifiées blanches ou grises, dures comme de la craie"
+msgstr "White or grey mummified larvae, hard as chalk"
+
+msgid "Momies au fond de la ruche ou devant l'entrée"
+msgstr "Mummies at the bottom of the hive or in front of the entrance"
+
+msgid "Couvain clairsemé"
+msgstr "Sparse brood"
+
+msgid "Retirer les cadres très atteints"
+msgstr "Remove badly affected frames"
+
+msgid "Améliorer l'aération de la ruche"
+msgstr "Improve hive ventilation"
+
+msgid "Remplacer la reine si le problème revient"
+msgstr "Replace the queen if the problem returns"
+
+msgid "Installer les ruches dans un endroit sec et ensoleillé"
+msgstr "Place hives in a dry, sunny spot"
+
+msgid "Garder des colonies fortes"
+msgstr "Keep colonies strong"
+
+msgid "Virus des ailes déformées"
+msgstr "Deformed wing virus"
+
+msgid ""
+"Un virus transmis surtout par le varroa. Les abeilles naissent avec des "
+"ailes froissées et meurent vite."
+msgstr ""
+"A virus spread mainly by varroa. Bees are born with crumpled wings and die "
+"quickly."
+
+msgid "Ailes froissées ou atrophiées"
+msgstr "Crumpled or stunted wings"
+
+msgid "Abdomen court et gonflé"
+msgstr "Short, swollen abdomen"
+
+msgid "Abeilles qui marchent sans pouvoir voler"
+msgstr "Bees walking without being able to fly"
+
+msgid "Il n'existe pas de traitement contre le virus lui-même"
+msgstr "There is no treatment against the virus itself"
+
+msgid "Lutter contre le varroa, qui le transmet"
+msgstr "Fight varroa, which transmits it"
+
+msgid "Garder le varroa sous contrôle toute l'année"
+msgstr "Keep varroa under control all year round"
+
+msgid "Frelon asiatique"
+msgstr "Asian hornet"
+
+msgid ""
+"Un frelon qui chasse les abeilles en vol devant la ruche. La colonie, "
+"stressée, arrête de butiner."
+msgstr ""
+"A hornet that hunts bees in flight in front of the hive. The stressed colony"
+" stops foraging."
+
+msgid "Frelons en vol stationnaire devant l'entrée"
+msgstr "Hornets hovering in front of the entrance"
+
+msgid "Abeilles qui ne sortent presque plus"
+msgstr "Bees hardly going out any more"
+
+msgid "Réserves qui baissent à la fin de l'été"
+msgstr "Stores dropping at the end of summer"
+
+msgid "Réduire l'entrée avec une grille de protection"
+msgstr "Narrow the entrance with a protective grid"
+
+msgid "Utiliser des pièges sélectifs"
+msgstr "Use selective traps"
+
+msgid "Faire détruire les nids par un professionnel"
+msgstr "Have nests destroyed by a professional"
+
+msgid "Piéger les reines fondatrices au printemps"
+msgstr "Trap founding queens in spring"
+
+msgid "Signaler les nids repérés à la mairie"
+msgstr "Report spotted nests to the town hall"
+
+msgid "Petit coléoptère des ruches"
+msgstr "Small hive beetle"
+
+msgid ""
+"Un petit scarabée dont les larves creusent les rayons. Le miel fermente et "
+"coule hors des cadres."
+msgstr ""
+"A small beetle whose larvae tunnel through the combs. The honey ferments and"
+" leaks out of the frames."
+
+msgid "Petits coléoptères brun-noir (5 à 7 mm) qui fuient la lumière"
+msgstr "Small black-brown beetles (5 to 7 mm) that flee the light"
+
+msgid "Larves dans les rayons de miel et de couvain"
+msgstr "Larvae in honey and brood combs"
+
+msgid "Miel fermenté qui coule, odeur d'orange pourrie"
+msgstr "Fermented, leaking honey, rotten orange smell"
+
+msgid "Signaler immédiatement aux services vétérinaires"
+msgstr "Report immediately to the veterinary services"
+
+msgid "Ne déplacer ni ruche ni matériel"
+msgstr "Move neither hive nor equipment"
+
+msgid "Inspecter régulièrement les ruches"
+msgstr "Inspect hives regularly"
+
+msgid "Yeux"
+msgstr "Eyes"
+
+msgid ""
+"Deux grands yeux composés, faits de milliers de petites facettes, et trois "
+"petits yeux simples (ocelles) sur le dessus de la tête. L'abeille voit "
+"l'ultraviolet, invisible pour nous."
+msgstr ""
+"Two large compound eyes made of thousands of tiny facets, and three small "
+"simple eyes (ocelli) on top of the head. Bees see ultraviolet, which is "
+"invisible to us."
+
+msgid ""
+"Rien à surveiller en particulier : les yeux sont rarement touchés par les "
+"maladies."
+msgstr ""
+"Nothing in particular to watch: the eyes are rarely affected by diseases."
+
+msgid "Antennes"
+msgstr "Antennae"
+
+msgid ""
+"Le nez et les doigts de l'abeille : elles sentent les odeurs, touchent, et "
+"servent à communiquer dans la ruche."
+msgstr ""
+"The bee's nose and fingers: they smell, touch and are used to communicate in"
+" the hive."
+
+msgid ""
+"Une abeille qui bouge peu ses antennes ou qui tremble peut être affaiblie."
+msgstr "A bee that barely moves its antennae or trembles may be weakened."
+
+msgid "Ailes"
+msgstr "Wings"
+
+msgid ""
+"Deux paires d'ailes accrochées l'une à l'autre en vol. Elles battent environ"
+" 230 fois par seconde : c'est le bourdonnement."
+msgstr ""
+"Two pairs of wings hooked together in flight. They beat about 230 times per "
+"second: that is the buzzing."
+
+msgid "Des ailes froissées, trop courtes ou écartées sont un signe d'alerte."
+msgstr "Crumpled, too short or spread wings are a warning sign."
+
+msgid "Thorax"
+msgstr "Thorax"
+
+msgid ""
+"Le centre moteur : il porte les ailes et les six pattes, et contient les "
+"muscles du vol."
+msgstr ""
+"The engine: it carries the wings and the six legs and contains the flight "
+"muscles."
+
+msgid "Regardez s'il porte de petits points brun-rouge (acariens)."
+msgstr "Check whether it carries small red-brown dots (mites)."
+
+msgid "Abdomen"
+msgstr "Abdomen"
+
+msgid ""
+"Il contient le jabot (réserve de nectar), l'intestin, les glandes à cire et "
+"le dard."
+msgstr ""
+"It contains the honey stomach (nectar store), the gut, the wax glands and "
+"the sting."
+
+msgid ""
+"Un abdomen gonflé, raccourci ou des acariens entre les anneaux sont des "
+"signes de maladie."
+msgstr ""
+"A swollen or shortened abdomen, or mites between the segments, are signs of "
+"disease."
+
+msgid "Pattes"
+msgstr "Legs"
+
+msgid ""
+"Trois paires de pattes. Les pattes arrière portent les corbeilles où "
+"l'abeille ramène le pollen."
+msgstr ""
+"Three pairs of legs. The hind legs carry the baskets in which the bee brings"
+" back pollen."
+
+msgid "Des pelotes de pollen montrent que la colonie butine normalement."
+msgstr "Pollen loads show that the colony is foraging normally."
+
+msgid "Dard"
+msgstr "Sting"
+
+msgid ""
+"L'arme de défense des ouvrières. Il est barbelé : l'abeille meurt après "
+"avoir piqué un mammifère."
+msgstr ""
+"The workers' defensive weapon. It is barbed: the bee dies after stinging a "
+"mammal."
+
+msgid "Rien à surveiller pour les maladies."
+msgstr "Nothing to watch for diseases."
+
+msgid "Intestin"
+msgstr "Gut"
+
+msgid ""
+"Il digère le nectar et le pollen. Il est caché à l'intérieur de l'abdomen."
+msgstr "It digests nectar and pollen. It is hidden inside the abdomen."
+
+msgid ""
+"Il ne se voit pas à l'œil nu : une analyse au microscope est nécessaire."
+msgstr ""
+"It cannot be seen with the naked eye: a microscope analysis is needed."
+
+msgid "Larve (couvain)"
+msgstr "Larva (brood)"
+
+msgid "Larve"
+msgstr "Larva"
+
+msgid ""
+"Le bébé abeille, couché en forme de C au fond de son alvéole. Il est nourri "
+"par les nourrices, puis l'alvéole est fermée (operculée) pour la "
+"transformation."
+msgstr ""
+"The baby bee, lying in a C shape at the bottom of its cell. It is fed by "
+"nurse bees, then the cell is sealed (capped) for the transformation."
+
+msgid "Une larve saine est blanc nacré, brillante et bien enroulée."
+msgstr "A healthy larva is pearly white, shiny and well coiled."
+
+msgid ""
+"Les acariens se glissent entre les anneaux de l'abdomen et se nourrissent "
+"des réserves de l'abeille."
+msgstr ""
+"The mites slip between the abdominal segments and feed on the bee's "
+"reserves."
+
+msgid "On voit souvent l'acarien, brun-rouge et ovale, accroché au thorax."
+msgstr "The red-brown, oval mite is often seen clinging to the thorax."
+
+msgid ""
+"Le varroa se reproduit dans les alvéoles de couvain : la larve est attaquée "
+"avant même de naître."
+msgstr ""
+"Varroa breeds in brood cells: the larva is attacked even before it is born."
+
+msgid ""
+"En transmettant des virus, le varroa provoque des ailes déformées chez les "
+"jeunes abeilles."
+msgstr "By transmitting viruses, varroa causes deformed wings in young bees."
+
+msgid ""
+"La larve meurt après l'operculation, devient brune et fond en une masse "
+"filante."
+msgstr "The larva dies after capping, turns brown and melts into a ropy mass."
+
+msgid ""
+"L'abeille adulte n'est pas malade, mais elle transporte les spores dans son "
+"jabot et contamine la ruche en nourrissant les larves."
+msgstr ""
+"The adult bee is not sick, but it carries the spores in its honey stomach "
+"and contaminates the hive while feeding the larvae."
+
+msgid ""
+"La jeune larve meurt avant l'operculation : elle jaunit, brunit et se tord "
+"dans l'alvéole."
+msgstr ""
+"The young larva dies before capping: it turns yellow, then brown, and twists"
+" in the cell."
+
+msgid "Les nourrices transmettent la bactérie aux larves en les nourrissant."
+msgstr "Nurse bees pass the bacterium to the larvae while feeding them."
+
+msgid ""
+"Les spores se multiplient dans les cellules de l'intestin : l'abeille digère"
+" mal et vit moins longtemps."
+msgstr ""
+"The spores multiply in the gut cells: the bee digests poorly and lives a "
+"shorter time."
+
+msgid "L'abdomen peut paraître gonflé, et l'abeille souffre de diarrhée."
+msgstr "The abdomen may look swollen, and the bee suffers from diarrhoea."
+
+msgid ""
+"Les abeilles très atteintes volent mal et restent traînantes devant la "
+"ruche."
+msgstr "Badly affected bees fly poorly and crawl in front of the hive."
+
+msgid ""
+"Le champignon envahit la larve, qui se transforme en momie blanche et dure "
+"comme de la craie."
+msgstr ""
+"The fungus invades the larva, which turns into a white mummy, hard as chalk."
+
+msgid ""
+"Les ailes naissent froissées et atrophiées : l'abeille ne pourra jamais "
+"voler."
+msgstr ""
+"The wings are born crumpled and stunted: the bee will never be able to fly."
+
+msgid "L'abdomen est souvent plus court et plus rond que la normale."
+msgstr "The abdomen is often shorter and rounder than normal."
+
+msgid ""
+"Le frelon capture la butineuse en vol et garde surtout le thorax, riche en "
+"muscles, pour nourrir ses larves."
+msgstr ""
+"The hornet catches the forager in flight and keeps mainly the muscle-rich "
+"thorax to feed its larvae."
+
+msgid ""
+"Stressées, les abeilles ne sortent plus butiner : la colonie s'affaiblit."
+msgstr "Stressed, the bees no longer go out foraging: the colony weakens."
+
+msgid "Les larves du coléoptère dévorent le couvain, le pollen et le miel."
+msgstr "The beetle larvae devour the brood, pollen and honey."
+
+msgid ""
+"Traitement anti-varroa homologué (acide oxalique ou lanières) sur toutes les"
+" ruches du rucher."
+msgstr ""
+"Approved anti-varroa treatment (oxalic acid or strips) on all hives in the "
+"apiary."
+
+msgid "Quelques varroas cachés"
+msgstr "A few hidden mites"
+
+msgid ""
+"Les acariens se reproduisent dans le couvain operculé. On n'en voit presque "
+"pas sur les abeilles."
+msgstr "The mites breed in capped brood. Hardly any can be seen on the bees."
+
+msgid "Le seuil est dépassé"
+msgstr "The threshold is exceeded"
+
+msgid ""
+"Le comptage sur lange montre plus de varroas que le seuil. C'est le bon "
+"moment pour traiter."
+msgstr ""
+"The bottom-board count shows more mites than the threshold. It's the right "
+"time to treat."
+
+msgid ""
+"Des cellules restent vides au milieu du couvain, certains opercules sont "
+"percés."
+msgstr ""
+"Cells remain empty in the middle of the brood; some cappings are perforated."
+
+msgid "Abeilles aux ailes froissées"
+msgstr "Bees with crumpled wings"
+
+msgid ""
+"Les virus transmis par le varroa apparaissent : des abeilles naissent avec "
+"des ailes déformées et rampent devant la ruche."
+msgstr ""
+"Viruses spread by varroa appear: bees are born with deformed wings and crawl"
+" in front of the hive."
+
+msgid "Effondrement"
+msgstr "Collapse"
+
+msgid ""
+"La population chute très vite, le couvain disparaît. La colonie ne passera "
+"pas l'hiver."
+msgstr ""
+"The population drops very fast and the brood disappears. The colony will not"
+" survive the winter."
+
+msgid "Traitement appliqué"
+msgstr "Treatment applied"
+
+msgid ""
+"La grande majorité des varroas meurent. Les cellules perforées se vident "
+"puis sont nettoyées par les ouvrières."
+msgstr ""
+"The vast majority of mites die. The perforated cells empty and are then "
+"cleaned by the workers."
+
+msgid "La colonie récupère"
+msgstr "The colony recovers"
+
+msgid ""
+"Le couvain redevient compact. Il reste quelques varroas : on recompte au "
+"prochain contrôle."
+msgstr ""
+"The brood becomes compact again. A few mites remain: count again at the next"
+" check."
+
+msgid ""
+"Déclaration aux services vétérinaires, puis transvasement des abeilles sur "
+"cadres neufs et destruction des cadres atteints."
+msgstr ""
+"Report to the veterinary services, then shake the bees onto new frames and "
+"destroy the affected frames."
+
+msgid "Quelques larves infectées"
+msgstr "A few infected larvae"
+
+msgid ""
+"Les spores sont dans la nourriture. Rien ne se voit encore sur le cadre."
+msgstr "The spores are in the food. Nothing is visible on the frame yet."
+
+msgid "Opercules affaissés"
+msgstr "Sunken cappings"
+
+msgid ""
+"Des opercules deviennent foncés, creusés et percés. Le test de l'allumette "
+"fait un fil gluant."
+msgstr ""
+"Cappings become dark, sunken and perforated. The matchstick test draws a "
+"sticky thread."
+
+msgid "Odeur et écailles"
+msgstr "Smell and scales"
+
+msgid ""
+"Le couvain est très irrégulier, une odeur de colle chaude sort de la ruche. "
+"Les larves séchées collent aux cellules."
+msgstr ""
+"The brood is very irregular and a hot-glue smell comes from the hive. Dried "
+"larvae stick to the cells."
+
+msgid "Colonie perdue"
+msgstr "Colony lost"
+
+msgid ""
+"Presque plus de jeunes abeilles ne naissent. Les ruches voisines risquent "
+"d'être contaminées par pillage."
+msgstr ""
+"Almost no young bees are born any more. Neighbouring hives risk infection "
+"through robbing."
+
+msgid "Transvasement"
+msgstr "Shook swarm"
+
+msgid ""
+"Les abeilles repartent sur des cadres neufs : tout l'ancien couvain est "
+"détruit, le cadre est vide un moment."
+msgstr ""
+"The bees start again on new frames: all the old brood is destroyed and the "
+"frame is empty for a while."
+
+msgid "Nouveau couvain sain"
+msgstr "New healthy brood"
+
+msgid ""
+"La reine pond sur la cire neuve. La colonie reste sous surveillance des "
+"services vétérinaires."
+msgstr ""
+"The queen lays on the new wax. The colony stays under veterinary "
+"supervision."
+
+msgid ""
+"Retrait des cadres les plus atteints, nourrissement et, si besoin, "
+"changement de reine."
+msgstr "Removal of the worst frames, feeding and, if needed, requeening."
+
+msgid "Larves stressées"
+msgstr "Stressed larvae"
+
+msgid ""
+"La bactérie profite d'un manque de nourriture ou d'un printemps difficile."
+msgstr ""
+"The bacterium takes advantage of a food shortage or a difficult spring."
+
+msgid "Larves tordues"
+msgstr "Twisted larvae"
+
+msgid ""
+"Dans les cellules ouvertes, des larves jaunâtres se tordent au lieu d'être "
+"bien enroulées."
+msgstr "In open cells, yellowish larvae twist instead of lying neatly coiled."
+
+msgid ""
+"Beaucoup de larves meurent avant l'operculation. La colonie se renouvelle "
+"mal."
+msgstr "Many larvae die before capping. The colony renews itself poorly."
+
+msgid "Colonie affaiblie"
+msgstr "Weakened colony"
+
+msgid ""
+"La population baisse ; la colonie peut s'en remettre seule si la saison "
+"devient favorable."
+msgstr ""
+"The population drops; the colony may recover on its own if the season "
+"becomes favourable."
+
+msgid "Cadres retirés"
+msgstr "Frames removed"
+
+msgid ""
+"On enlève les cadres les plus touchés et on nourrit : les larves sont mieux "
+"soignées."
+msgstr ""
+"The worst frames are removed and the colony is fed: the larvae are better "
+"cared for."
+
+msgid "Couvain régulier"
+msgstr "Regular brood"
+
+msgid "Les nouvelles larves sont bien blanches et enroulées."
+msgstr "The new larvae are nicely white and coiled."
+
+msgid ""
+"Cadres et matériel désinfectés, ruche au sec, nourrissement léger. Pas "
+"d'antibiotique autorisé."
+msgstr ""
+"Frames and equipment disinfected, hive kept dry, light feeding. No "
+"antibiotic is authorised."
+
+msgid "Intestins infectés"
+msgstr "Infected guts"
+
+msgid ""
+"Le parasite se multiplie dans l'intestin des abeilles adultes, sans signe "
+"visible."
+msgstr ""
+"The parasite multiplies in the gut of adult bees, with no visible sign."
+
+msgid "Traces brunes"
+msgstr "Brown stains"
+
+msgid ""
+"Des taches de diarrhée apparaissent sur les cadres et la planche d'envol."
+msgstr "Diarrhoea stains appear on the frames and the landing board."
+
+msgid "Ouvrières épuisées"
+msgstr "Exhausted workers"
+
+msgid ""
+"Les abeilles vivent moins longtemps. La reine pond moins car il y a moins de"
+" nourrices."
+msgstr ""
+"The bees live shorter lives. The queen lays less because there are fewer "
+"nurse bees."
+
+msgid "Dépopulation"
+msgstr "Population loss"
+
+msgid "La colonie s'affaiblit, surtout à la sortie de l'hiver."
+msgstr "The colony weakens, especially at the end of winter."
+
+msgid "Hygiène renforcée"
+msgstr "Better hygiene"
+
+msgid "Cadres souillés remplacés, ruche au sec : la contamination ralentit."
+msgstr "Soiled frames replaced, hive kept dry: contamination slows down."
+
+msgid "Remontée lente"
+msgstr "Slow recovery"
+
+msgid ""
+"Les nouvelles abeilles sont saines ; les taches disparaissent peu à peu."
+msgstr "The new bees are healthy; the stains gradually disappear."
+
+msgid ""
+"Ruche aérée, cadres atteints retirés, et changement de reine si la maladie "
+"revient."
+msgstr ""
+"Hive ventilated, affected frames removed, and requeening if the disease "
+"returns."
+
+msgid "Spores dans le couvain"
+msgstr "Spores in the brood"
+
+msgid ""
+"Le champignon se développe surtout au printemps, quand il fait froid et "
+"humide."
+msgstr "The fungus grows mostly in spring, when it is cold and damp."
+
+msgid "Momies blanches"
+msgstr "White mummies"
+
+msgid ""
+"Des larves durcies, blanches puis grises, comme de petits morceaux de craie,"
+" restent dans les cellules."
+msgstr ""
+"Hardened larvae, white then grey, like little pieces of chalk, remain in the"
+" cells."
+
+msgid "Momies sur la planche"
+msgstr "Mummies on the board"
+
+msgid "Les ouvrières sortent les momies : on en trouve devant la ruche."
+msgstr ""
+"The workers carry the mummies out: they can be found in front of the hive."
+
+msgid "Couvain réduit"
+msgstr "Reduced brood"
+
+msgid "La colonie perd des générations d'abeilles mais survit souvent."
+msgstr "The colony loses generations of bees but often survives."
+
+msgid "Ruche aérée"
+msgstr "Ventilated hive"
+
+msgid "Moins d'humidité : le champignon se développe beaucoup moins."
+msgstr "Less moisture: the fungus grows much less."
+
+msgid "Couvain propre"
+msgstr "Clean brood"
+
+msgid ""
+"Les ouvrières ont nettoyé les cellules ; les nouvelles larves sont saines."
+msgstr "The workers have cleaned the cells; the new larvae are healthy."
+
+msgid ""
+"Lutte contre le varroa, qui transmet le virus : traitement anti-varroa et "
+"suivi du taux d'infestation."
+msgstr ""
+"Fight varroa, which transmits the virus: anti-varroa treatment and "
+"monitoring of the infestation rate."
+
+msgid "Virus discret"
+msgstr "Silent virus"
+
+msgid ""
+"Le virus est présent mais ne se voit pas tant qu'il y a peu de varroas."
+msgstr "The virus is present but not visible as long as there are few mites."
+
+msgid "Premières ailes froissées"
+msgstr "First crumpled wings"
+
+msgid "Des abeilles naissent avec des ailes chiffonnées et un abdomen court."
+msgstr "Bees are born with crumpled wings and a short abdomen."
+
+msgid "Rampantes devant la ruche"
+msgstr "Crawling in front of the hive"
+
+msgid "Les abeilles malades ne volent pas et sont rejetées hors de la ruche."
+msgstr "Sick bees cannot fly and are pushed out of the hive."
+
+msgid "Colonie qui s'éteint"
+msgstr "Dying colony"
+
+msgid "Trop d'abeilles ne peuvent plus travailler : la colonie s'effondre."
+msgstr "Too many bees can no longer work: the colony collapses."
+
+msgid "Varroas éliminés"
+msgstr "Mites eliminated"
+
+msgid "Sans varroa, le virus se transmet beaucoup moins."
+msgstr "Without varroa, the virus spreads much less."
+
+msgid "Naissances normales"
+msgstr "Normal births"
+
+msgid "Les nouvelles abeilles ont des ailes bien formées."
+msgstr "The new bees have well-formed wings."
+
+msgid ""
+"Pièges sélectifs au printemps, muselière ou grille devant l'entrée, et "
+"signalement des nids pour destruction."
+msgstr ""
+"Selective traps in spring, a muzzle or grid at the entrance, and reporting "
+"nests for destruction."
+
+msgid "Premiers frelons"
+msgstr "First hornets"
+
+msgid "Quelques frelons chassent en vol stationnaire devant la ruche."
+msgstr "A few hornets hunt, hovering in front of the hive."
+
+msgid "Butineuses bloquées"
+msgstr "Foragers trapped inside"
+
+msgid ""
+"Les abeilles n'osent plus sortir : le pollen et le nectar rentrent moins."
+msgstr "The bees no longer dare to go out: less pollen and nectar come in."
+
+msgid "Réserves vides"
+msgstr "Empty stores"
+
+msgid "Les cellules de pollen se vident, la reine pond moins."
+msgstr "The pollen cells empty and the queen lays less."
+
+msgid "Colonie trop faible"
+msgstr "Colony too weak"
+
+msgid "La colonie entre en hiver avec trop peu d'abeilles et de réserves."
+msgstr "The colony goes into winter with too few bees and stores."
+
+msgid "Entrée protégée"
+msgstr "Protected entrance"
+
+msgid "Les pièges et la muselière réduisent la pression des frelons."
+msgstr "Traps and the muzzle reduce hornet pressure."
+
+msgid "Butinage reparti"
+msgstr "Foraging resumed"
+
+msgid "Les abeilles ressortent et les réserves remontent."
+msgstr "The bees go out again and the stores rise."
+
+msgid ""
+"Déclaration obligatoire aux services vétérinaires, pièges à coléoptères, "
+"colonie resserrée et forte."
+msgstr ""
+"Mandatory report to the veterinary services, beetle traps, and a compact, "
+"strong colony."
+
+msgid "Quelques coléoptères"
+msgstr "A few beetles"
+
+msgid "Les adultes se cachent dans les coins de la ruche."
+msgstr "The adults hide in the corners of the hive."
+
+msgid "Larves dans les cadres"
+msgstr "Larvae in the frames"
+
+msgid ""
+"Les larves du coléoptère creusent les rayons et mangent pollen, miel et "
+"couvain."
+msgstr ""
+"The beetle larvae tunnel through the combs and eat pollen, honey and brood."
+
+msgid "Miel qui fermente"
+msgstr "Fermenting honey"
+
+msgid "Le miel coule, mousse et sent l'orange pourrie."
+msgstr "The honey leaks, foams and smells of rotten orange."
+
+msgid "Ruche abandonnée"
+msgstr "Abandoned hive"
+
+msgid "Les abeilles quittent la ruche, devenue inutilisable."
+msgstr "The bees leave the hive, which has become unusable."
+
+msgid "Pièges posés"
+msgstr "Traps set"
+
+msgid ""
+"Les coléoptères sont piégés et la colonie, resserrée, défend mieux ses "
+"cadres."
+msgstr ""
+"The beetles are trapped and the compact colony defends its frames better."
+
+msgid "Cadres protégés"
+msgstr "Frames protected"
+
+msgid "Plus de nouvelles galeries : les rayons sont réparés."
+msgstr "No new tunnels: the combs are repaired."
+
+msgid "Abeilles atteintes"
+msgstr "Affected bees"
+
+msgid "Pression des frelons"
+msgstr "Hornet pressure"
+
+#, python-format
+msgid "S%(n)s"
+msgstr "W%(n)s"
+
+#, python-format
+msgid "Semaine %(n)s"
+msgstr "Week %(n)s"
+
+#, python-format
+msgid "Semaine %(t)s sur %(s)s"
+msgstr "Week %(t)s of %(s)s"
+
+#, python-format
+msgid "%(d)s %% depuis le départ"
+msgstr "%(d)s %% since the start"
+
+msgid ", après traitement"
+msgstr ", after treatment"
+
+#, python-format
+msgid "Action en semaine %(n)s"
+msgstr "Action in week %(n)s"
+
+msgid "Moment idéal pour agir"
+msgstr "Best time to act"
+
+msgid "Passez en « Avec traitement » pour voir la différence."
+msgstr "Switch to “With treatment” to see the difference."
+
+msgid "Mettre en pause"
+msgstr "Pause"
+
+#, python-format
+msgid "%(l)s : %(n)s abeilles"
+msgstr "%(l)s: %(n)s bees"
+
+msgid "Miel"
+msgstr "Honey"
+
+msgid "Pollen"
+msgstr "Pollen"
+
+msgid "Couvain operculé"
+msgstr "Capped brood"
+
+msgid "Jeune larve"
+msgstr "Young larva"
+
+msgid "Cellule vide"
+msgstr "Empty cell"
+
+msgid "Cire neuve"
+msgstr "New wax"
+
+msgid "Opercule percé"
+msgstr "Perforated capping"
+
+msgid "Opercule affaissé, percé"
+msgstr "Sunken, perforated capping"
+
+msgid "Larve tordue, jaunie"
+msgstr "Twisted, yellowed larva"
+
+msgid "Larve momifiée"
+msgstr "Mummified larva"
+
+msgid "Galeries de larves"
+msgstr "Larval tunnels"
+
+msgid "Coléoptère"
+msgstr "Beetle"
+
+msgid "Cire neuve (après transvasement)"
+msgstr "New wax (after shook swarm)"
+
+msgid "Varroa sur une abeille"
+msgstr "Varroa on a bee"
+
+msgid "Abeille aux ailes froissées"
+msgstr "Bee with crumpled wings"
+
+msgid "touchée"
+msgstr "affected"
+
+msgid "Où la maladie frappe"
+msgstr "Where the disease strikes"
+
+msgid "Parties touchées :"
+msgstr "Affected parts:"
+
+msgid ", "
+msgstr ", "
+
+msgid ""
+"Cliquez sur un point doré de l'abeille, ou choisissez une partie dans la "
+"liste. Les points rouges sont les parties touchées."
+msgstr ""
+"Click a golden dot on the bee, or choose a part from the list. Red dots are "
+"the affected parts."
+
+msgid "Partie touchée par la maladie"
+msgstr "Part affected by the disease"
+
+msgid "Partie de l'abeille"
+msgstr "Part of the bee"
+
+msgid "À surveiller :"
+msgstr "What to watch:"
+
+msgid "Avec la maladie"
+msgstr "With the disease"
+
+msgid "Abeille saine : rien d'anormal ici"
+msgstr "Healthy bee: nothing abnormal here"
+
+#, python-format
+msgid "%(p)s (partie touchée)"
+msgstr "%(p)s (affected part)"
+
+msgid ""
+"La vue <strong>Évolution dans la ruche</strong> arrive à la prochaine étape."
+msgstr ""
+"The <strong>Progression in the hive</strong> view is coming in the next "
+"step."
+
+msgid "Parasite"
+msgstr "Parasite"
+
+msgid "Bactérie"
+msgstr "Bacterium"
+
+msgid "Champignon"
+msgstr "Fungus"
+
+msgid "Virus"
+msgstr "Virus"
+
+msgid "Prédateur"
+msgstr "Predator"
+
+msgid "%%(n)s abeilles"
+msgstr "%%(n)s bees"
+
+msgid "%%(n)s an(s)"
+msgstr "%%(n)s year(s)"
+
+msgid "%%(n)s contrôle(s) en retard"
+msgstr "%%(n)s overdue check(s)"
+
+msgid "%%(n)s dans les %%(j)s prochains jours"
+msgstr "%%(n)s in the next %%(j)s days"
+
+msgid "%%(n)s prévu(s) aujourd'hui"
+msgstr "%%(n)s due today"
+
+msgid "%%(z)s — %%(t)s °C, %%(h)s %%%% d'humidité"
+msgstr "%%(z)s — %%(t)s °C, %%(h)s %%%% humidity"
+
+msgid "**%%(m)s** est le plus probable (%%(p)s), niveau de risque **%%(r)s**."
+msgstr "**%%(m)s** is the most likely (%%(p)s), risk level **%%(r)s**."
+
+msgid ""
+"Attention : %%(m)s est une maladie à signaler aux services vétérinaires."
+msgstr ""
+"Warning: %%(m)s is a disease that must be reported to the veterinary "
+"services."
+
+msgid "Ce qui a pesé pour le risque : %%(l)s."
+msgstr "What weighed on the risk: %%(l)s."
+
+msgid "Diagnostic guidé de %%(r)s"
+msgstr "Guided diagnosis of %%(r)s"
+
+msgid "Diagnostiquer %%(r)s"
+msgstr "Diagnose %%(r)s"
+
+msgid "Explorer %%(v1)s en 3D"
+msgstr "Explore %%(v1)s in 3D"
+
+msgid "Fiche : %%(m)s"
+msgstr "Sheet: %%(m)s"
+
+msgid "Fiche complète : %%(m)s"
+msgstr "Full sheet: %%(m)s"
+
+msgid "Gravité %%(g)s/5."
+msgstr "Severity %%(g)s/5."
+
+msgid "Gravité %%(v1)s sur 5"
+msgstr "Severity %%(v1)s out of 5"
+
+msgid "Il manque %%(x)s."
+msgstr "%%(x)s is missing."
+
+msgid "L'analyse IA n°%%(n)s a été supprimée."
+msgstr "AI analysis no. %%(n)s has been deleted."
+
+msgid "Le contrôle doit être après le %%(d)s."
+msgstr "The check must be after %%(d)s."
+
+msgid "Le suivi #%%(n)s a été ajouté avec succès."
+msgstr "Record #%%(n)s was added successfully."
+
+msgid "Le suivi #%%(n)s a été modifié avec succès."
+msgstr "Record #%%(n)s was updated successfully."
+
+msgid "Le suivi #%%(n)s a été supprimé."
+msgstr "Record #%%(n)s has been deleted."
+
+msgid "Les signes de %%(m)s :"
+msgstr "Signs of %%(m)s:"
+
+msgid "Lire la fiche %%(v1)s"
+msgstr "Read the sheet %%(v1)s"
+
+msgid "Modifier le suivi #%%(n)s"
+msgstr "Edit record #%%(n)s"
+
+msgid "Modifier le suivi %%(v1)s"
+msgstr "Edit record %%(v1)s"
+
+msgid "Nouveau suivi pour %%(r)s"
+msgstr "New record for %%(r)s"
+
+msgid "Photo analysée par l'IA : varroa %%(p)s"
+msgstr "Photo analysed by the AI: varroa %%(p)s"
+
+msgid "Pour l'instant, je pense à : %%(m)s (%%(p)s)."
+msgstr "For now, I'm thinking of: %%(m)s (%%(p)s)."
+
+msgid "Pour prévenir %%(m)s :"
+msgstr "To prevent %%(m)s:"
+
+msgid "Premier geste conseillé : %%(g)s."
+msgstr "Recommended first step: %%(g)s."
+
+msgid "Probabilité de varroa sur l'abeille : **%%(p)s**. %%(m)s"
+msgstr "Varroa probability on the bee: **%%(p)s**. %%(m)s"
+
+msgid "Que faire contre %%(m)s :"
+msgstr "What to do against %%(m)s:"
+
+msgid "Question %%(n)s : %%(q)s"
+msgstr "Question %%(n)s: %%(q)s"
+
+msgid ""
+"Ruche %%(r)s, c'est noté. Avez-vous une photo rapprochée d'une abeille de "
+"cette ruche ? Envoyez-la avec le bouton photo, ou passez cette étape."
+msgstr ""
+"Hive %%(r)s, noted. Do you have a close-up photo of a bee from this hive? "
+"Send it with the photo button, or skip this step."
+
+msgid "Suivi #%%(n)s ajouté."
+msgstr "Record #%%(n)s added."
+
+msgid "Suivi #%%(n)s modifié."
+msgstr "Record #%%(n)s updated."
+
+msgid "Suivi #%%(n)s supprimé."
+msgstr "Record #%%(n)s deleted."
+
+msgid "Supprimer l'analyse %%(v1)s"
+msgstr "Delete analysis %%(v1)s"
+
+msgid "Supprimer le suivi %%(v1)s"
+msgstr "Delete record %%(v1)s"
+
+msgid "Sélectionner le suivi %%(v1)s"
+msgstr "Select record %%(v1)s"
+
+msgid "Voilà mon diagnostic pour la ruche %%(r)s après %%(n)s questions."
+msgstr "Here is my diagnosis for hive %%(r)s after %%(n)s questions."
+
+msgid "Voir l'analyse %%(v1)s"
+msgstr "View analysis %%(v1)s"
+
+msgid "Voir le suivi %%(v1)s"
+msgstr "View record %%(v1)s"
+
+msgid "dernier contrôle il y a %%(n)s jours"
+msgstr "last check %%(n)s days ago"
+
+msgid "S%%(n)s"
+msgstr "W%%(n)s"
+
+msgid "Semaine %%(n)s"
+msgstr "Week %%(n)s"
+
+msgid "Semaine %%(t)s sur %%(s)s"
+msgstr "Week %%(t)s of %%(s)s"
+
+msgid "%%(d)s %%%% depuis le départ"
+msgstr "%%(d)s %%%% since the start"
+
+msgid "Action en semaine %%(n)s"
+msgstr "Action in week %%(n)s"
+
+msgid "%%(l)s : %%(n)s abeilles"
+msgstr "%%(l)s: %%(n)s bees"
+
+msgid "%%(p)s (partie touchée)"
+msgstr "%%(p)s (affected part)"
+
+#, python-format
+msgid "contrôle en retard de %(n)s jour"
+msgid_plural "contrôle en retard de %(n)s jours"
+msgstr[0] "check overdue by %(n)s day"
+msgstr[1] "check overdue by %(n)s days"
+
+#, python-format
+msgid "%(n)s suivi supprimé."
+msgid_plural "%(n)s suivis supprimés."
+msgstr[0] "%(n)s record deleted."
+msgstr[1] "%(n)s records deleted."

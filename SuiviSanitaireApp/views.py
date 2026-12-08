@@ -4,12 +4,14 @@ from django.contrib import messages
 from django.db.models import Case, IntegerField, Q, Value, When
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
 from .forms import RechercheSuiviForm, SuiviSanitaireForm
 from django.http import Http404
 
 from .maladies import CATEGORIES, MALADIES, anatomie_pour, evolution_pour, fiche_par_slug, maladies_avec_detections, trouver_maladie
-from .models import EtatSante, NiveauRisque, SuiviSanitaire
+from .ia.service import valeurs_initiales_suivi
+from .models import AnalyseIA, EtatSante, NiveauRisque, SuiviSanitaire
 from .services import avec_remplace, compter_alertes, derniers_suivis
 
 TEMPLATE_DIR = "frontoffice/suivi_sanitaire/"
@@ -103,28 +105,44 @@ def detail_suivi(request, pk):
         "suivi": suivi,
         "historique": historique,
         "maladie": trouver_maladie(suivi.maladie_detectee),     # fiche de l'atlas, si la maladie est connue
+        "analyse_ia": suivi.analyses_ia.first(),                 # diagnostic IA à l'origine de ce suivi, s'il y en a un
     })
 
 
 # ---------------------------------------------------------------------------
 # ajouterSuivi
 # ---------------------------------------------------------------------------
+def _analyse_ia(request):
+    """Analyse IA dont on part (paramètre ?analyse=<id> ou champ caché analyse_ia), si elle n'a pas encore de suivi."""
+    valeur = request.POST.get("analyse_ia") or request.GET.get("analyse")
+    if valeur and str(valeur).isdigit():
+        return AnalyseIA.objects.filter(pk=int(valeur), suivi__isnull=True).select_related("ruche").first()
+    return None
+
+
 def ajouter_suivi(request):
+    analyse = _analyse_ia(request)
     if request.method == "POST":
         form = SuiviSanitaireForm(request.POST)
         if form.is_valid():
             suivi = form.save()
-            messages.success(request, f"Le suivi #{suivi.id_suivi} a été ajouté avec succès.", extra_tags="son-ajout")
+            if analyse:
+                # Le suivi validé par l'apiculteur devient l'étiquette réelle de l'analyse (ré-entraînement)
+                analyse.suivi = suivi
+                analyse.save(update_fields=["suivi"])
+            messages.success(request, _("Le suivi #%(n)s a été ajouté avec succès.") % {"n": suivi.id_suivi}, extra_tags="son-ajout")
             return redirect("suivi_sanitaire:detail", pk=suivi.pk)
-        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.", extra_tags="son-erreur")
+        messages.error(request, _("Le formulaire contient des erreurs. Veuillez les corriger."), extra_tags="son-erreur")
     else:
         initial = {}
         ruche = request.GET.get("ruche")          # ex : /suivis/ajouter/?ruche=2
         if ruche and ruche.isdigit():
             initial["ruche"] = int(ruche)
+        if analyse:                               # ex : /suivis/ajouter/?analyse=5 (depuis le diagnostic IA)
+            initial.update(valeurs_initiales_suivi(analyse))
         form = SuiviSanitaireForm(initial=initial)
 
-    return render(request, TEMPLATE_DIR + "form.html", {"form": form, "titre": "Ajouter un suivi sanitaire", "mode": "ajout"})
+    return render(request, TEMPLATE_DIR + "form.html", {"form": form, "titre": _("Ajouter un suivi sanitaire"), "mode": "ajout", "analyse": analyse})
 
 
 # ---------------------------------------------------------------------------
@@ -136,13 +154,13 @@ def modifier_suivi(request, pk):
         form = SuiviSanitaireForm(request.POST, instance=suivi)
         if form.is_valid():
             form.save()
-            messages.success(request, f"Le suivi #{suivi.id_suivi} a été modifié avec succès.", extra_tags="son-modification")
+            messages.success(request, _("Le suivi #%(n)s a été modifié avec succès.") % {"n": suivi.id_suivi}, extra_tags="son-modification")
             return redirect("suivi_sanitaire:detail", pk=suivi.pk)
-        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.", extra_tags="son-erreur")
+        messages.error(request, _("Le formulaire contient des erreurs. Veuillez les corriger."), extra_tags="son-erreur")
     else:
         form = SuiviSanitaireForm(instance=suivi)
 
-    return render(request, TEMPLATE_DIR + "form.html", {"form": form, "suivi": suivi, "titre": f"Modifier le suivi #{suivi.id_suivi}", "mode": "modification"})
+    return render(request, TEMPLATE_DIR + "form.html", {"form": form, "suivi": suivi, "titre": _("Modifier le suivi #%(n)s") % {"n": suivi.id_suivi}, "mode": "modification"})
 
 
 # ---------------------------------------------------------------------------
@@ -153,7 +171,7 @@ def supprimer_suivi(request, pk):
     if request.method == "POST":
         numero = suivi.id_suivi
         suivi.delete()
-        messages.success(request, f"Le suivi #{numero} a été supprimé.", extra_tags="son-suppression")
+        messages.success(request, _("Le suivi #%(n)s a été supprimé.") % {"n": numero}, extra_tags="son-suppression")
         return redirect("suivi_sanitaire:liste")
     return render(request, TEMPLATE_DIR + "confirmer_suppression.html", {"suivi": suivi})
 
@@ -232,7 +250,7 @@ def maladie_3d(request, slug):
     return render(request, TEMPLATE_DIR + "maladie_3d.html", {
         "m": fiche,
         "anatomie": anatomie_pour(slug),
-        "autres": [{"slug": x["slug"], "nom": x["nom"]} for x in MALADIES],
+        "autres": [{"slug": x["slug"], "nom": _(x["nom"])} for x in MALADIES],
     })
 
 
@@ -245,5 +263,5 @@ def maladie_evolution(request, slug):
     return render(request, TEMPLATE_DIR + "maladie_evolution.html", {
         "m": fiche,
         "evolution": evolution,
-        "autres": [{"slug": x["slug"], "nom": x["nom"]} for x in MALADIES],
+        "autres": [{"slug": x["slug"], "nom": _(x["nom"])} for x in MALADIES],
     })

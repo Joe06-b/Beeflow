@@ -1,0 +1,55 @@
+{
+  "nom": "Détection du varroa sur photo d'abeille",
+  "architecture": "EfficientNet-B0",
+  "dataset": "VarroaDataset (Schurischuster & Kampel, TU Wien, 2020) — Zenodo 10.5281/zenodo.4085043",
+  "taille_entree": 224,
+  "entree": "image RGB float32 (n, 3, 224, 224), pixels entre 0 et 1, redimensionnement direct en 224x224",
+  "sortie": "probabilites (n, 2) = [saine, varroa]",
+  "seuil": 0.63,
+  "metriques_validation": {
+    "accuracy": 0.9699666295884316,
+    "precision": 0.9393939393939394,
+    "rappel": 0.9142091152815014,
+    "f1": 0.9266304347826086,
+    "auc": 0.9795738676449837
+  },
+  "metriques_test": {
+    "accuracy": 0.9522173641474079,
+    "precision": 0.8860927152317881,
+    "rappel": 0.9089673913043478,
+    "f1": 0.89738430583501,
+    "auc": 0.9808617304030467
+  },
+  "comparaison_validation": {
+    "MobileNetV3-Large": {
+      "accuracy": 0.9616240266963293,
+      "precision": 0.8937823834196891,
+      "rappel": 0.9249329758713136,
+      "f1": 0.9090909090909091,
+      "auc": 0.9857071633507362
+    },
+    "EfficientNet-B0": {
+      "accuracy": 0.9699666295884316,
+      "precision": 0.9393939393939394,
+      "rappel": 0.9142091152815014,
+      "f1": 0.9266304347826086,
+      "auc": 0.9795738676449837
+    }
+  },
+  "effectifs": {
+    "train": [
+      5670,
+      1973
+    ],
+    "val": [
+      1425,
+      373
+    ],
+    "test": [
+      2466,
+      736
+    ]
+  },
+  "date_entrainement": "2026-12-03T14:59:14",
+  "test_rapide": false
+}

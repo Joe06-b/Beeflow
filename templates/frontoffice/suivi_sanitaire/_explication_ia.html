@@ -1,0 +1,19 @@
+{% load i18n %}
+{# Explication locale d'une prédiction IA : e = {"pour": [...], "contre": [...]} (voir ia/moteur.py expliquer) #}
+{% if e.pour %}
+<ul>
+  {% for i in e.pour %}
+  <li><span>{% translate i.libelle %}</span><div class="ia-track"><div class="ia-fill" data-w="{% widthratio i.part 1 100 %}"></div></div><b>{% widthratio i.part 1 100 %} %</b></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">{{ vide }}</p>
+{% endif %}
+{% if e.contre %}
+<p class="muted small" style="margin:12px 0 8px">{% translate "Dans l'autre sens :" %}</p>
+<ul>
+  {% for i in e.contre %}
+  <li class="is-contre"><span>{% translate i.libelle %}</span><div class="ia-track"><div class="ia-fill" data-w="{% widthratio i.part 1 100 %}"></div></div><b>{% widthratio i.part 1 100 %} %</b></li>
+  {% endfor %}
+</ul>
+{% endif %}

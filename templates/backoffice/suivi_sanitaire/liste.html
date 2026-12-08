@@ -1,8 +1,9 @@
 {% extends "layouts/base_backoffice.html" %}
+{% load i18n ss_i18n %}
 {% load static %}
 
-{% block title %}Suivi sanitaire | BeeFlow administration{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}?v=9">{% endblock %}
+{% block title %}{% translate "Suivi sanitaire | BeeFlow administration" %}{% endblock %}
+{% block extra_css %}{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}<link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}?v=9">{% endblock %}
 
 {% block content %}
 {% include "backoffice/suivi_sanitaire/_onglets.html" with onglet="liste" %}
@@ -14,8 +15,8 @@
   {{ form.niveau_risque }}
   {{ form.tri }}
   <div class="toolbar-actions">
-    <button type="submit" class="btn btn-dark">{% include "includes/icon.html" with i="filter" %} Filtrer</button>
-    <a href="{% url 'suivi_sanitaire_bo:liste' %}" class="icon-btn" title="Effacer les filtres" aria-label="Effacer les filtres">{% include "includes/icon.html" with i="x" %}</a>
+    <button type="submit" class="btn btn-dark">{% include "includes/icon.html" with i="filter" %} {% translate "Filtrer" %}</button>
+    <a href="{% url 'suivi_sanitaire_bo:liste' %}" class="icon-btn" title="{% translate "Effacer les filtres" %}" aria-label="{% translate "Effacer les filtres" %}">{% include "includes/icon.html" with i="x" %}</a>
   </div>
 </form>
 
@@ -23,9 +24,9 @@
   {% csrf_token %}
 
   <div class="table-card-head">
-    <span>{{ nb_resultats }} suivi{{ nb_resultats|pluralize }}, page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+    <span>{{ nb_resultats }} {% translate "suivi" %}{{ nb_resultats|ss_pluriel }}{% translate ", page" %} {{ page.number }} {% translate "sur" %} {{ page.paginator.num_pages }}</span>
     <button type="submit" class="btn btn-danger-ghost btn-sm" id="btn-suppr-selection" disabled>
-      {% include "includes/icon.html" with i="trash" %} <span>Supprimer la sélection (<span id="nb-selection">0</span>)</span>
+      {% include "includes/icon.html" with i="trash" %} <span>{% translate "Supprimer la sélection (" %}<span id="nb-selection">0</span>)</span>
     </button>
   </div>
 
@@ -34,32 +35,32 @@
     <table class="table">
       <thead>
         <tr>
-          <th><input type="checkbox" id="tout-cocher" aria-label="Tout sélectionner"></th>
-          <th>N°</th><th>Ruche</th><th>Date</th><th>État</th><th>Risque</th>
-          <th>Maladie</th><th>Traitement</th><th>Prochain contrôle</th><th><span class="sr-only">Actions</span></th>
+          <th><input type="checkbox" id="tout-cocher" aria-label="{% translate "Tout sélectionner" %}"></th>
+          <th>N°</th><th>{% translate "Ruche" %}</th><th>{% translate "Date" %}</th><th>{% translate "État" %}</th><th>{% translate "Risque" %}</th>
+          <th>{% translate "Maladie" %}</th><th>{% translate "Traitement" %}</th><th>{% translate "Prochain contrôle" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th>
         </tr>
       </thead>
       <tbody>
         {% for s in page %}
         <tr class="{% if s.est_en_alerte %}is-alert{% endif %}">
-          <td><input type="checkbox" name="ids" value="{{ s.pk }}" class="case-suivi" aria-label="Sélectionner le suivi {{ s.id_suivi }}"></td>
+          <td><input type="checkbox" name="ids" value="{{ s.pk }}" class="case-suivi" aria-label="{% blocktranslate with v1=s.id_suivi %}Sélectionner le suivi {{ v1 }}{% endblocktranslate %}"></td>
           <td class="num">{{ s.id_suivi }}</td>
           <td><span class="hive-id">{{ s.ruche.code_ruche }}</span></td>
           <td>{{ s.date_suivi|date:"d/m/Y" }}</td>
           <td><span class="badge lvl-{{ s.etat_sante|lower }}">{{ s.get_etat_sante_display }}</span></td>
           <td><span class="badge lvl-{{ s.niveau_risque|lower }}">{{ s.get_niveau_risque_display }}</span></td>
-          <td>{{ s.maladie_detectee|default:'<span class="muted">Aucune</span>' }}</td>
-          <td>{% if s.type_traitement %}{{ s.type_traitement }}{% if s.dose %} <span class="muted small">{{ s.dose }}</span>{% endif %}{% else %}<span class="muted">Aucun</span>{% endif %}</td>
+          <td>{% if s.maladie_detectee %}{{ s.maladie_detectee|ss_maladie }}{% else %}<span class="muted">{% translate "Aucune" %}</span>{% endif %}</td>
+          <td>{% if s.type_traitement %}{{ s.type_traitement }}{% if s.dose %} <span class="muted small">{{ s.dose }}</span>{% endif %}{% else %}<span class="muted">{% translate "Aucun" %}</span>{% endif %}</td>
           <td>
             {% if s.date_prochain_controle %}
               {{ s.date_prochain_controle|date:"d/m/Y" }}
-              {% if s.controle_en_retard %}<span class="ss-late">+{{ s.jours_de_retard }} j</span>{% elif s.remplace %}<span class="ss-done" title="Un suivi plus récent existe pour cette ruche">fait</span>{% endif %}
-            {% else %}<span class="muted">Non prévu</span>{% endif %}
+              {% if s.controle_en_retard %}<span class="ss-late">+{{ s.jours_de_retard }} j</span>{% elif s.remplace %}<span class="ss-done" title="{% translate "Un suivi plus récent existe pour cette ruche" %}">{% translate "fait" %}</span>{% endif %}
+            {% else %}<span class="muted">{% translate "Non prévu" %}</span>{% endif %}
           </td>
           <td>
             <div class="actions">
-              <a href="{% url 'suivi_sanitaire_bo:modifier' s.pk %}" class="icon-btn" title="Modifier" aria-label="Modifier le suivi {{ s.id_suivi }}">{% include "includes/icon.html" with i="edit" %}</a>
-              <a href="{% url 'suivi_sanitaire_bo:supprimer' s.pk %}" class="icon-btn danger" title="Supprimer" aria-label="Supprimer le suivi {{ s.id_suivi }}">{% include "includes/icon.html" with i="trash" %}</a>
+              <a href="{% url 'suivi_sanitaire_bo:modifier' s.pk %}" class="icon-btn" title="{% translate "Modifier" %}" aria-label="{% blocktranslate with v1=s.id_suivi %}Modifier le suivi {{ v1 }}{% endblocktranslate %}">{% include "includes/icon.html" with i="edit" %}</a>
+              <a href="{% url 'suivi_sanitaire_bo:supprimer' s.pk %}" class="icon-btn danger" title="{% translate "Supprimer" %}" aria-label="{% blocktranslate with v1=s.id_suivi %}Supprimer le suivi {{ v1 }}{% endblocktranslate %}">{% include "includes/icon.html" with i="trash" %}</a>
             </div>
           </td>
         </tr>
@@ -70,29 +71,30 @@
   {% else %}
   <div class="empty">
     <span class="hex">{% include "includes/icon.html" with i="sanitaire" %}</span>
-    <h3>Aucun suivi à afficher</h3>
-    <p>Effacez les filtres ou ajoutez un premier suivi sanitaire.</p>
-    <a href="{% url 'suivi_sanitaire_bo:ajouter' %}" class="btn btn-honey">{% include "includes/icon.html" with i="plus" %} Ajouter un suivi</a>
+    <h3>{% translate "Aucun suivi à afficher" %}</h3>
+    <p>{% translate "Effacez les filtres ou ajoutez un premier suivi sanitaire." %}</p>
+    <a href="{% url 'suivi_sanitaire_bo:ajouter' %}" class="btn btn-honey">{% include "includes/icon.html" with i="plus" %} {% translate "Ajouter un suivi" %}</a>
   </div>
   {% endif %}
 
   {% if page.has_other_pages %}
-  <nav class="pagination" aria-label="Pagination">
+  <nav class="pagination" aria-label="{% translate "Pagination" %}">
     {% if page.has_previous %}
-      <a href="?{{ params }}&page=1" aria-label="Première page">{% include "includes/icon.html" with i="chevrons-left" %}</a>
-      <a href="?{{ params }}&page={{ page.previous_page_number }}" aria-label="Page précédente">{% include "includes/icon.html" with i="chevron-left" %}</a>
+      <a href="?{{ params }}&page=1" aria-label="{% translate "Première page" %}">{% include "includes/icon.html" with i="chevrons-left" %}</a>
+      <a href="?{{ params }}&page={{ page.previous_page_number }}" aria-label="{% translate "Page précédente" %}">{% include "includes/icon.html" with i="chevron-left" %}</a>
     {% endif %}
     {% for n in page.paginator.page_range %}
       {% if n == page.number %}<span class="is-current" aria-current="page">{{ n }}</span>
       {% elif n > page.number|add:"-3" and n < page.number|add:"3" %}<a href="?{{ params }}&page={{ n }}">{{ n }}</a>{% endif %}
     {% endfor %}
     {% if page.has_next %}
-      <a href="?{{ params }}&page={{ page.next_page_number }}" aria-label="Page suivante">{% include "includes/icon.html" with i="chevron-right" %}</a>
-      <a href="?{{ params }}&page={{ page.paginator.num_pages }}" aria-label="Dernière page">{% include "includes/icon.html" with i="chevrons-right" %}</a>
+      <a href="?{{ params }}&page={{ page.next_page_number }}" aria-label="{% translate "Page suivante" %}">{% include "includes/icon.html" with i="chevron-right" %}</a>
+      <a href="?{{ params }}&page={{ page.paginator.num_pages }}" aria-label="{% translate "Dernière page" %}">{% include "includes/icon.html" with i="chevrons-right" %}</a>
     {% endif %}
   </nav>
   {% endif %}
 </form>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}
 
 {% block extra_js %}

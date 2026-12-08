@@ -16,6 +16,12 @@
   const URL_ALERTES = config.dataset.urlAlertes;
   const ICONS = document.body.dataset.icons || "/static/img/icons.svg";
   const INTERVALLE_MS = 5 * 60 * 1000;          // nouvelle vérification toutes les 5 minutes
+  // Textes traduits (fr / en / ar) fournis par la page ; à défaut, le français
+  const T = (cle, defaut, valeurs) => {
+    let t = (window.SS_TEXTES && window.SS_TEXTES[cle]) || defaut;
+    for (const k in (valeurs || {})) t = t.split("%(" + k + ")s").join(valeurs[k]);
+    return t;
+  };
   const CLE_MUET = "beeflow_alertes_muet";
   const CLE_DEJA_SONNE = "beeflow_alertes_signature";
   const CLE_FERMEE = "beeflow_alertes_fermee";      // la carte a été fermée pour ces alertes-là
@@ -71,17 +77,17 @@
   /* ---- Carte de notification ---- */
   function message(d) {
     const parties = [];
-    if (d.en_retard) parties.push(`<strong>${d.en_retard}</strong> contrôle${d.en_retard > 1 ? "s" : ""} en retard`);
-    if (d.aujourdhui) parties.push(`<strong>${d.aujourdhui}</strong> prévu${d.aujourdhui > 1 ? "s" : ""} aujourd'hui`);
+    if (d.en_retard) parties.push(T("retard", "%(n)s contrôle(s) en retard", { n: `<strong>${d.en_retard}</strong>` }));
+    if (d.aujourdhui) parties.push(T("aujourdhui", "%(n)s prévu(s) aujourd'hui", { n: `<strong>${d.aujourdhui}</strong>` }));
     const autres = d.proches - d.aujourdhui;
-    if (autres > 0) parties.push(`<strong>${autres}</strong> dans les ${d.jours} prochains jours`);
+    if (autres > 0) parties.push(T("proches", "%(n)s dans les %(j)s prochains jours", { n: `<strong>${autres}</strong>`, j: d.jours }));
     return parties.join(", ");
   }
 
   function boutonSon(btn) {
     const muet = lire(localStorage, CLE_MUET) === "1";
     btn.innerHTML = icon(muet ? "volume-off" : "volume");
-    btn.title = muet ? "Activer le son" : "Couper le son";
+    btn.title = muet ? T("son_on", "Activer le son") : T("son_off", "Couper le son");
     btn.setAttribute("aria-label", btn.title);
   }
 
@@ -97,13 +103,13 @@
     b.innerHTML = `
       <span class="hex ss-notif-icon">${icon(urgent ? "alert" : "bell")}</span>
       <div class="ss-notif-body">
-        <strong>${urgent ? "Contrôle sanitaire en retard" : "Contrôle sanitaire à venir"}</strong>
+        <strong>${urgent ? T("notif_retard", "Contrôle sanitaire en retard") : T("notif_avenir", "Contrôle sanitaire à venir")}</strong>
         <p>${message(d)}.</p>
-        <a href="${URL_ALERTES}" class="btn btn-link">Voir les alertes ${icon("arrow-right", "ico-sm")}</a>
+        <a href="${URL_ALERTES}" class="btn btn-link">${T("voir_alertes", "Voir les alertes")} ${icon("arrow-right", "ico-sm")}</a>
       </div>
       <div class="ss-notif-tools">
         <button type="button" class="icon-btn" data-son></button>
-        <button type="button" class="icon-btn" data-fermer title="Fermer" aria-label="Fermer">${icon("x")}</button>
+        <button type="button" class="icon-btn" data-fermer title="${T("fermer", "Fermer")}" aria-label="${T("fermer", "Fermer")}">${icon("x")}</button>
       </div>`;
 
     const son = b.querySelector("[data-son]");

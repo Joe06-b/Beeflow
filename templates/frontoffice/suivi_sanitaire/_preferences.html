@@ -1,0 +1,18 @@
+{% load static i18n %}{% get_current_language as SS_LANGUE %}
+{# Barre de réglages du module : thème clair/sombre + langue. À inclure à la fin du bloc content. #}
+<div class="ss-prefs" id="ss-prefs" role="group" aria-label="{% translate 'Affichage' %}">
+  <button type="button" class="ss-prefs-theme" data-ss-theme-toggle
+          data-label-sombre="{% translate 'Passer en mode sombre' %}" data-label-clair="{% translate 'Passer en mode clair' %}"
+          aria-label="{% translate 'Passer en mode sombre' %}" title="{% translate 'Passer en mode sombre' %}">
+    <svg class="ss-ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+    <svg class="ss-ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <span class="ss-prefs-sep" aria-hidden="true"></span>
+  <a href="{% url 'suivi_sanitaire:changer_langue' %}?langue=fr&amp;suivant={{ request.get_full_path|urlencode }}" lang="fr" hreflang="fr"
+     class="{% if SS_LANGUE == 'fr' %}is-actif{% endif %}" {% if SS_LANGUE == 'fr' %}aria-current="true"{% endif %} title="Français">FR</a>
+  <a href="{% url 'suivi_sanitaire:changer_langue' %}?langue=en&amp;suivant={{ request.get_full_path|urlencode }}" lang="en" hreflang="en"
+     class="{% if SS_LANGUE == 'en' %}is-actif{% endif %}" {% if SS_LANGUE == 'en' %}aria-current="true"{% endif %} title="English">EN</a>
+  <a href="{% url 'suivi_sanitaire:changer_langue' %}?langue=ar&amp;suivant={{ request.get_full_path|urlencode }}" lang="ar" hreflang="ar"
+     class="ss-prefs-ar {% if SS_LANGUE == 'ar' %}is-actif{% endif %}" {% if SS_LANGUE == 'ar' %}aria-current="true"{% endif %} title="العربية">ع</a>
+</div>
+<script src="{% static 'js/ss_preferences.js' %}?v=1" defer></script>

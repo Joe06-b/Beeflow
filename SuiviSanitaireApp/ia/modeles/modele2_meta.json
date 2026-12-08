@@ -1,0 +1,343 @@
+{
+  "date_entrainement": "2026-12-03T22:25:03",
+  "version_caracteristiques": 1,
+  "caracteristiques": [
+    "acariens_visibles",
+    "ailes_deformees",
+    "couvain_mosaique",
+    "opercules_perces",
+    "larves_filantes",
+    "odeur_anormale",
+    "larves_tordues",
+    "traces_diarrhee",
+    "abeilles_rampantes",
+    "momies",
+    "frelons_entree",
+    "activite_faible",
+    "coleopteres_cadres",
+    "miel_fermente",
+    "depopulation",
+    "reserves_faibles",
+    "photo_dispo",
+    "proba_varroa",
+    "presence_reine",
+    "force_colonie",
+    "age_ruche",
+    "mois_sin",
+    "mois_cos",
+    "env_dispo",
+    "temperature",
+    "humidite",
+    "nb_critiques_90j",
+    "controle_en_retard",
+    "traitement_recent"
+  ],
+  "n_synthetiques": 20000,
+  "n_reels": 0,
+  "poids_reel": 5.0,
+  "taches": {
+    "maladie": {
+      "modele": "Régression logistique",
+      "classes_onnx": [
+        "ailes-deformees",
+        "aucune",
+        "couvain-platre",
+        "frelon-asiatique",
+        "loque-americaine",
+        "loque-europeenne",
+        "nosemose",
+        "petit-coleoptere",
+        "varroase"
+      ],
+      "comparaison_cv": {
+        "Régression logistique": {
+          "f1_macro": 0.6797686509783196,
+          "f1_macro_std": 0.0048416391829496025,
+          "accuracy": 0.7088125
+        },
+        "Random Forest": {
+          "f1_macro": 0.6791214566397323,
+          "f1_macro_std": 0.009211901783219168,
+          "accuracy": 0.7056875
+        },
+        "Réseau de neurones (MLP)": {
+          "f1_macro": 0.6720376928006295,
+          "f1_macro_std": 0.005124079975458951,
+          "accuracy": 0.7000624999999999
+        }
+      },
+      "test": {
+        "accuracy": 0.7025,
+        "f1_macro": 0.6689850016127772,
+        "rapport": {
+          "aucune": {
+            "precision": 0.8513618677042801,
+            "recall": 0.7576177285318559,
+            "f1-score": 0.801758886038842,
+            "support": 1444.0
+          },
+          "varroase": {
+            "precision": 0.7451820128479657,
+            "recall": 0.6031195840554593,
+            "f1-score": 0.6666666666666666,
+            "support": 577.0
+          },
+          "loque-americaine": {
+            "precision": 0.6206896551724138,
+            "recall": 0.7659574468085106,
+            "f1-score": 0.6857142857142857,
+            "support": 141.0
+          },
+          "loque-europeenne": {
+            "precision": 0.563953488372093,
+            "recall": 0.7158671586715867,
+            "f1-score": 0.6308943089430894,
+            "support": 271.0
+          },
+          "nosemose": {
+            "precision": 0.652267818574514,
+            "recall": 0.7006960556844548,
+            "f1-score": 0.6756152125279642,
+            "support": 431.0
+          },
+          "couvain-platre": {
+            "precision": 0.6846846846846847,
+            "recall": 0.6647230320699709,
+            "f1-score": 0.6745562130177515,
+            "support": 343.0
+          },
+          "ailes-deformees": {
+            "precision": 0.4678362573099415,
+            "recall": 0.5614035087719298,
+            "f1-score": 0.5103668261562998,
+            "support": 285.0
+          },
+          "frelon-asiatique": {
+            "precision": 0.5433526011560693,
+            "recall": 0.7642276422764228,
+            "f1-score": 0.6351351351351351,
+            "support": 246.0
+          },
+          "petit-coleoptere": {
+            "precision": 0.7642276422764228,
+            "recall": 0.7175572519083969,
+            "f1-score": 0.7401574803149606,
+            "support": 262.0
+          },
+          "accuracy": 0.7025,
+          "macro avg": {
+            "precision": 0.6548395586775984,
+            "recall": 0.6945743787531763,
+            "f1-score": 0.6689850016127773,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.7207212968132539,
+            "recall": 0.7025,
+            "f1-score": 0.7070616390802489,
+            "support": 4000.0
+          }
+        },
+        "matrice_confusion": [
+          [
+            1094,
+            25,
+            19,
+            55,
+            79,
+            40,
+            19,
+            83,
+            30
+          ],
+          [
+            23,
+            348,
+            21,
+            22,
+            11,
+            11,
+            127,
+            11,
+            3
+          ],
+          [
+            3,
+            1,
+            108,
+            16,
+            5,
+            4,
+            2,
+            0,
+            2
+          ],
+          [
+            19,
+            10,
+            7,
+            194,
+            11,
+            12,
+            2,
+            9,
+            7
+          ],
+          [
+            49,
+            6,
+            3,
+            6,
+            302,
+            13,
+            21,
+            24,
+            7
+          ],
+          [
+            45,
+            3,
+            4,
+            19,
+            19,
+            228,
+            5,
+            18,
+            2
+          ],
+          [
+            13,
+            70,
+            0,
+            5,
+            18,
+            11,
+            160,
+            3,
+            5
+          ],
+          [
+            25,
+            2,
+            8,
+            7,
+            7,
+            5,
+            2,
+            188,
+            2
+          ],
+          [
+            14,
+            2,
+            4,
+            20,
+            11,
+            9,
+            4,
+            10,
+            188
+          ]
+        ],
+        "classes": [
+          "aucune",
+          "varroase",
+          "loque-americaine",
+          "loque-europeenne",
+          "nosemose",
+          "couvain-platre",
+          "ailes-deformees",
+          "frelon-asiatique",
+          "petit-coleoptere"
+        ],
+        "top3_accuracy": 0.90775
+      },
+      "ecart_onnx": 3.5762786865234375e-07
+    },
+    "risque": {
+      "modele": "Régression logistique",
+      "classes_onnx": [
+        "Eleve",
+        "Faible",
+        "Moyen"
+      ],
+      "comparaison_cv": {
+        "Régression logistique": {
+          "f1_macro": 0.6888712665812561,
+          "f1_macro_std": 0.007400456587317322,
+          "accuracy": 0.7184375000000001
+        },
+        "Random Forest": {
+          "f1_macro": 0.6850203436945306,
+          "f1_macro_std": 0.007165332284568737,
+          "accuracy": 0.7150000000000001
+        },
+        "Réseau de neurones (MLP)": {
+          "f1_macro": 0.6841919314084929,
+          "f1_macro_std": 0.009786512811504607,
+          "accuracy": 0.71475
+        }
+      },
+      "test": {
+        "accuracy": 0.73125,
+        "f1_macro": 0.7026109135326553,
+        "rapport": {
+          "Faible": {
+            "precision": 0.8489065606361829,
+            "recall": 0.8102466793168881,
+            "f1-score": 0.829126213592233,
+            "support": 2108.0
+          },
+          "Moyen": {
+            "precision": 0.6091286307053941,
+            "recall": 0.5816164817749604,
+            "f1-score": 0.5950547223348196,
+            "support": 1262.0
+          },
+          "Eleve": {
+            "precision": 0.6168582375478927,
+            "recall": 0.7666666666666667,
+            "f1-score": 0.6836518046709129,
+            "support": 630.0
+          },
+          "accuracy": 0.73125,
+          "macro avg": {
+            "precision": 0.6916311429631565,
+            "recall": 0.7195099425861717,
+            "f1-score": 0.7026109135326551,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.7367090128566134,
+            "recall": 0.73125,
+            "f1-score": 0.7323644386954111,
+            "support": 4000.0
+          }
+        },
+        "matrice_confusion": [
+          [
+            1708,
+            351,
+            49
+          ],
+          [
+            277,
+            734,
+            251
+          ],
+          [
+            27,
+            120,
+            483
+          ]
+        ],
+        "classes": [
+          "Faible",
+          "Moyen",
+          "Eleve"
+        ]
+      },
+      "ecart_onnx": 1.1920928955078125e-07
+    }
+  }
+}

@@ -16,6 +16,9 @@ const EFFETS = new Set(DATA.effets);
 const sfx = n => window.BeeFlow && window.BeeFlow.sfx.play(n);
 const icon = (n, c) => (window.BeeFlow ? window.BeeFlow.icon(n, c) : "");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Traduction (FR/EN/AR) : textes fournis par la page (window.ssJ), français par défaut
+const tr = (s, v) => (window.ssJ ? window.ssJ(s, v)
+    : s.replace(/%\((\w+)\)s/g, (_, k) => (v && k in v ? v[k] : "")).replace(/%%/g, "%"));
 
 const viewer = document.getElementById("b3dViewer");
 const holder = document.getElementById("b3dCanvas");
@@ -33,7 +36,7 @@ ORDRE.forEach(code => {
     const info = DATA.parties[code];
     const b = document.createElement("button");
     b.type = "button"; b.className = "b3d-part" + (info.atteinte ? " is-hit" : ""); b.dataset.part = code;
-    b.innerHTML = `<i></i>${info.nom.replace(" (couvain)", "")}${info.atteinte ? "<em>touchée</em>" : ""}`;
+    b.innerHTML = `<i></i>${info.nom_court || info.nom}${info.atteinte ? `<em>${tr("touchée")}</em>` : ""}`;
     b.addEventListener("click", () => select(code));
     partsBox.appendChild(b);
 });
@@ -45,19 +48,19 @@ function renderInfo() {
         const touchees = ORDRE.filter(c => DATA.parties[c].atteinte).map(c => DATA.parties[c].nom.toLowerCase());
         infoBox.innerHTML = `
             <p class="b3d-kicker">${icon("microbe", "ico-sm")} ${MALADIE}</p>
-            <h2>Où la maladie frappe</h2>
-            <p>Parties touchées : <strong>${touchees.join(", ")}</strong>.</p>
-            <p class="b3d-watch">Cliquez sur un point doré de l'abeille, ou choisissez une partie dans la liste. Les points rouges sont les parties touchées.</p>`;
+            <h2>${tr("Où la maladie frappe")}</h2>
+            <p>${tr("Parties touchées :")} <strong>${touchees.join(tr(", "))}</strong>.</p>
+            <p class="b3d-watch">${tr("Cliquez sur un point doré de l'abeille, ou choisissez une partie dans la liste. Les points rouges sont les parties touchées.")}</p>`;
         return;
     }
     const p = DATA.parties[selected];
     const touche = p.atteinte && atteinte;
     infoBox.innerHTML = `
-        <p class="b3d-kicker">${icon(p.atteinte ? "alert" : "eye", "ico-sm")} ${p.atteinte ? "Partie touchée par la maladie" : "Partie de l'abeille"}</p>
+        <p class="b3d-kicker">${icon(p.atteinte ? "alert" : "eye", "ico-sm")} ${p.atteinte ? tr("Partie touchée par la maladie") : tr("Partie de l'abeille")}</p>
         <h2>${p.nom}</h2>
         <p>${p.role}</p>
-        <p class="b3d-watch"><strong>À surveiller :</strong> ${p.regarder}</p>
-        ${p.atteinte ? `<div class="notice ${touche ? "is-bad" : "is-good"}">${icon(touche ? "alert" : "check")}<div><strong>${touche ? "Avec la maladie" : "Abeille saine : rien d'anormal ici"}</strong>${touche ? p.atteinte : ""}</div></div>` : ""}`;
+        <p class="b3d-watch"><strong>${tr("À surveiller :")}</strong> ${p.regarder}</p>
+        ${p.atteinte ? `<div class="notice ${touche ? "is-bad" : "is-good"}">${icon(touche ? "alert" : "check")}<div><strong>${touche ? tr("Avec la maladie") : tr("Abeille saine : rien d'anormal ici")}</strong>${touche ? p.atteinte : ""}</div></div>` : ""}`;
 }
 
 renderInfo();
@@ -434,7 +437,7 @@ ORDRE.forEach(code => {
     b.type = "button";
     b.className = "b3d-hot" + (info.atteinte ? " is-hit" : "");
     b.innerHTML = `<span>${info.nom}</span>`;
-    b.setAttribute("aria-label", info.nom + (info.atteinte ? " (partie touchée)" : ""));
+    b.setAttribute("aria-label", (info.atteinte ? tr("%(p)s (partie touchée)", { p: info.nom }) : info.nom));
     b.addEventListener("click", () => select(code));
     hotLayer.appendChild(b);
     hotspots[code] = { el: b, pos: new THREE.Vector3(...ANCRES[code]) };
@@ -505,7 +508,7 @@ document.getElementById("b3dReset").addEventListener("click", () => {
 });
 document.querySelector(".tabs .is-disabled")?.addEventListener("click", e => {
     e.preventDefault();
-    window.BeeFlow && BeeFlow.toast("La vue <strong>Évolution dans la ruche</strong> arrive à la prochaine étape.", "info");
+    window.BeeFlow && BeeFlow.toast(tr("La vue <strong>Évolution dans la ruche</strong> arrive à la prochaine étape."), "info");
 });
 
 /* ------------------------------------------------------------------------

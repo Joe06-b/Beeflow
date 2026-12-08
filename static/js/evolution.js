@@ -17,7 +17,10 @@
     const CROISSANCE = 0.012;                     // naissances de la saison, par semaine
     const icon = (n, c) => (window.BeeFlow ? window.BeeFlow.icon(n, c) : "");
     const sfx = n => window.BeeFlow && window.BeeFlow.sfx.play(n);
-    const fmt = n => Math.round(n).toLocaleString("fr-FR");
+// Traduction (FR/EN/AR) : textes fournis par la page (window.ssJ), français par défaut
+const tr = (s, v) => (window.ssJ ? window.ssJ(s, v)
+    : s.replace(/%\((\w+)\)s/g, (_, k) => (v && k in v ? v[k] : "")).replace(/%%/g, "%"));
+    const fmt = n => Math.round(n).toLocaleString(({ en: "en-GB", ar: "ar" })[window.SS_LANGUE] || "fr-FR");
 
     /* ------------------------------------------------------------------ Simulation */
     function simuler(avec) {
@@ -50,12 +53,12 @@
     }
 
     function etatColonie(p) {
-        if (p.I > 0.5 || p.P < P0 * 0.55) return { code: "critique", label: "Critique", cls: "is-bad" };
-        if (p.I > 0.15 || p.P < P0 * 0.85) return { code: "moyen", label: "Moyen", cls: "is-warn" };
-        return { code: "bon", label: "Bon", cls: "is-good" };
+        if (p.I > 0.5 || p.P < P0 * 0.55) return { code: "critique", label: tr("Critique"), cls: "is-bad" };
+        if (p.I > 0.15 || p.P < P0 * 0.85) return { code: "moyen", label: tr("Moyen"), cls: "is-warn" };
+        return { code: "bon", label: tr("Bon"), cls: "is-good" };
     }
 
-    const LIBELLE_ATTEINTE = { couvain: "Couvain atteint", adultes: "Abeilles atteintes", butineuses: "Pression des frelons" };
+    const LIBELLE_ATTEINTE = { couvain: tr("Couvain atteint"), adultes: tr("Abeilles atteintes"), butineuses: tr("Pression des frelons") };
 
     /* ------------------------------------------------------------------ État partagé */
     const etat = { semaine: 0, scenario: "sans" };
@@ -72,7 +75,7 @@
             const m = document.createElement("span");
             m.style.left = (t / S * 100) + "%";
             const est = etapes(etat.scenario).some(e => e.semaine === t);
-            if (etat.scenario === "avec" && t === T) { m.className = "is-treat"; m.title = "Traitement"; }
+            if (etat.scenario === "avec" && t === T) { m.className = "is-treat"; m.title = tr("Traitement"); }
             else if (est) m.className = "is-step";
             box.appendChild(m);
         }
@@ -85,7 +88,7 @@
             const li = document.createElement("li");
             const traite = etat.scenario === "avec" && e.semaine === T;
             li.innerHTML = `<button type="button" data-semaine="${e.semaine}"${traite ? ' class="is-treat"' : ""}>
-                <span class="evo-step-week">S${e.semaine}</span><span>${e.titre}</span></button>`;
+                <span class="evo-step-week">${tr("S%(n)s", { n: e.semaine })}</span><span>${e.titre}</span></button>`;
             ol.appendChild(li);
         });
     }
@@ -95,12 +98,12 @@
         range.value = t;
         range.style.setProperty("--pct", (t / S * 100) + "%");
         $("evoWeekBig").textContent = t;
-        $("evoWeekLabel").textContent = `Semaine ${t} sur ${S}`;
+        $("evoWeekLabel").textContent = tr("Semaine %(t)s sur %(s)s", { t, s: S });
 
         // Chiffres
         $("kpiPop").textContent = fmt(Math.round(p.P / 100) * 100);
         const delta = Math.round((p.P / p0.P - 1) * 100);
-        $("kpiPopDelta").textContent = t === 0 ? "au départ" : `${delta > 0 ? "+" : ""}${delta} % depuis le départ`;
+        $("kpiPopDelta").textContent = t === 0 ? tr("au départ") : tr("%(d)s %% depuis le départ", { d: (delta > 0 ? "+" : "") + delta });
         $("kpiPopDelta").className = delta < -15 ? "is-bad" : delta < 0 ? "is-warn" : "is-good";
         $("kpiAtteinteLabel").textContent = LIBELLE_ATTEINTE[D.cible];
         const pct = Math.round(p.I * 100);
@@ -117,11 +120,11 @@
         const cur = etapeCourante(etat.scenario, t);
         const traite = etat.scenario === "avec" && t >= T;
         $("evoStep").innerHTML = `
-            <p class="b3d-kicker">${icon(traite ? "flask" : "microbe", "ico-sm")} Semaine ${cur.semaine}${traite ? ", après traitement" : ""}</p>
+            <p class="b3d-kicker">${icon(traite ? "flask" : "microbe", "ico-sm")} ${tr("Semaine %(n)s", { n: cur.semaine })}${traite ? tr(", après traitement") : ""}</p>
             <h2>${cur.titre}</h2>
             <p>${cur.texte}</p>
-            ${etat.scenario === "avec" && t >= T - 1 && t <= T ? `<div class="notice is-good">${icon("flask")}<div><strong>Action en semaine ${T}</strong>${D.traitement.action}</div></div>` : ""}
-            ${etat.scenario === "sans" && t >= T - 1 && t <= T + 1 ? `<div class="notice is-warn">${icon("clock")}<div><strong>Moment idéal pour agir</strong>Passez en « Avec traitement » pour voir la différence.</div></div>` : ""}`;
+            ${etat.scenario === "avec" && t >= T - 1 && t <= T ? `<div class="notice is-good">${icon("flask")}<div><strong>${tr("Action en semaine %(n)s", { n: T })}</strong>${D.traitement.action}</div></div>` : ""}
+            ${etat.scenario === "sans" && t >= T - 1 && t <= T + 1 ? `<div class="notice is-warn">${icon("clock")}<div><strong>${tr("Moment idéal pour agir")}</strong>${tr("Passez en « Avec traitement » pour voir la différence.")}</div></div>` : ""}`;
         document.querySelectorAll("#evoSteps button").forEach(b => {
             const s = +b.dataset.semaine;
             b.classList.toggle("is-current", s === cur.semaine);
@@ -145,12 +148,12 @@
     function stop() {
         clearInterval(timer); timer = null;
         playBtn.setAttribute("aria-pressed", "false");
-        playBtn.setAttribute("aria-label", "Lancer l'évolution");
+        playBtn.setAttribute("aria-label", tr("Lancer l'évolution"));
     }
     function play() {
         if (etat.semaine >= S) allerA(0, false);
         playBtn.setAttribute("aria-pressed", "true");
-        playBtn.setAttribute("aria-label", "Mettre en pause");
+        playBtn.setAttribute("aria-label", tr("Mettre en pause"));
         sfx("select");
         timer = setInterval(() => {
             allerA(etat.semaine + 1, true);
@@ -202,7 +205,7 @@
                 ctx.strokeStyle = MIEL; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.5;
                 ctx.beginPath(); ctx.moveTo(xt, a.top); ctx.lineTo(xt, a.bottom); ctx.stroke();
                 ctx.setLineDash([]); ctx.fillStyle = "#855C0B"; ctx.font = "600 12px " + Chart.defaults.font.family;
-                ctx.textAlign = "left"; ctx.fillText("Traitement", xt + 6, a.top + 12);
+                ctx.textAlign = "left"; ctx.fillText(tr("Traitement"), xt + 6, a.top + 12);
                 const xs = x.getPixelForValue(etat.semaine);
                 ctx.strokeStyle = "#2B1B0F"; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(xs, a.top); ctx.lineTo(xs, a.bottom); ctx.stroke();
@@ -217,8 +220,8 @@
         chart = new Chart($("evoChart"), {
             type: "line",
             data: {
-                labels: SIM.sans.map(p => "S" + p.t),
-                datasets: [serie("sans", "Sans traitement", BRUN, [6, 4]), serie("avec", "Avec traitement", MIEL, [])],
+                labels: SIM.sans.map(p => tr("S%(n)s", { n: p.t })),
+                datasets: [serie("sans", tr("Sans traitement"), BRUN, [6, 4]), serie("avec", tr("Avec traitement"), MIEL, [])],
             },
             options: {
                 maintainAspectRatio: false,
@@ -230,7 +233,7 @@
                 },
                 plugins: {
                     legend: { position: "top", align: "start", labels: { usePointStyle: true, pointStyle: "line", boxWidth: 26, padding: 16 } },
-                    tooltip: { callbacks: { title: it => "Semaine " + it[0].dataIndex, label: c => ` ${c.dataset.label} : ${fmt(c.raw)} abeilles` } },
+                    tooltip: { callbacks: { title: it => tr("Semaine %(n)s", { n: it[0].dataIndex }), label: c => " " + tr("%(l)s : %(n)s abeilles", { l: c.dataset.label, n: fmt(c.raw) }) } },
                 },
                 scales: {
                     x: { grid: { display: false }, border: { color: GRILLE } },

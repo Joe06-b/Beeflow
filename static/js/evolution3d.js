@@ -12,6 +12,9 @@ window.EVO3D_OK = true;                       // le module a bien démarré (fil
 const EVO = window.EVO;
 const D = EVO.data, SLUG = D.slug, P0 = D.population, T = D.traitement.semaine;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Traduction (FR/EN/AR) : textes fournis par la page (window.ssJ), français par défaut
+const tr = (s, v) => (window.ssJ ? window.ssJ(s, v)
+    : s.replace(/%\((\w+)\)s/g, (_, k) => (v && k in v ? v[k] : "")).replace(/%%/g, "%"));
 
 const viewer = document.getElementById("evoViewer");
 const holder = document.getElementById("evoCanvas");
@@ -20,18 +23,18 @@ const holder = document.getElementById("evoCanvas");
    États possibles d'une cellule
    ------------------------------------------------------------------------ */
 const ETATS = {
-    miel:      { label: "Miel",                     c: "#D89A1C", h: 0.15 },
-    pollen:    { label: "Pollen",                   c: "#D99A35", h: 0.09 },
-    opercule:  { label: "Couvain operculé",         c: "#C38E4C", h: 0.17 },
-    larve:     { label: "Jeune larve",              c: "#F2E8D8", h: 0.07 },
-    vide:      { label: "Cellule vide",             c: "#4A2E18", h: 0.01 },
-    neuve:     { label: "Cire neuve",               c: "#EBCB7A", h: 0.01 },
-    perce:     { label: "Opercule percé",           c: "#A77A43", h: 0.165, trou: true },
-    affaisse:  { label: "Opercule affaissé, percé", c: "#5A3A1F", h: 0.11, trou: true },
-    tordue:    { label: "Larve tordue, jaunie",     c: "#C9A04A", h: 0.07 },
-    momie:     { label: "Larve momifiée",           c: "#E6E3DA", h: 0.185 },
-    galerie:   { label: "Galeries de larves",       c: "#8C7A58", h: 0.06 },
-    fermente:  { label: "Miel qui fermente",        c: "#B8A579", h: 0.13 },
+    miel:      { label: tr("Miel"),                     c: "#D89A1C", h: 0.15 },
+    pollen:    { label: tr("Pollen"),                   c: "#D99A35", h: 0.09 },
+    opercule:  { label: tr("Couvain operculé"),         c: "#C38E4C", h: 0.17 },
+    larve:     { label: tr("Jeune larve"),              c: "#F2E8D8", h: 0.07 },
+    vide:      { label: tr("Cellule vide"),             c: "#4A2E18", h: 0.01 },
+    neuve:     { label: tr("Cire neuve"),               c: "#EBCB7A", h: 0.01 },
+    perce:     { label: tr("Opercule percé"),           c: "#A77A43", h: 0.165, trou: true },
+    affaisse:  { label: tr("Opercule affaissé, percé"), c: "#5A3A1F", h: 0.11, trou: true },
+    tordue:    { label: tr("Larve tordue, jaunie"),     c: "#C9A04A", h: 0.07 },
+    momie:     { label: tr("Larve momifiée"),           c: "#E6E3DA", h: 0.185 },
+    galerie:   { label: tr("Galeries de larves"),       c: "#8C7A58", h: 0.06 },
+    fermente:  { label: tr("Miel qui fermente"),        c: "#B8A579", h: 0.13 },
 };
 const POLLENS = ["#E3A13A", "#C9792A", "#D7B547", "#B5652A"];
 
@@ -44,12 +47,12 @@ const MALADE = {
 // Légende (cellules + signes visibles sur les abeilles)
 const legende = ["miel", "pollen", "opercule", "larve", "vide"].map(k => ({ c: ETATS[k].c, l: ETATS[k].label }));
 if (MALADE) legende.push({ c: ETATS[MALADE].c, l: ETATS[MALADE].label, hit: true });
-if (SLUG === "petit-coleoptere") legende.push({ c: ETATS.fermente.c, l: ETATS.fermente.label, hit: true }, { c: "#2E1C0C", l: "Coléoptère", hit: true });
-if (SLUG === "loque-americaine") legende.push({ c: ETATS.neuve.c, l: "Cire neuve (après transvasement)" });
-if (SLUG === "varroase") legende.push({ c: "#8E2F12", l: "Varroa sur une abeille", hit: true });
-if (SLUG === "varroase" || SLUG === "ailes-deformees") legende.push({ c: "#9A958C", l: "Abeille aux ailes froissées", hit: true });
-if (SLUG === "nosemose") legende.push({ c: "#6B4A1F", l: "Traces de diarrhée", hit: true });
-if (SLUG === "frelon-asiatique") legende.push({ c: "#D9731E", l: "Frelon asiatique", hit: true });
+if (SLUG === "petit-coleoptere") legende.push({ c: ETATS.fermente.c, l: ETATS.fermente.label, hit: true }, { c: "#2E1C0C", l: tr("Coléoptère"), hit: true });
+if (SLUG === "loque-americaine") legende.push({ c: ETATS.neuve.c, l: tr("Cire neuve (après transvasement)") });
+if (SLUG === "varroase") legende.push({ c: "#8E2F12", l: tr("Varroa sur une abeille"), hit: true });
+if (SLUG === "varroase" || SLUG === "ailes-deformees") legende.push({ c: "#9A958C", l: tr("Abeille aux ailes froissées"), hit: true });
+if (SLUG === "nosemose") legende.push({ c: "#6B4A1F", l: tr("Traces de diarrhée"), hit: true });
+if (SLUG === "frelon-asiatique") legende.push({ c: "#D9731E", l: tr("Frelon asiatique"), hit: true });
 document.getElementById("evoLegend").innerHTML = legende
     .map(x => `<li${x.hit ? ' class="is-hit"' : ""}><i style="background:${x.c}"></i>${x.l}</li>`).join("");
 

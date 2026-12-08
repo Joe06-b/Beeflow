@@ -1,0 +1,134 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% translate "Diagnostic IA | BeeFlow" %}{% endblock %}
+{% block extra_css %}{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}<link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}?v=9"><link rel="stylesheet" href="{% static 'css/diagnostic_ia.css' %}?v=1">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/diagnostic_ia.js' %}?v=1" defer></script>{% endblock %}
+
+{% block content %}
+<div class="container page">
+
+  <nav class="breadcrumb" aria-label="{% translate "Fil d'Ariane" %}">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} {% translate "Mon espace" %}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'suivi_sanitaire:liste' %}">{% translate "Suivi sanitaire" %}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">{% translate "Diagnostic IA" %}</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>{% translate "Diagnostic IA d'une ruche" %}</h1>
+      <p>{% translate "Une photo d'abeille et ce que vous observez : l'IA propose la maladie la plus probable et le niveau de risque." %}</p>
+    </div>
+    <div class="page-actions">
+      <a href="{% url 'suivi_sanitaire:atlas' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="microbe" %} {% translate "Atlas des maladies" %}</a>
+    </div>
+  </header>
+
+  {% if not modeles.diagnostic %}
+  <div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}
+    <div><strong>{% translate "Le modèle de diagnostic n'est pas installé." %}</strong> {% translate "Exécutez" %} <code>python manage.py entrainer_ia</code> {% translate "pour le créer." %}</div>
+  </div>
+  {% endif %}
+
+  <div class="grid-aside">
+    <form method="post" enctype="multipart/form-data" class="panel ss-form" id="ia-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}<div>{{ form.non_field_errors }}</div></div>{% endif %}
+
+      <fieldset class="ss-fieldset">
+        <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="hive" %}</span> {% translate "Ruche" %}</legend>
+        {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.ruche %}
+        <small class="field-help">{% translate "La reine, la taille de la colonie, la zone (météo) et l'historique sanitaire de la ruche sont pris en compte automatiquement." %}</small>
+      </fieldset>
+
+      <fieldset class="ss-fieldset">
+        <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="eye" %}</span> {% translate "Photo d'une abeille" %} <span class="muted small">{% translate "— facultative" %}</span></legend>
+        <div class="field{% if form.photo.errors %} has-error{% endif %}">
+          <label class="ia-drop" data-ia-drop for="{{ form.photo.id_for_label }}">
+            <span class="ia-drop-preview">{% include "includes/icon.html" with i="eye" %}</span>
+            <span>
+              <strong>{% translate "Choisir ou prendre une photo" %}</strong>
+              <p>{{ form.photo.help_text }}</p>
+              {% if not modeles.photo %}<p class="small"><b>{% translate "Modèle photo pas encore installé :" %}</b> {% translate "la photo sera enregistrée mais pas analysée." %}</p>{% endif %}
+              <span class="ia-drop-name" aria-live="polite"></span>
+            </span>
+            <input type="file" name="{{ form.photo.html_name }}" id="{{ form.photo.id_for_label }}" accept="image/*" capture="environment">
+          </label>
+          {% for error in form.photo.errors %}<small class="field-error">{% include "includes/icon.html" with i="alert" %} {{ error }}</small>{% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="ss-fieldset">
+        <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="sanitaire" %}</span> {% translate "Symptômes observés" %} <span class="ia-count">(<b id="ia-nb-symptomes">0</b> {% translate "coché(s) — ne rien cocher si la ruche paraît saine)" %}</span></legend>
+        <ul class="ia-symptomes">
+          {% for case in form.symptomes %}
+          <li>
+            <label for="{{ case.id_for_label }}">
+              {{ case.tag }}
+              <span><strong>{{ case.choice_label }}</strong>{% for code, aide in form.aides.items %}{% if code == case.data.value %}<small>{{ aide }}</small>{% endif %}{% endfor %}</span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+      </fieldset>
+
+      <fieldset class="ss-fieldset">
+        <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="note" %}</span> {% translate "Observation" %}</legend>
+        {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.observation %}
+      </fieldset>
+    </form>
+
+    <div class="sticky stack">
+      <div class="panel ss-form-actions">
+        <button type="submit" form="ia-form" class="btn btn-honey" data-ia-submit {% if not modeles.diagnostic %}disabled{% endif %}>
+          <span class="ia-idle">{% include "includes/icon.html" with i="microbe" %} {% translate "Lancer le diagnostic" %}</span>
+          <span class="ia-loading"><span class="ia-spin" aria-hidden="true"></span> {% translate "Analyse en cours…" %}</span>
+        </button>
+        <a href="{% url 'suivi_sanitaire:liste' %}" class="btn btn-ghost">{% translate "Annuler" %}</a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="chart" %} {% translate "Comment ça marche" %}</h2></div>
+        <ol class="ia-steps">
+          <li><span><strong>{% translate "Photo" %}</strong> {% translate ": un réseau de neurones entraîné sur 13 509 vraies photos d'abeilles détecte le varroa." %}</span></li>
+          <li><span><strong>{% translate "Symptômes + ruche + météo + historique" %}</strong> {% translate ": un second modèle estime la maladie la plus probable parmi les 8 de l'atlas." %}</span></li>
+          <li><span><strong>{% translate "Risque" %}</strong> {% translate ": Faible, Moyen ou Élevé, avec les indices qui ont pesé dans la décision." %}</span></li>
+          <li><span><strong>{% translate "Vous validez" %}</strong> {% translate ": le suivi est pré-rempli, vous corrigez si besoin. Vos corrections améliorent l'IA." %}</span></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="settings" %} {% translate "Modèles" %}</h2></div>
+        <div class="ia-model">
+          <span>{% translate "Photo → varroa" %}<small>{% if modeles.photo %}{{ modeles.meta_photo.architecture }}{% if modeles.meta_photo.metriques_test %} {% translate "· rappel test" %} {{ modeles.meta_photo.metriques_test.rappel|floatformat:2 }}{% endif %}{% else %}{% translate "à entraîner (notebook 1)" %}{% endif %}</small></span>
+          {% if modeles.photo %}<span class="badge is-good">{% translate "Actif" %}</span>{% else %}<span class="badge is-neutral">{% translate "Non installé" %}</span>{% endif %}
+        </div>
+        <div class="ia-model">
+          <span>{% translate "Maladie + risque" %}<small>{% if modeles.diagnostic %}{{ modeles.meta_diag.n_synthetiques }} {% translate "visites simulées +" %} {{ modeles.meta_diag.n_reels }} {% translate "suivis réels" %}{% else %}{% translate "à entraîner" %}{% endif %}</small></span>
+          {% if modeles.diagnostic %}<span class="badge is-good">{% translate "Actif" %}</span>{% else %}<span class="badge is-neutral">{% translate "Non installé" %}</span>{% endif %}
+        </div>
+      </div>
+
+      {% if dernieres %}
+      <div class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="history" %} {% translate "Derniers diagnostics" %}</h2></div>
+        <ul class="ia-mini-list">
+          {% for d in dernieres %}
+          <li><a href="{% url 'suivi_sanitaire:resultat_ia' d.pk %}">
+            <span><span class="hive-id">{{ d.ruche.code_ruche }}</span> <span class="muted small">{{ d.date_analyse|date:"d/m H:i" }}</span></span>
+            <span class="badge lvl-{{ d.risque_predit|lower }}">{{ d.get_risque_predit_display }}</span>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% include "frontoffice/suivi_sanitaire/_butineuse.html" %}
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
+{% endblock %}

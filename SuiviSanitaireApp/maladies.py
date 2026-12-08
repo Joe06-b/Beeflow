@@ -13,6 +13,26 @@ Chaque fiche :
 """
 import unicodedata
 
+from django.utils.translation import gettext as _
+
+# Les textes ci-dessous sont écrits en français ; leur traduction (anglais, arabe)
+# est dans SuiviSanitaireApp/locale/. Ils sont traduits au moment de l'affichage,
+# selon la langue choisie. Les données brutes restent en français : c'est le français
+# qui sert à reconnaître une maladie dans un suivi enregistré.
+_CHAMPS_TEXTE = ("nom", "resume")
+_CHAMPS_LISTE = ("symptomes", "conduite", "prevention")
+
+
+def traduire_fiche(m):
+    """Copie d'une fiche avec ses textes dans la langue active (« nom_fr » garde le nom d'origine)."""
+    fiche = dict(m)
+    fiche["nom_fr"] = m["nom"]
+    for champ in _CHAMPS_TEXTE:
+        fiche[champ] = _(m[champ])
+    for champ in _CHAMPS_LISTE:
+        fiche[champ] = [_(t) for t in m[champ]]
+    return fiche
+
 CATEGORIES = {
     "parasite": "Parasite",
     "bacterie": "Bactérie",
@@ -327,8 +347,8 @@ ANATOMIE_MALADIES = {
 def fiche_par_slug(slug):
     for m in MALADIES:
         if m["slug"] == slug:
-            fiche = dict(m)
-            fiche["categorie_label"] = CATEGORIES[m["categorie"]]
+            fiche = traduire_fiche(m)
+            fiche["categorie_label"] = _(CATEGORIES[m["categorie"]])
             fiche["gravite_range"] = range(1, 6)
             return fiche
     return None
@@ -341,7 +361,9 @@ def anatomie_pour(slug):
         "focus": a["focus"],
         "effets": a["effets"],
         "parties": {
-            code: dict(info, atteinte=a["atteintes"].get(code, ""))
+            code: {"nom": _(info["nom"]), "nom_court": _(info["nom"].replace(" (couvain)", "")),
+                   "role": _(info["role"]), "regarder": _(info["regarder"]),
+                   "atteinte": _(a["atteintes"][code]) if a["atteintes"].get(code) else ""}
             for code, info in ANATOMIE.items()
         },
     }
@@ -361,11 +383,49 @@ def trouver_maladie(texte):
     for m in MALADIES:
         if any(mot in t for mot in m["mots_cles"]) or _normaliser(m["nom"]) in t:
             return m
+    # Nom saisi en anglais ou en arabe (liste de suggestions traduite)
+    for m in MALADIES:
+        if any(_normaliser(n) in t for n in NOMS_AUTRES_LANGUES.get(m["slug"], ())):
+            return m
     return None
 
 
+# Noms des maladies en anglais et en arabe, pour reconnaître un suivi saisi dans ces langues.
+NOMS_AUTRES_LANGUES = {
+    "varroase": ("varroosis", "varroa mite", "فاروا", "الفاروا", "الفارواز"),
+    "loque-americaine": ("american foulbrood", "afb", "تعفن الحضنة الأمريكي"),
+    "loque-europeenne": ("european foulbrood", "efb", "تعفن الحضنة الأوروبي"),
+    "nosemose": ("nosema", "nosemosis", "نوزيما", "النوزيما"),
+    "couvain-platre": ("chalkbrood", "chalk brood", "الحضنة الطباشيرية"),
+    "ailes-deformees": ("deformed wing", "فيروس الأجنحة المشوهة", "الأجنحة المشوهة"),
+    "frelon-asiatique": ("asian hornet", "yellow-legged hornet", "الدبور الآسيوي", "الزنبور الآسيوي"),
+    "petit-coleoptere": ("small hive beetle", "shb", "خنفساء الخلية الصغيرة"),
+}
+
+
+def _noms_connus(m):
+    return {_normaliser(m["nom"]), *(_normaliser(n) for n in NOMS_AUTRES_LANGUES.get(m["slug"], ()))}
+
+
+def nom_canonique(texte):
+    """« American foulbrood » ou « تعفن الحضنة الأمريكي » → « Loque américaine » (nom enregistré en base)."""
+    m = trouver_maladie(texte)
+    if m and _normaliser(texte) in _noms_connus(m) | {_normaliser(_(m["nom"]))}:
+        return m["nom"]
+    return texte
+
+
+def nom_affiche(texte):
+    """Nom d'une maladie enregistrée, traduit s'il s'agit exactement d'une maladie de l'atlas."""
+    m = trouver_maladie(texte)
+    if m and _normaliser(texte) in _noms_connus(m):
+        return _(m["nom"])
+    return texte
+
+
 def noms_maladies():
-    return [m["nom"] for m in MALADIES]
+    """Suggestions du champ « maladie détectée », dans la langue active."""
+    return [_(m["nom"]) for m in MALADIES]
 
 
 def maladies_avec_detections(textes):
@@ -377,8 +437,8 @@ def maladies_avec_detections(textes):
             compte[m["slug"]] += 1
     fiches = []
     for m in MALADIES:
-        fiche = dict(m)
-        fiche["categorie_label"] = CATEGORIES[m["categorie"]]
+        fiche = traduire_fiche(m)
+        fiche["categorie_label"] = _(CATEGORIES[m["categorie"]])
         fiche["detections"] = compte[m["slug"]]
         fiche["gravite_range"] = range(1, 6)
         fiche["recherche"] = m.get("recherche", m["nom"])
@@ -519,12 +579,12 @@ def evolution_pour(slug):
     e = EVOLUTION.get(slug)
     if not e:
         return None
-    etape = lambda t: {"semaine": t[0], "titre": t[1], "texte": t[2]}
+    etape = lambda t: {"semaine": t[0], "titre": _(t[1]), "texte": _(t[2])}
     return {
         "slug": slug,
         "effets": ANATOMIE_MALADIES.get(slug, {}).get("effets", []),
         "depart": e["depart"], "vitesse": e["vitesse"], "degats": e["degats"], "cible": e["cible"],
-        "traitement": e["traitement"],
+        "traitement": dict(e["traitement"], action=_(e["traitement"]["action"])),
         "etapes": [etape(t) for t in e["etapes"]],
         "apres_traitement": [etape(t) for t in e["apres_traitement"]],
         "semaines": 16,

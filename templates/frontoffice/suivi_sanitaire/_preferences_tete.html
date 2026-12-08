@@ -1,0 +1,56 @@
+{% load static i18n ss_i18n %}{% get_current_language as SS_LANGUE %}{% get_current_language_bidi as SS_RTL %}
+{# Préférences du module Suivi sanitaire : thème et langue appliqués AVANT l'affichage (pas de flash). #}
+<link rel="stylesheet" href="{% static 'css/ss_preferences.css' %}?v=1">
+<script>
+  (function () {
+    var racine = document.documentElement, theme = "light";
+    try {
+      theme = localStorage.getItem("ss_theme") ||
+        (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    racine.setAttribute("data-ss-theme", theme);
+    racine.setAttribute("data-ss-langue", "{{ SS_LANGUE }}");
+    racine.setAttribute("lang", "{{ SS_LANGUE }}");
+    {% if SS_RTL %}racine.setAttribute("data-ss-rtl", "1");{% endif %}
+  })();
+</script>
+<script>
+  window.SS_LANGUE = "{{ SS_LANGUE }}";
+  window.SS_TEXTES = {
+    "retard": "{% translate "%(n)s contrôle(s) en retard" as t %}{{ t|escapejs }}",
+    "aujourdhui": "{% translate "%(n)s prévu(s) aujourd'hui" as t %}{{ t|escapejs }}",
+    "proches": "{% translate "%(n)s dans les %(j)s prochains jours" as t %}{{ t|escapejs }}",
+    "son_on": "{% translate "Activer le son" as t %}{{ t|escapejs }}",
+    "son_off": "{% translate "Couper le son" as t %}{{ t|escapejs }}",
+    "notif_retard": "{% translate "Contrôle sanitaire en retard" as t %}{{ t|escapejs }}",
+    "notif_avenir": "{% translate "Contrôle sanitaire à venir" as t %}{{ t|escapejs }}",
+    "voir_alertes": "{% translate "Voir les alertes" as t %}{{ t|escapejs }}",
+    "fermer": "{% translate "Fermer" as t %}{{ t|escapejs }}",
+    "futur": "{% translate "La date choisie est dans le futur." as t %}{{ t|escapejs }}",
+    "trait_avant": "{% translate "Le traitement est daté avant le suivi." as t %}{{ t|escapejs }}",
+    "le_produit": "{% translate "le produit" as t %}{{ t|escapejs }}",
+    "la_dose": "{% translate "la dose" as t %}{{ t|escapejs }}",
+    "la_date": "{% translate "la date" as t %}{{ t|escapejs }}",
+    "il_manque": "{% translate "Il manque %(x)s." as t %}{{ t|escapejs }}",
+    "et": "{% translate " et " as t %}{{ t|escapejs }}",
+    "date_dabord": "{% translate "Choisissez d'abord la date du suivi." as t %}{{ t|escapejs }}",
+    "controle_apres": "{% translate "Le contrôle doit être après le %(d)s." as t %}{{ t|escapejs }}",
+    "risque_min": "{% translate "Choisissez un risque moyen ou élevé." as t %}{{ t|escapejs }}",
+    "corrigez": "{% translate "Corrigez la règle en rouge avant d'enregistrer." as t %}{{ t|escapejs }}",
+    "bn_zones": "{% translate "Zones qui ont fait penser au varroa (en rouge) :" as t %}{{ t|escapejs }}",
+    "bn_carte": "{% translate "Carte des zones décisives sur la photo" as t %}{{ t|escapejs }}",
+    "bn_photo": "{% translate "Photo envoyée" as t %}{{ t|escapejs }}",
+    "bn_erreur": "{% translate "Oups, je n'ai pas pu répondre. Réessayez dans un instant." as t %}{{ t|escapejs }}"
+  };
+  window.ssT = function (cle, valeurs) {
+    var t = (window.SS_TEXTES || {})[cle] || cle;
+    for (var k in (valeurs || {})) { t = t.split("%(" + k + ")s").join(valeurs[k]); }
+    return t;
+  };
+  window.SS_JS = {% ss_textes_js %};
+  window.ssJ = function (texte, valeurs) {
+    var t = (window.SS_JS || {})[texte] || texte;
+    t = t.replace(/%\((\w+)\)s/g, function (m, k) { return valeurs && k in valeurs ? valeurs[k] : m; });
+    return t.replace(/%%/g, "%");
+  };
+</script>

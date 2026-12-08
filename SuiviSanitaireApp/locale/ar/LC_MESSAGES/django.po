@@ -1,0 +1,3134 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BeeFlow SuiviSanitaireApp\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid " et "
+msgstr " و"
+
+#, python-format
+msgid "%(n)s abeilles"
+msgstr "%(n)s نحلة"
+
+#, python-format
+msgid "%(n)s an(s)"
+msgstr "%(n)s سنة"
+
+#, python-format
+msgid "%(n)s contrôle(s) en retard"
+msgstr "%(n)s فحص متأخر"
+
+#, python-format
+msgid "%(n)s dans les %(j)s prochains jours"
+msgstr "%(n)s خلال الأيام %(j)s القادمة"
+
+#, python-format
+msgid "%(n)s prévu(s) aujourd'hui"
+msgstr "%(n)s مقرر اليوم"
+
+#, python-format
+msgid "%(z)s — %(t)s °C, %(h)s %% d'humidité"
+msgstr "%(z)s — %(t)s °م، رطوبة %(h)s %%"
+
+msgid "(maladie :"
+msgstr "(المرض:"
+
+msgid "(risque"
+msgstr "(الخطر"
+
+msgid "(seuil"
+msgstr "(العتبة"
+
+#, python-format
+msgid "**%(m)s** est le plus probable (%(p)s), niveau de risque **%(r)s**."
+msgstr "**%(m)s** هو الأرجح (%(p)s)، ومستوى الخطر **%(r)s**."
+
+msgid ", effectué le"
+msgstr "، أُجريت بتاريخ"
+
+msgid ", le"
+msgstr "، بتاريخ"
+
+msgid ", page"
+msgstr "، الصفحة"
+
+msgid ""
+", pas un diagnostic vétérinaire. Vérifiez les signes sur les cadres avant de"
+" traiter."
+msgstr "، وليس تشخيصًا بيطريًا. تحقّق من العلامات على الإطارات قبل المعالجة."
+
+msgid ""
+". Faites tourner l'abeille et cliquez sur une partie pour voir ce que la "
+"maladie lui fait."
+msgstr ". أدِر النحلة وانقر على أي جزء لترى ما يفعله المرض به."
+
+msgid ""
+": Faible, Moyen ou Élevé, avec les indices qui ont pesé dans la décision."
+msgstr ": منخفض أو متوسط أو مرتفع، مع المؤشرات التي أثّرت في القرار."
+
+msgid ""
+": le suivi est pré-rempli, vous corrigez si besoin. Vos corrections "
+"améliorent l'IA."
+msgstr ""
+": تُملأ المتابعة مسبقًا وتصحّحها عند الحاجة. تصحيحاتك تحسّن الذكاء "
+"الاصطناعي."
+
+msgid ""
+": un réseau de neurones entraîné sur 13 509 vraies photos d'abeilles détecte"
+" le varroa."
+msgstr ": شبكة عصبية مدرَّبة على 13509 صورة حقيقية للنحل تكشف الفاروا."
+
+msgid ""
+": un second modèle estime la maladie la plus probable parmi les 8 de "
+"l'atlas."
+msgstr ": نموذج ثانٍ يقدّر المرض الأرجح من بين أمراض الأطلس الثمانية."
+
+msgid ": évolution"
+msgstr ": التطور"
+
+msgid ": évolution dans la ruche | BeeFlow"
+msgstr ": التطور داخل الخلية | BeeFlow"
+
+msgid "Abeille en 3D, à faire tourner"
+msgstr "نحلة ثلاثية الأبعاد يمكن تدويرها"
+
+msgid "Abeilles"
+msgstr "النحل"
+
+msgid "Abeilles aux ailes déformées"
+msgstr "نحل بأجنحة مشوّهة"
+
+msgid "Abeilles qui rampent devant la ruche"
+msgstr "نحل يزحف أمام الخلية"
+
+msgid "Acariens brun-rouge visibles"
+msgstr "عُثّ بنّي محمرّ ظاهر"
+
+msgid "Accord apiculteur / IA sur le risque"
+msgstr "توافق النحّال والذكاء الاصطناعي حول الخطر"
+
+msgid "Actif"
+msgstr "مفعّل"
+
+msgid "Actions"
+msgstr "إجراءات"
+
+msgid "Activer le son"
+msgstr "تشغيل الصوت"
+
+msgid "Activité faible à l'entrée"
+msgstr "نشاط ضعيف عند المدخل"
+
+msgid "Affichage"
+msgstr "العرض"
+
+msgid "Aigre, colle chaude ou orange pourrie"
+msgstr "حامضة، أو كالغراء الساخن، أو كالبرتقال المتعفن"
+
+msgid "Ailes froissées, abdomen court"
+msgstr "أجنحة مجعّدة وبطن قصير"
+
+msgid "Ajouter un suivi"
+msgstr "إضافة متابعة"
+
+msgid "Ajouter un suivi sanitaire"
+msgstr "إضافة متابعة صحية"
+
+msgid "Alertes"
+msgstr "التنبيهات"
+
+msgid "Alertes sanitaires"
+msgstr "التنبيهات الصحية"
+
+msgid "Alertes sanitaires | BeeFlow"
+msgstr "التنبيهات الصحية | BeeFlow"
+
+msgid "Analyse IA"
+msgstr "تحليل الذكاء الاصطناعي"
+
+msgid "Analyse en cours…"
+msgstr "جارٍ التحليل…"
+
+msgid "Analyse n°"
+msgstr "التحليل رقم "
+
+msgid "Analyser une photo"
+msgstr "تحليل صورة"
+
+msgid "Analyses IA"
+msgstr "تحليلات الذكاء الاصطناعي"
+
+msgid "Analyses IA | BeeFlow administration"
+msgstr "تحليلات الذكاء الاصطناعي | إدارة BeeFlow"
+
+msgid "Anatomie"
+msgstr "التشريح"
+
+msgid "Annuler"
+msgstr "إلغاء"
+
+msgid "Architecture"
+msgstr "البنية"
+
+msgid "Arrêter"
+msgstr "توقّف"
+
+msgid "Assistante sanitaire · hors ligne"
+msgstr "مساعدة صحية · دون اتصال"
+
+msgid "Atlas des maladies"
+msgstr "أطلس الأمراض"
+
+msgid "Atlas des maladies | BeeFlow"
+msgstr "أطلس الأمراض | BeeFlow"
+
+msgid "Atteinte"
+msgstr "المصاب"
+
+#, python-format
+msgid ""
+"Attention : %(m)s est une maladie à signaler aux services vétérinaires."
+msgstr "تنبيه: %(m)s مرض يجب الإبلاغ عنه للمصالح البيطرية."
+
+msgid "Au test de l'allumette, la larve brune forme-t-elle un fil ?"
+msgstr "في اختبار عود الثقاب، هل تُكوِّن اليرقة البنية خيطًا؟"
+
+msgid "Aucun"
+msgstr "لا يوجد"
+
+msgid "Aucun contrôle prévu cette semaine."
+msgstr "لا فحص مقرر هذا الأسبوع."
+
+msgid "Aucun indice marquant : profil habituel pour ce niveau."
+msgstr "لا مؤشر لافت: ملف معتاد لهذا المستوى."
+
+msgid ""
+"Aucun indice particulier : c'est la situation la plus fréquente pour une "
+"ruche de ce profil, à cette saison."
+msgstr ""
+"لا مؤشر خاص: هذه هي الحالة الأكثر شيوعًا لخلية بهذا الملف في هذا الموسم."
+
+msgid "Aucun suivi ne correspond à ces filtres"
+msgstr "لا توجد متابعة تطابق هذه الفلاتر"
+
+msgid "Aucun suivi pour l'instant"
+msgstr "لا متابعات حتى الآن"
+
+msgid "Aucun suivi sélectionné."
+msgstr "لم يتم اختيار أي متابعة."
+
+msgid "Aucun suivi à afficher"
+msgstr "لا متابعات للعرض"
+
+msgid "Aucun symptôme signalé."
+msgstr "لم يُبلَّغ عن أي عَرَض."
+
+msgid "Aucun traitement enregistré."
+msgstr "لم يُسجَّل أي علاج."
+
+msgid "Aucun traitement n'a été appliqué lors de ce contrôle."
+msgstr "لم يُطبَّق أي علاج خلال هذا الفحص."
+
+msgid "Aucune"
+msgstr "لا شيء"
+
+msgid "Aucune analyse IA"
+msgstr "لا توجد تحليلات ذكاء اصطناعي"
+
+msgid "Aucune maladie"
+msgstr "لا مرض"
+
+msgid "Aucune maladie détectée"
+msgstr "لم يُكتشف أي مرض"
+
+msgid "Aucune maladie enregistrée."
+msgstr "لم يُسجَّل أي مرض."
+
+msgid "Aucune maladie ne correspond à ce filtre."
+msgstr "لا مرض يطابق هذا الفلتر."
+
+msgid "Aucune observation"
+msgstr "لا ملاحظات"
+
+msgid ""
+"Aucune photo pour ce diagnostic : seuls les symptômes et le contexte de la "
+"ruche ont été utilisés."
+msgstr "لا صورة لهذا التشخيص: استُخدمت الأعراض وسياق الخلية فقط."
+
+msgid "Aucune ruche en état critique."
+msgstr "لا توجد خلية في حالة حرجة."
+
+msgid ""
+"Aucune ruche n'est encore enregistrée. Ajoutez d'abord une ruche dans la "
+"gestion des ruches."
+msgstr "لا توجد خلية مسجّلة بعد. أضف خلية أولًا من إدارة الخلايا."
+
+msgid "Aujourd'hui"
+msgstr "اليوم"
+
+msgid "Avant d'enregistrer"
+msgstr "قبل الحفظ"
+
+msgid "Avec traitement"
+msgstr "مع العلاج"
+
+msgid "Besoin d'aide ?"
+msgstr "تحتاج مساعدة؟"
+
+msgid "Bon"
+msgstr "جيد"
+
+msgid ""
+"Bonne nouvelle : aucune ruche ne demande d'attention particulière pour "
+"l'instant."
+msgstr "خبر سار: لا توجد خلية تحتاج إلى اهتمام خاص حاليًا."
+
+msgid "Butineuse"
+msgstr "بوتينوز"
+
+msgid "Butineuse, l'abeille assistante"
+msgstr "بوتينوز، النحلة المساعدة"
+
+msgid ""
+"Bzz ! Je suis Butineuse, l'abeille du suivi sanitaire. Je peux diagnostiquer"
+" une ruche en vous posant quelques questions, analyser une photo d'abeille, "
+"répondre sur les maladies ou vous dire quelles ruches surveiller."
+msgstr ""
+"بزز! أنا بوتينوز، نحلة المتابعة الصحية. أستطيع تشخيص خلية بطرح بعض الأسئلة "
+"عليك، وتحليل صورة نحلة، والإجابة عن الأمراض، وإخبارك بالخلايا التي تستحق "
+"المراقبة."
+
+msgid "C'est annulé. Que voulez-vous faire ?"
+msgstr "تم الإلغاء. ماذا تريد أن تفعل؟"
+
+msgid "C'est le seul suivi enregistré pour cette ruche."
+msgstr "هذه هي المتابعة الوحيدة المسجّلة لهذه الخلية."
+
+msgid "Cadre de ruche en 3D, qui change au fil des semaines"
+msgstr "إطار خلية ثلاثي الأبعاد يتغيّر أسبوعًا بعد أسبوع"
+
+msgid "Carte des zones décisives sur la photo"
+msgstr "خريطة المناطق الحاسمة في الصورة"
+
+msgid "Ce diagnostic a été validé dans un suivi : il sert à améliorer l'IA."
+msgstr ""
+"تم اعتماد هذا التشخيص في متابعة: وهو يساعد على تحسين الذكاء الاصطناعي."
+
+msgid "Ce que l'IA a pris en compte"
+msgstr "ما أخذه الذكاء الاصطناعي في الحسبان"
+
+#, python-format
+msgid "Ce qui a pesé pour le risque : %(l)s."
+msgstr "ما أثّر في الخطر: %(l)s."
+
+msgid "Ce qui mène à «"
+msgstr "ما يؤدي إلى «"
+
+msgid "Ce résultat est une"
+msgstr "هذه النتيجة"
+
+msgid "Ce suivi demande votre attention"
+msgstr "هذه المتابعة تحتاج إلى انتباهك"
+
+msgid "Cellules vides au milieu du couvain operculé"
+msgstr "خلايا فارغة وسط الحضنة المغلقة"
+
+msgid ""
+"Ces fiches donnent des repères généraux. Elles ne remplacent pas l'avis d'un"
+" vétérinaire, et les règles de déclaration dépendent de votre pays."
+msgstr ""
+"تقدّم هذه البطاقات معلومات عامة. وهي لا تغني عن رأي الطبيب البيطري، وقواعد "
+"التصريح تختلف حسب بلدك."
+
+msgid ""
+"Cette action est définitive : les diagnostics et traitements listés ci-"
+"dessous seront effacés."
+msgstr "هذا الإجراء نهائي: سيتم حذف التشخيصات والعلاجات المذكورة أدناه."
+
+msgid "Choisir ou prendre une photo"
+msgstr "اختر صورة أو التقطها"
+
+msgid "Choisir une ruche"
+msgstr "اختر خلية"
+
+msgid "Choisissez d'abord la date du suivi."
+msgstr "اختر تاريخ المتابعة أولًا."
+
+msgid "Choisissez un risque moyen ou élevé."
+msgstr "اختر خطرًا متوسطًا أو مرتفعًا."
+
+msgid "Colonie"
+msgstr "الطائفة"
+
+msgid "Coléoptères ou larves dans les cadres"
+msgstr "خنافس أو يرقات في الإطارات"
+
+msgid "Comment ça marche"
+msgstr "كيف يعمل"
+
+msgid "Contrôle de la ruche"
+msgstr "فحص الخلية"
+
+msgid "Contrôle en retard"
+msgstr "فحص متأخر"
+
+msgid "Contrôle sanitaire en retard"
+msgstr "فحص صحي متأخر"
+
+msgid "Contrôle sanitaire à venir"
+msgstr "فحص صحي قادم"
+
+msgid "Contrôles dans les 7 jours"
+msgstr "فحوص خلال 7 أيام"
+
+msgid "Contrôles en retard"
+msgstr "فحوص متأخرة"
+
+msgid "Contrôles prévus dans les 7 prochains jours"
+msgstr "الفحوص المقررة خلال الأيام السبعة القادمة"
+
+msgid "Contrôles, maladies et traitements de vos ruches."
+msgstr "فحوص خلاياك وأمراضها وعلاجاتها."
+
+msgid "Corrigez la règle en rouge avant d'enregistrer."
+msgstr "صحّح القاعدة الملوّنة بالأحمر قبل الحفظ."
+
+msgid "Couper le son"
+msgstr "كتم الصوت"
+
+msgid "Courbe du nombre d'abeilles avec et sans traitement"
+msgstr "منحنى عدد النحل مع العلاج وبدونه"
+
+msgid "Couvain atteint"
+msgstr "حضنة مصابة"
+
+msgid "Couvain en mosaïque"
+msgstr "حضنة متقطّعة (فسيفسائية)"
+
+msgid "Critique"
+msgstr "حرجة"
+
+msgid "Critiques"
+msgstr "حرجة"
+
+msgid "Critiques ou risque élevé ("
+msgstr "حرجة أو عالية الخطر ("
+
+msgid "Critiques ou à risque élevé"
+msgstr "حرجة أو عالية الخطر"
+
+msgid "Créer le suivi"
+msgstr "إنشاء المتابعة"
+
+msgid "Créer le suivi avec ce diagnostic"
+msgstr "إنشاء المتابعة بهذا التشخيص"
+
+msgid "D'accord, on va diagnostiquer une ruche ensemble. Laquelle ?"
+msgstr "حسنًا، لنشخّص خلية معًا. أيّها؟"
+
+msgid "Dans"
+msgstr "خلال"
+
+msgid "Dans l'autre sens :"
+msgstr "في الاتجاه المعاكس:"
+
+msgid "Dans les cellules ouvertes, larves mal enroulées"
+msgstr "في الخلايا المفتوحة، يرقات غير ملتفّة جيدًا"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date de l'analyse"
+msgstr "تاريخ التحليل"
+
+msgid "Date du prochain contrôle"
+msgstr "تاريخ الفحص القادم"
+
+msgid "Date du suivi"
+msgstr "تاريخ المتابعة"
+
+msgid "Date du traitement"
+msgstr "تاريخ العلاج"
+
+msgid "Derniers diagnostics"
+msgstr "آخر التشخيصات"
+
+msgid "Dernière page"
+msgstr "الصفحة الأخيرة"
+
+msgid "Des abeilles rampent-elles devant la ruche sans pouvoir voler ?"
+msgstr "هل يزحف النحل أمام الخلية دون أن يستطيع الطيران؟"
+
+msgid "Des frelons chassent-ils devant l'entrée ?"
+msgstr "هل تصطاد الدبابير أمام المدخل؟"
+
+msgid "Des opercules sont-ils affaissés, foncés ou percés ?"
+msgstr "هل بعض الأغطية الشمعية منخسفة أو داكنة أو مثقوبة؟"
+
+msgid "Diagnostic"
+msgstr "التشخيص"
+
+msgid "Diagnostic IA"
+msgstr "التشخيص بالذكاء الاصطناعي"
+
+msgid "Diagnostic IA d'origine"
+msgstr "التشخيص الأصلي بالذكاء الاصطناعي"
+
+msgid "Diagnostic IA d'une ruche"
+msgstr "تشخيص خلية بالذكاء الاصطناعي"
+
+msgid "Diagnostic IA de cette ruche"
+msgstr "تشخيص هذه الخلية بالذكاء الاصطناعي"
+
+msgid "Diagnostic IA de la ruche"
+msgstr "تشخيص الخلية بالذكاء الاصطناعي"
+
+msgid "Diagnostic IA n°"
+msgstr "التشخيص رقم "
+
+msgid "Diagnostic IA | BeeFlow"
+msgstr "التشخيص بالذكاء الاصطناعي | BeeFlow"
+
+#, python-format
+msgid "Diagnostic guidé de %(r)s"
+msgstr "تشخيص موجَّه لـ %(r)s"
+
+msgid "Diagnostics IA"
+msgstr "تشخيصات الذكاء الاصطناعي"
+
+msgid "Diagnostics précédents"
+msgstr "التشخيصات السابقة"
+
+#, python-format
+msgid "Diagnostiquer %(r)s"
+msgstr "تشخيص %(r)s"
+
+msgid "Diagnostiquer une ruche"
+msgstr "تشخيص خلية"
+
+msgid "Données"
+msgstr "البيانات"
+
+msgid "Dont critiques"
+msgstr "منها حرجة"
+
+msgid "Dose"
+msgstr "الجرعة"
+
+msgid "Décision de l'apiculteur"
+msgstr "قرار النحّال"
+
+msgid "Déjà détectées dans vos suivis"
+msgstr "سبق اكتشافها في متابعاتك"
+
+msgid "Détectée"
+msgstr "اكتُشف"
+
+msgid "Effacer les filtres"
+msgstr "مسح الفلاتر"
+
+msgid "Effacez les filtres ou ajoutez un premier suivi sanitaire."
+msgstr "امسح الفلاتر أو أضف أول متابعة صحية."
+
+msgid "En retard de"
+msgstr "متأخر بـ"
+
+msgid ""
+"En rouge : zones qui ont le plus influencé la détection (méthode par "
+"occlusion)."
+msgstr "بالأحمر: المناطق الأكثر تأثيرًا في الكشف (طريقة الحجب)."
+
+msgid "Enregistrer"
+msgstr "حفظ"
+
+msgid "Enregistrer et en ajouter un autre"
+msgstr "حفظ وإضافة أخرى"
+
+msgid "Enregistrer le suivi"
+msgstr "حفظ المتابعة"
+
+msgid "Enregistrer les modifications"
+msgstr "حفظ التعديلات"
+
+msgid "Enregistrer un nouveau contrôle"
+msgstr "تسجيل فحص جديد"
+
+msgid ""
+"Enregistrez votre première visite sanitaire pour commencer l'historique de "
+"vos ruches."
+msgstr "سجّل أول زيارة صحية لتبدأ سجل خلاياك."
+
+msgid "Entraînement"
+msgstr "التدريب"
+
+msgid "Entraîner"
+msgstr "درِّب"
+
+msgid "Envoyer"
+msgstr "إرسال"
+
+msgid "Envoyer une photo d'abeille"
+msgstr "إرسال صورة نحلة"
+
+msgid "Envoyez une photo avec le bouton photo, ou passez cette étape."
+msgstr "أرسل صورة بزر الصورة، أو تخطَّ هذه الخطوة."
+
+msgid ""
+"Envoyez une photo rapprochée et nette d'une seule abeille avec le bouton "
+"photo : je vous dirai si du varroa est visible."
+msgstr ""
+"أرسل صورة قريبة وواضحة لنحلة واحدة بزر الصورة: سأخبرك إن كان الفاروا ظاهرًا."
+
+msgid "Ex : 5 ml / cadre"
+msgstr "مثال: 5 مل / إطار"
+
+msgid "Ex : Acide oxalique"
+msgstr "مثال: حمض الأكساليك"
+
+msgid "Ex : Varroase, Loque américaine..."
+msgstr "مثال: الفاروا، تعفن الحضنة الأمريكي..."
+
+msgid "Ex : abeilles traînantes, ailes déformées..."
+msgstr "مثال: نحل زاحف، أجنحة مشوّهة..."
+
+#, python-format
+msgid "Explorer %(v1)s en 3D"
+msgstr "استكشف %(v1)s بالأبعاد الثلاثة"
+
+msgid "Explorer en 3D"
+msgstr "استكشاف ثلاثي الأبعاد"
+
+msgid "Exporter en CSV"
+msgstr "تصدير بصيغة CSV"
+
+msgid "Exécutez"
+msgstr "نفّذ"
+
+msgid "Faible"
+msgstr "منخفض"
+
+msgid "Faire battre les ailes"
+msgstr "تحريك الأجنحة"
+
+msgid "Faire voler"
+msgstr "اجعلها تطير"
+
+msgid "Fermer"
+msgstr "إغلاق"
+
+msgid "Fiche"
+msgstr "البطاقة"
+
+msgid "Fiche :"
+msgstr "بطاقة:"
+
+#, python-format
+msgid "Fiche : %(m)s"
+msgstr "بطاقة: %(m)s"
+
+#, python-format
+msgid "Fiche complète : %(m)s"
+msgstr "البطاقة الكاملة: %(m)s"
+
+msgid "Fiche de l'atlas"
+msgstr "بطاقة الأطلس"
+
+msgid "Fil d'Ariane"
+msgstr "مسار التنقل"
+
+msgid "Filtrer"
+msgstr "تصفية"
+
+msgid "Filtrer les maladies"
+msgstr "تصفية الأمراض"
+
+msgid "Filtrer par risque prédit"
+msgstr "تصفية حسب الخطر المتوقع"
+
+msgid "Frelons devant l'entrée"
+msgstr "دبابير أمام المدخل"
+
+msgid "Frise des semaines"
+msgstr "شريط الأسابيع"
+
+msgid "Garder le suivi"
+msgstr "الإبقاء على المتابعة"
+
+msgid "Gestion des suivis"
+msgstr "إدارة المتابعات"
+
+msgid "Glisser pour tourner, molette ou pincement pour zoomer"
+msgstr "اسحب للتدوير، واستخدم العجلة أو القرص للتكبير"
+
+#, python-format
+msgid "Gravité %(g)s/5."
+msgstr "الخطورة %(g)s/5."
+
+#, python-format
+msgid "Gravité %(v1)s sur 5"
+msgstr "الخطورة %(v1)s من 5"
+
+msgid "Gravité faible"
+msgstr "خطورة منخفضة"
+
+msgid "Gravité moyenne"
+msgstr "خطورة متوسطة"
+
+msgid "Gravité très faible"
+msgstr "خطورة منخفضة جدًا"
+
+msgid "Gravité très élevée"
+msgstr "خطورة مرتفعة جدًا"
+
+msgid "Gravité élevée"
+msgstr "خطورة مرتفعة"
+
+msgid "Historique de la ruche"
+msgstr "سجل الخلية"
+
+msgid "Humidité de la zone"
+msgstr "رطوبة المنطقة"
+
+#, python-format
+msgid "Il manque %(x)s."
+msgstr "ينقص %(x)s."
+
+msgid "Incapables de voler, traînantes"
+msgstr "عاجزة عن الطيران، زاحفة"
+
+msgid "Indicateurs"
+msgstr "المؤشرات"
+
+msgid "Indicateurs IA"
+msgstr "مؤشرات الذكاء الاصطناعي"
+
+msgid "Indiquez la date du traitement."
+msgstr "أدخل تاريخ العلاج."
+
+msgid "Indiquez la dose du traitement."
+msgstr "أدخل جرعة العلاج."
+
+msgid "Jamais détectée"
+msgstr "لم يُكتشف قط"
+
+msgid ""
+"Je connais les 8 maladies de l'atlas. Laquelle vous intéresse ? Vous pouvez "
+"aussi écrire votre question, par exemple « comment traiter la nosémose ? »."
+msgstr ""
+"أعرف أمراض الأطلس الثمانية. أيّها يهمّك؟ يمكنك أيضًا كتابة سؤالك، مثلًا «كيف"
+" أعالج النوزيما؟»."
+
+msgid "Je n'ai pas bien compris. Je sais faire ces quatre choses :"
+msgstr "لم أفهم جيدًا. أستطيع القيام بهذه الأمور الأربعة:"
+
+msgid "Je n'ai pas trouvé cette ruche."
+msgstr "لم أجد هذه الخلية."
+
+msgid "Je ne sais pas"
+msgstr "لا أعرف"
+
+msgid ""
+"Je vais vous poser quelques questions. À chaque fois, je choisis celle qui "
+"m'apprend le plus."
+msgstr "سأطرح عليك بعض الأسئلة. في كل مرة أختار السؤال الذي يفيدني أكثر."
+
+msgid "L'activité à l'entrée est-elle faible pour la saison ?"
+msgstr "هل النشاط عند المدخل ضعيف بالنسبة للموسم؟"
+
+#, python-format
+msgid "L'analyse IA n°%(n)s a été supprimée."
+msgstr "تم حذف تحليل الذكاء الاصطناعي رقم %(n)s."
+
+msgid ""
+"La 3D n'est pas disponible sur cet appareil. La frise, les chiffres et la "
+"courbe restent utilisables."
+msgstr ""
+"العرض ثلاثي الأبعاد غير متاح على هذا الجهاز. يبقى الشريط والأرقام والمنحنى "
+"قابلة للاستخدام."
+
+msgid ""
+"La 3D n'est pas disponible sur cet appareil. Voici l'illustration de la "
+"maladie."
+msgstr ""
+"العرض ثلاثي الأبعاد غير متاح على هذا الجهاز. إليك رسمًا توضيحيًا للمرض."
+
+msgid "La date choisie est dans le futur."
+msgstr "التاريخ المختار في المستقبل."
+
+msgid "La date du suivi ne peut pas être dans le futur."
+msgstr "لا يمكن أن يكون تاريخ المتابعة في المستقبل."
+
+msgid ""
+"La date du traitement doit être postérieure ou égale à la date du suivi."
+msgstr "يجب أن يكون تاريخ العلاج مساويًا لتاريخ المتابعة أو بعده."
+
+msgid "La larve brune forme un fil quand on retire l'allumette"
+msgstr "تُكوِّن اليرقة البنية خيطًا عند سحب عود الثقاب"
+
+msgid "La photo dépasse 8 Mo."
+msgstr "الصورة تتجاوز 8 ميغابايت."
+
+msgid "La plus fréquente dans vos ruches"
+msgstr "الأكثر شيوعًا في خلاياك"
+
+msgid "La population a-t-elle baissé depuis le dernier contrôle ?"
+msgstr "هل انخفض عدد النحل منذ آخر فحص؟"
+
+msgid ""
+"La reine, la taille de la colonie, la zone (météo) et l'historique sanitaire"
+" de la ruche sont pris en compte automatiquement."
+msgstr ""
+"تؤخذ الملكة وحجم الطائفة والمنطقة (الطقس) والسجل الصحي للخلية في الحسبان "
+"تلقائيًا."
+
+msgid "Lancer l'évolution"
+msgstr "تشغيل التطور"
+
+msgid "Lancer le diagnostic"
+msgstr "بدء التشخيص"
+
+msgid "Larves filantes (test de l'allumette)"
+msgstr "يرقات لزجة خيطية (اختبار عود الثقاب)"
+
+msgid "Larves jaunâtres et tordues"
+msgstr "يرقات مصفرّة وملتوية"
+
+msgid "Larves momifiées (blanches/grises)"
+msgstr "يرقات محنّطة (بيضاء/رمادية)"
+
+#, python-format
+msgid "Le contrôle doit être après le %(d)s."
+msgstr "يجب أن يكون الفحص بعد %(d)s."
+
+msgid "Le contrôle prévu le"
+msgstr "الفحص المقرر بتاريخ"
+
+msgid ""
+"Le couvain est-il en mosaïque (cellules vides au milieu du couvain operculé)"
+" ?"
+msgstr "هل الحضنة متقطّعة (خلايا فارغة وسط الحضنة المغلقة)؟"
+
+msgid "Le fichier n'a pas pu être lu comme une image."
+msgstr "تعذّرت قراءة الملف كصورة."
+
+msgid "Le formulaire contient des erreurs."
+msgstr "يحتوي النموذج على أخطاء."
+
+msgid "Le formulaire contient des erreurs. Veuillez les corriger."
+msgstr "يحتوي النموذج على أخطاء. يُرجى تصحيحها."
+
+msgid ""
+"Le formulaire est pré-rempli : vous pouvez tout corriger avant "
+"d'enregistrer."
+msgstr "النموذج مملوء مسبقًا: يمكنك تصحيح كل شيء قبل الحفظ."
+
+msgid "Le miel coule-t-il ou fermente-t-il (mousseux, odeur d'orange) ?"
+msgstr "هل يسيل العسل أو يتخمّر (رغوي، برائحة البرتقال)؟"
+
+msgid ""
+"Le modèle de diagnostic n'est pas installé (SuiviSanitaireApp/ia/modeles/)."
+msgstr "نموذج التشخيص غير مثبّت (SuiviSanitaireApp/ia/modeles/)."
+
+msgid "Le modèle de diagnostic n'est pas installé."
+msgstr "نموذج التشخيص غير مثبّت."
+
+msgid ""
+"Le modèle photo n'est pas encore installé (voir "
+"notebooks/1_varroa_photo.ipynb)."
+msgstr "نموذج الصور غير مثبّت بعد (انظر notebooks/1_varroa_photo.ipynb)."
+
+msgid ""
+"Le modèle photo n'est pas encore installé : je ne peux pas analyser la "
+"photo."
+msgstr "نموذج الصور غير مثبّت بعد: لا أستطيع تحليل الصورة."
+
+msgid "Le prochain contrôle doit être après la date du suivi."
+msgstr "يجب أن يكون الفحص القادم بعد تاريخ المتابعة."
+
+msgid "Le prochain contrôle se place après la date du suivi."
+msgstr "يأتي الفحص القادم بعد تاريخ المتابعة."
+
+#, python-format
+msgid "Le suivi #%(n)s a été ajouté avec succès."
+msgstr "تمت إضافة المتابعة رقم %(n)s بنجاح."
+
+#, python-format
+msgid "Le suivi #%(n)s a été modifié avec succès."
+msgstr "تم تعديل المتابعة رقم %(n)s بنجاح."
+
+#, python-format
+msgid "Le suivi #%(n)s a été supprimé."
+msgstr "تم حذف المتابعة رقم %(n)s."
+
+msgid "Le suivi de la ruche"
+msgstr "متابعة الخلية"
+
+msgid "Le traitement est daté avant le suivi."
+msgstr "تاريخ العلاج سابق لتاريخ المتابعة."
+
+msgid "Les 3 hypothèses les plus probables"
+msgstr "الفرضيات الثلاث الأرجح"
+
+msgid "Les champs marqués"
+msgstr "الحقول المعلَّمة بـ"
+
+msgid ""
+"Les diagnostics lancés par les apiculteurs depuis le front office "
+"apparaîtront ici."
+msgstr "ستظهر هنا التشخيصات التي يطلقها النحّالون من الواجهة الأمامية."
+
+msgid "Les graphiques apparaîtront dès le premier suivi enregistré."
+msgstr "ستظهر الرسوم البيانية بمجرد حفظ أول متابعة."
+
+msgid ""
+"Les principales menaces pour vos colonies, de la plus grave à la moins "
+"grave. Retournez une carte pour lire sa fiche."
+msgstr ""
+"أهم التهديدات لطوائفك، من الأخطر إلى الأقل خطورة. اقلب البطاقة لقراءة "
+"تفاصيلها."
+
+msgid "Les réserves de miel et de pollen sont-elles faibles ?"
+msgstr "هل مخزون العسل وحبوب اللقاح منخفض؟"
+
+msgid "Les signes"
+msgstr "العلامات"
+
+#, python-format
+msgid "Les signes de %(m)s :"
+msgstr "علامات %(m)s:"
+
+msgid "Les étapes"
+msgstr "المراحل"
+
+msgid "Ligne marquée : suivi en alerte"
+msgstr "سطر معلَّم: متابعة في حالة تنبيه"
+
+msgid "Lire la fiche"
+msgstr "اقرأ البطاقة"
+
+#, python-format
+msgid "Lire la fiche %(v1)s"
+msgstr "اقرأ بطاقة %(v1)s"
+
+msgid "Légende des cellules"
+msgstr "مفتاح الخلايا"
+
+msgid "Maladie"
+msgstr "المرض"
+
+msgid "Maladie (9 classes)"
+msgstr "المرض (9 فئات)"
+
+msgid "Maladie + risque"
+msgstr "المرض + الخطر"
+
+msgid "Maladie détectée"
+msgstr "المرض المكتشف"
+
+msgid "Maladie la plus fréquente dans vos suivis"
+msgstr "المرض الأكثر شيوعًا في متابعاتك"
+
+msgid "Maladie la plus probable"
+msgstr "المرض الأرجح"
+
+msgid "Maladie probable"
+msgstr "المرض المحتمل"
+
+msgid "Maladie proposée"
+msgstr "المرض المقترح"
+
+msgid "Maladie à signaler aux services vétérinaires dès le moindre doute."
+msgstr "مرض يجب الإبلاغ عنه للمصالح البيطرية عند أدنى شك."
+
+msgid "Maladie à signaler aux services vétérinaires."
+msgstr "مرض يجب الإبلاغ عنه للمصالح البيطرية."
+
+msgid "Maladies et menaces répertoriées"
+msgstr "الأمراض والتهديدات المدرجة"
+
+msgid "Maladies les plus fréquentes"
+msgstr "الأمراض الأكثر شيوعًا"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Mes suivis ("
+msgstr "متابعاتي ("
+
+msgid "Mesures d'environnement disponibles"
+msgstr "قياسات بيئية متاحة"
+
+msgid "Miel mousseux, odeur d'orange pourrie"
+msgstr "عسل رغوي برائحة البرتقال المتعفن"
+
+msgid "Miel qui coule ou fermente"
+msgstr "عسل يسيل أو يتخمّر"
+
+msgid "Modifier"
+msgstr "تعديل"
+
+#, python-format
+msgid "Modifier le suivi #%(n)s"
+msgstr "تعديل المتابعة رقم %(n)s"
+
+#, python-format
+msgid "Modifier le suivi %(v1)s"
+msgstr "تعديل المتابعة %(v1)s"
+
+msgid ""
+"Modifiez la recherche ou effacez les filtres pour revoir tous les suivis."
+msgstr "عدّل البحث أو امسح الفلاتر لعرض كل المتابعات."
+
+msgid "Modèle 1 — photo → varroa"
+msgstr "النموذج 1 — صورة ← فاروا"
+
+msgid "Modèle 2 — maladie et risque"
+msgstr "النموذج 2 — المرض والخطر"
+
+msgid "Modèle de diagnostic entraîné le"
+msgstr "نموذج التشخيص دُرِّب بتاريخ"
+
+msgid "Modèle photo :"
+msgstr "نموذج الصور:"
+
+msgid "Modèle photo non installé"
+msgstr "نموذج الصور غير مثبّت"
+
+msgid "Modèle photo pas encore installé :"
+msgstr "نموذج الصور غير مثبّت بعد:"
+
+msgid ""
+"Modèle simplifié à but pédagogique : les proportions sont arrangées pour "
+"bien voir chaque partie."
+msgstr "نموذج مبسّط لأغراض تعليمية: عُدّلت النسب لتظهر كل الأجزاء بوضوح."
+
+msgid "Modèles"
+msgstr "النماذج"
+
+msgid "Moins de cadres couverts qu'au contrôle précédent"
+msgstr "إطارات مغطاة أقل من الفحص السابق"
+
+msgid "Mois"
+msgstr "الشهر"
+
+msgid "Mon espace"
+msgstr "مساحتي"
+
+msgid "Moyen"
+msgstr "متوسط"
+
+msgid "Météo de la zone"
+msgstr "طقس المنطقة"
+
+msgid "Niveau de risque"
+msgstr "مستوى الخطر"
+
+msgid "Nombre d'abeilles, semaine par semaine"
+msgstr "عدد النحل أسبوعًا بأسبوع"
+
+msgid "Nombre de suivis par niveau de risque"
+msgstr "عدد المتابعات حسب مستوى الخطر"
+
+msgid "Nombre de suivis par ruche"
+msgstr "عدد المتابعات لكل خلية"
+
+msgid "Nombre de suivis par état de santé"
+msgstr "عدد المتابعات حسب الحالة الصحية"
+
+msgid "Non"
+msgstr "لا"
+
+msgid "Non installé"
+msgstr "غير مثبّت"
+
+msgid "Non prévu"
+msgstr "غير مقرر"
+
+msgid "Non renseignés"
+msgstr "غير محدَّدة"
+
+msgid "Non validé"
+msgstr "غير معتمد"
+
+msgid "Nouveau diagnostic"
+msgstr "تشخيص جديد"
+
+msgid "Nouveau suivi"
+msgstr "متابعة جديدة"
+
+#, python-format
+msgid "Nouveau suivi pour %(r)s"
+msgstr "متابعة جديدة لـ %(r)s"
+
+msgid "Nouvelle conversation"
+msgstr "محادثة جديدة"
+
+msgid "Observation"
+msgstr "الملاحظة"
+
+msgid "Odeur anormale dans la ruche"
+msgstr "رائحة غير طبيعية في الخلية"
+
+msgid "Opercules affaissés ou percés"
+msgstr "أغطية شمعية منخسفة أو مثقوبة"
+
+msgid "Opercules foncés, creusés, gras"
+msgstr "أغطية داكنة ومجوّفة ودهنية"
+
+msgid "Oui"
+msgstr "نعم"
+
+msgid "Oups, je n'ai pas pu répondre. Réessayez dans un instant."
+msgstr "عذرًا، لم أستطع الرد. حاول مجددًا بعد لحظة."
+
+msgid "Ouvrir"
+msgstr "فتح"
+
+msgid "Ouvrir Butineuse, l'abeille assistante"
+msgstr "افتح بوتينوز، النحلة المساعدة"
+
+msgid "Ouvrir dans l'atlas"
+msgstr "فتح في الأطلس"
+
+msgid "Page précédente"
+msgstr "الصفحة السابقة"
+
+msgid "Page suivante"
+msgstr "الصفحة التالية"
+
+msgid "Pagination"
+msgstr "ترقيم الصفحات"
+
+msgid "Parties de l'abeille"
+msgstr "أجزاء النحلة"
+
+msgid "Pas de photo"
+msgstr "لا صورة"
+
+msgid "Pas de varroa visible sur l'abeille."
+msgstr "لا يظهر فاروا على النحلة."
+
+msgid "Pas encore de statistiques"
+msgstr "لا إحصائيات بعد"
+
+msgid "Passer en mode clair"
+msgstr "التبديل إلى الوضع الفاتح"
+
+msgid "Passer en mode sombre"
+msgstr "التبديل إلى الوضع الداكن"
+
+msgid "Passer la photo"
+msgstr "تخطّي الصورة"
+
+msgid "Petites momies dures comme de la craie"
+msgstr "مومياوات صغيرة صلبة كالطباشير"
+
+msgid "Petits insectes noirs, galeries dans les rayons"
+msgstr "حشرات سوداء صغيرة وأنفاق في الأقراص"
+
+msgid "Peu d'entrées et sorties pour la saison"
+msgstr "دخول وخروج قليل بالنسبة للموسم"
+
+msgid "Peu de cellules de réserve"
+msgstr "خلايا تخزين قليلة"
+
+msgid "Photo"
+msgstr "الصورة"
+
+msgid "Photo analysée"
+msgstr "الصورة المحلَّلة"
+
+#, python-format
+msgid "Photo analysée par l'IA : varroa %(p)s"
+msgstr "صورة حلّلها الذكاء الاصطناعي: فاروا %(p)s"
+
+msgid "Photo d'abeille"
+msgstr "صورة نحلة"
+
+msgid "Photo d'une abeille"
+msgstr "صورة لنحلة"
+
+msgid "Photo de l'abeille"
+msgstr "صورة النحلة"
+
+msgid "Photo envoyée"
+msgstr "تم إرسال الصورة"
+
+msgid "Photo inexploitable"
+msgstr "صورة غير صالحة"
+
+msgid ""
+"Photo rapprochée et nette d'une seule abeille (JPG ou PNG, 8 Mo maximum)."
+msgstr "صورة قريبة وواضحة لنحلة واحدة (JPG أو PNG، 8 ميغابايت كحد أقصى)."
+
+msgid "Photo → varroa"
+msgstr "صورة ← فاروا"
+
+msgid "Photos analysées"
+msgstr "الصور المحلَّلة"
+
+msgid "Population en baisse"
+msgstr "تراجع عدد النحل"
+
+#, python-format
+msgid "Pour l'instant, je pense à : %(m)s (%(p)s)."
+msgstr "حتى الآن أفكّر في: %(m)s (%(p)s)."
+
+#, python-format
+msgid "Pour prévenir %(m)s :"
+msgstr "للوقاية من %(m)s:"
+
+msgid ""
+"Pour un diagnostic complet de la ruche (photo + symptômes), choisissez « "
+"Diagnostiquer une ruche »."
+msgstr "لتشخيص كامل للخلية (صورة + أعراض)، اختر «تشخيص خلية»."
+
+msgid "Pourquoi cette hypothèse ?"
+msgstr "لماذا هذه الفرضية؟"
+
+#, python-format
+msgid "Premier geste conseillé : %(g)s."
+msgstr "الإجراء الأول الموصى به: %(g)s."
+
+msgid "Première page"
+msgstr "الصفحة الأولى"
+
+msgid "Probabilité de varroa"
+msgstr "احتمال الفاروا"
+
+msgid "Probabilité de varroa sur l'abeille"
+msgstr "احتمال وجود الفاروا على النحلة"
+
+#, python-format
+msgid "Probabilité de varroa sur l'abeille : **%(p)s**. %(m)s"
+msgstr "احتمال وجود الفاروا على النحلة: **%(p)s**. %(m)s"
+
+msgid "Probabilité estimée :"
+msgstr "الاحتمال المقدَّر:"
+
+msgid "Prochain contrôle"
+msgstr "الفحص القادم"
+
+msgid "Produit"
+msgstr "المنتج"
+
+msgid "Pré-rempli par le diagnostic IA n°"
+msgstr "مملوء مسبقًا من التشخيص رقم "
+
+msgid "Préparation de l'abeille…"
+msgstr "جارٍ تجهيز النحلة…"
+
+msgid "Préparation du cadre…"
+msgstr "جارٍ تجهيز الإطار…"
+
+msgid "Présence de la reine"
+msgstr "وجود الملكة"
+
+msgid "Prévention"
+msgstr "الوقاية"
+
+msgid "Que faire"
+msgstr "ماذا تفعل"
+
+msgid "Que faire ?"
+msgstr "ماذا تفعل؟"
+
+#, python-format
+msgid "Que faire contre %(m)s :"
+msgstr "ماذا تفعل ضد %(m)s:"
+
+#, python-format
+msgid "Question %(n)s : %(q)s"
+msgstr "السؤال %(n)s: %(q)s"
+
+msgid "Recentrer"
+msgstr "إعادة التوسيط"
+
+msgid "Recentrer la vue"
+msgstr "إعادة توسيط العرض"
+
+msgid "Rechercher"
+msgstr "بحث"
+
+msgid "Rechercher une maladie, un traitement, une ruche…"
+msgstr "ابحث عن مرض أو علاج أو خلية…"
+
+msgid "Reine"
+msgstr "الملكة"
+
+msgid "Remarques de l'apiculteur"
+msgstr "ملاحظات النحّال"
+
+msgid "Remarques libres (non utilisées par l'IA, reprises dans le suivi)"
+msgstr "ملاحظات حرّة (لا يستخدمها الذكاء الاصطناعي، تُنقل إلى المتابعة)"
+
+msgid "Retourner la carte"
+msgstr "اقلب البطاقة"
+
+msgid "Revoir le diagnostic"
+msgstr "مراجعة التشخيص"
+
+msgid "Risque"
+msgstr "الخطر"
+
+msgid "Risque (3 classes)"
+msgstr "الخطر (3 فئات)"
+
+msgid "Risque proposé"
+msgstr "الخطر المقترح"
+
+msgid "Risque prédit"
+msgstr "الخطر المتوقَّع"
+
+msgid "Rotation automatique"
+msgstr "دوران تلقائي"
+
+msgid "Ruche"
+msgstr "الخلية"
+
+#, python-format
+msgid ""
+"Ruche %(r)s, c'est noté. Avez-vous une photo rapprochée d'une abeille de "
+"cette ruche ? Envoyez-la avec le bouton photo, ou passez cette étape."
+msgstr ""
+"الخلية %(r)s، تمّ. هل لديك صورة قريبة لنحلة من هذه الخلية؟ أرسلها بزر "
+"الصورة، أو تخطَّ هذه الخطوة."
+
+msgid "Ruche et date"
+msgstr "الخلية والتاريخ"
+
+msgid "Ruche revisitée depuis : un suivi plus récent existe"
+msgstr "أُعيدت زيارة الخلية: توجد متابعة أحدث"
+
+msgid "Ruches en état critique ou à risque élevé"
+msgstr "خلايا في حالة حرجة أو عالية الخطر"
+
+msgid "Ruches suivies"
+msgstr "الخلايا المتابَعة"
+
+msgid "Ruches à surveiller"
+msgstr "خلايا تحتاج المراقبة"
+
+msgid "Ré-entraîner avec les suivis validés :"
+msgstr "إعادة التدريب بالمتابعات المعتمدة:"
+
+msgid "Répartition par niveau de risque"
+msgstr "التوزيع حسب مستوى الخطر"
+
+msgid "Répartition par état de santé"
+msgstr "التوزيع حسب الحالة الصحية"
+
+msgid "Répondez par Oui, Non ou Je ne sais pas (ou « annuler » pour arrêter)."
+msgstr "أجب بنعم أو لا أو لا أعرف (أو «إلغاء» للتوقف)."
+
+msgid "Réserves de miel/pollen faibles"
+msgstr "مخزون عسل/حبوب لقاح منخفض"
+
+msgid "Résultat de la photo"
+msgstr "نتيجة الصورة"
+
+msgid "Résultat incertain"
+msgstr "نتيجة غير مؤكدة"
+
+msgid ""
+"Résultat incertain : reprenez une photo plus nette et rapprochée d'une seule"
+" abeille."
+msgstr "نتيجة غير مؤكدة: التقط صورة أوضح وأقرب لنحلة واحدة."
+
+msgid "Résultat n°"
+msgstr "النتيجة رقم "
+
+msgid "Résumé"
+msgstr "الملخص"
+
+msgid "Saine"
+msgstr "سليمة"
+
+msgid "Saison"
+msgstr "الموسم"
+
+msgid "Sans traitement"
+msgstr "دون علاج"
+
+msgid "Scénario"
+msgstr "السيناريو"
+
+msgid "Sections du suivi sanitaire"
+msgstr "أقسام المتابعة الصحية"
+
+msgid "Semaine"
+msgstr "الأسبوع"
+
+msgid "Semaine 0"
+msgstr "الأسبوع 0"
+
+msgid "Semaine affichée"
+msgstr "الأسبوع المعروض"
+
+msgid "Sentez-vous une odeur anormale (aigre, colle chaude, orange pourrie) ?"
+msgstr "هل تشمّ رائحة غير طبيعية (حامضة، غراء ساخن، برتقال متعفن)؟"
+
+msgid "Seulement celles détectées chez moi"
+msgstr "فقط المكتشفة لديّ"
+
+msgid ""
+"Simulation simplifiée à but pédagogique : le déroulé et les ordres de "
+"grandeur sont réalistes, les chiffres exacts varient d'une colonie à "
+"l'autre."
+msgstr ""
+"محاكاة مبسّطة لأغراض تعليمية: المسار والأحجام التقريبية واقعية، والأرقام "
+"الدقيقة تختلف من طائفة إلى أخرى."
+
+msgid "Situation au"
+msgstr "الوضع بتاريخ"
+
+msgid "Statistiques"
+msgstr "الإحصائيات"
+
+msgid "Statistiques sanitaires"
+msgstr "الإحصائيات الصحية"
+
+msgid "Statistiques sanitaires | BeeFlow administration"
+msgstr "الإحصائيات الصحية | إدارة BeeFlow"
+
+msgid ""
+"Suivez un cadre de couvain semaine après semaine, et comparez ce qui arrive "
+"si l'on traite ou si l'on ne fait rien."
+msgstr ""
+"تابع إطار حضنة أسبوعًا بعد أسبوع، وقارن ما يحدث عند العلاج أو عدم فعل شيء."
+
+#, python-format
+msgid "Suivi #%(n)s ajouté."
+msgstr "أُضيفت المتابعة رقم %(n)s."
+
+#, python-format
+msgid "Suivi #%(n)s modifié."
+msgstr "عُدّلت المتابعة رقم %(n)s."
+
+#, python-format
+msgid "Suivi #%(n)s supprimé."
+msgstr "حُذفت المتابعة رقم %(n)s."
+
+msgid "Suivi créé à partir de l'analyse"
+msgstr "متابعة أُنشئت من التحليل"
+
+msgid "Suivi du"
+msgstr "متابعة بتاريخ"
+
+msgid "Suivi n°"
+msgstr "المتابعة رقم "
+
+msgid "Suivi sanitaire"
+msgstr "المتابعة الصحية"
+
+msgid "Suivi sanitaire | BeeFlow"
+msgstr "المتابعة الصحية | BeeFlow"
+
+msgid "Suivi sanitaire | BeeFlow administration"
+msgstr "المتابعة الصحية | إدارة BeeFlow"
+
+msgid "Suivis"
+msgstr "المتابعات"
+
+msgid "Suivis avec traitement"
+msgstr "متابعات مع علاج"
+
+msgid "Suivis critiques (90 j)"
+msgstr "متابعات حرجة (90 يومًا)"
+
+msgid "Suivis critiques récents"
+msgstr "متابعات حرجة حديثة"
+
+msgid "Suivis enregistrés"
+msgstr "المتابعات المسجّلة"
+
+msgid "Suivis et suivis critiques par mois"
+msgstr "المتابعات والمتابعات الحرجة شهريًا"
+
+msgid "Suivis par ruche"
+msgstr "المتابعات لكل خلية"
+
+msgid "Suivis sanitaires"
+msgstr "المتابعات الصحية"
+
+msgid "Supprimer"
+msgstr "حذف"
+
+msgid "Supprimer ce suivi"
+msgstr "حذف هذه المتابعة"
+
+msgid "Supprimer ce suivi ?"
+msgstr "حذف هذه المتابعة؟"
+
+msgid "Supprimer des suivis"
+msgstr "حذف متابعات"
+
+msgid "Supprimer définitivement"
+msgstr "حذف نهائي"
+
+#, python-format
+msgid "Supprimer l'analyse %(v1)s"
+msgstr "حذف التحليل %(v1)s"
+
+msgid "Supprimer la sélection ("
+msgstr "حذف المحدَّد ("
+
+#, python-format
+msgid "Supprimer le suivi %(v1)s"
+msgstr "حذف المتابعة %(v1)s"
+
+msgid "Supprimer le suivi n°"
+msgstr "حذف المتابعة رقم "
+
+msgid "Supprimer un suivi"
+msgstr "حذف متابعة"
+
+msgid "Sur les abeilles, le lange ou dans les cellules ouvertes"
+msgstr "على النحل أو لوح القاع أو في الخلايا المفتوحة"
+
+msgid "Symptômes"
+msgstr "الأعراض"
+
+msgid "Symptômes + ruche + météo + historique"
+msgstr "الأعراض + الخلية + الطقس + السجل"
+
+msgid "Symptômes cochés"
+msgstr "الأعراض المحدَّدة"
+
+msgid "Symptômes observés"
+msgstr "الأعراض الملاحَظة"
+
+msgid "Symptômes à repérer"
+msgstr "أعراض يجب رصدها"
+
+#, python-format
+msgid "Sélectionner le suivi %(v1)s"
+msgstr "تحديد المتابعة %(v1)s"
+
+msgid "Taches brunes sur les cadres ou la planche d'envol"
+msgstr "بقع بنية على الإطارات أو لوح الطيران"
+
+msgid "Taille de la colonie"
+msgstr "حجم الطائفة"
+
+msgid "Température de la zone"
+msgstr "حرارة المنطقة"
+
+msgid "Test (vraies images)"
+msgstr "الاختبار (صور حقيقية)"
+
+msgid "Tourner"
+msgstr "تدوير"
+
+msgid "Tous les contrôles sont à jour."
+msgstr "جميع الفحوص محدَّثة."
+
+msgid "Tous les risques"
+msgstr "كل مستويات الخطر"
+
+msgid "Tous les suivis"
+msgstr "كل المتابعات"
+
+msgid "Tous les états"
+msgstr "كل الحالات"
+
+msgid "Tout sélectionner"
+msgstr "تحديد الكل"
+
+msgid "Toutes"
+msgstr "الكل"
+
+msgid "Toutes les ruches"
+msgstr "كل الخلايا"
+
+msgid "Traces de diarrhée"
+msgstr "آثار إسهال"
+
+msgid "Traitement"
+msgstr "العلاج"
+
+msgid "Traitement en semaine"
+msgstr "العلاج في الأسبوع"
+
+msgid "Traitement récent (60 j)"
+msgstr "علاج حديث (60 يومًا)"
+
+msgid "Traitement récent (60 jours)"
+msgstr "علاج حديث (60 يومًا)"
+
+msgid "Traitements"
+msgstr "العلاجات"
+
+msgid "Traitements les plus utilisés"
+msgstr "العلاجات الأكثر استخدامًا"
+
+msgid "Tri : critiques"
+msgstr "الترتيب: الحرجة"
+
+msgid "Tri : par ruche"
+msgstr "الترتيب: حسب الخلية"
+
+msgid "Tri : plus anciens"
+msgstr "الترتيب: الأقدم"
+
+msgid "Tri : plus récents"
+msgstr "الترتيب: الأحدث"
+
+msgid "Tri : prochain contrôle"
+msgstr "الترتيب: الفحص القادم"
+
+msgid "Tri : risque élevé"
+msgstr "الترتيب: الخطر المرتفع"
+
+msgid ""
+"Trouvez-vous des larves momifiées, blanches ou grises, dures comme de la "
+"craie ?"
+msgstr "هل تجد يرقات محنّطة، بيضاء أو رمادية، صلبة كالطباشير؟"
+
+msgid "Type de traitement"
+msgstr "نوع العلاج"
+
+msgid "Un suivi plus récent existe pour cette ruche"
+msgstr "توجد متابعة أحدث لهذه الخلية"
+
+msgid "Un traitement doit avoir une dose et une date."
+msgstr "يجب أن يكون للعلاج جرعة وتاريخ."
+
+msgid "Un état critique ne peut pas avoir un risque faible."
+msgstr "لا يمكن أن تكون الحالة الحرجة منخفضة الخطر."
+
+msgid "Une autre maladie"
+msgstr "مرض آخر"
+
+msgid ""
+"Une photo d'abeille et ce que vous observez : l'IA propose la maladie la "
+"plus probable et le niveau de risque."
+msgstr ""
+"صورة نحلة وما تلاحظه: يقترح الذكاء الاصطناعي المرض الأرجح ومستوى الخطر."
+
+msgid "Une question sur une maladie"
+msgstr "سؤال عن مرض"
+
+msgid "Valeurs envoyées au modèle"
+msgstr "القيم المرسلة إلى النموذج"
+
+msgid "Validés dans un suivi"
+msgstr "معتمدة في متابعة"
+
+msgid "Varroa détecté sur la photo"
+msgstr "اكتُشف الفاروا في الصورة"
+
+msgid "Varroa probablement présent sur l'abeille."
+msgstr "الفاروا موجود على الأرجح على النحلة."
+
+msgid "Versions des modèles"
+msgstr "إصدارات النماذج"
+
+msgid "Voici les ruches à contrôler en priorité :"
+msgstr "هذه هي الخلايا التي يجب فحصها أولًا:"
+
+#, python-format
+msgid "Voilà mon diagnostic pour la ruche %(r)s après %(n)s questions."
+msgstr "هذا تشخيصي للخلية %(r)s بعد %(n)s أسئلة."
+
+msgid "Voir"
+msgstr "عرض"
+
+#, python-format
+msgid "Voir l'analyse %(v1)s"
+msgstr "عرض التحليل %(v1)s"
+
+msgid "Voir la ruche"
+msgstr "عرض الخلية"
+
+msgid "Voir le diagnostic"
+msgstr "عرض التشخيص"
+
+msgid "Voir le diagnostic complet"
+msgstr "عرض التشخيص الكامل"
+
+msgid "Voir le détail"
+msgstr "عرض التفاصيل"
+
+msgid "Voir le suivi"
+msgstr "عرض المتابعة"
+
+#, python-format
+msgid "Voir le suivi %(v1)s"
+msgstr "عرض المتابعة %(v1)s"
+
+msgid "Voir le suivi n°"
+msgstr "عرض المتابعة رقم "
+
+msgid "Voir les alertes"
+msgstr "عرض التنبيهات"
+
+msgid "Voir les données du graphique"
+msgstr "عرض بيانات الرسم البياني"
+
+msgid "Voir les suivis concernés"
+msgstr "عرض المتابعات المعنية"
+
+msgid "Voir une autre maladie"
+msgstr "عرض مرض آخر"
+
+msgid "Vol stationnaire, chasse des butineuses"
+msgstr "تحليق ثابت وصيد للشغالات السارحة"
+
+msgid "Votre message"
+msgstr "رسالتك"
+
+msgid "Vous validez"
+msgstr "تعتمد"
+
+msgid ""
+"Voyez-vous de petits acariens brun-rouge sur les abeilles, le lange ou dans "
+"les cellules ?"
+msgstr ""
+"هل ترى عُثًّا صغيرًا بنيًا محمرًّا على النحل أو لوح القاع أو في الخلايا؟"
+
+msgid ""
+"Voyez-vous de petits coléoptères noirs ou leurs larves dans les cadres ?"
+msgstr "هل ترى خنافس سوداء صغيرة أو يرقاتها في الإطارات؟"
+
+msgid "Voyez-vous des larves jaunâtres, tordues, mal enroulées ?"
+msgstr "هل ترى يرقات مصفرّة وملتوية وغير ملتفّة جيدًا؟"
+
+msgid "Vues"
+msgstr "طرق العرض"
+
+msgid ""
+"Vérifiez la maladie et le niveau de risque proposés et corrigez-les si "
+"besoin : votre décision sert à améliorer l'IA."
+msgstr ""
+"تحقّق من المرض ومستوى الخطر المقترحين وصحّحهما عند الحاجة: قرارك يساعد على "
+"تحسين الذكاء الاصطناعي."
+
+msgid "Y a-t-il des abeilles aux ailes froissées ou déformées ?"
+msgstr "هل هناك نحل بأجنحة مجعّدة أو مشوّهة؟"
+
+msgid "Y a-t-il des traces de diarrhée sur les cadres ou la planche d'envol ?"
+msgstr "هل توجد آثار إسهال على الإطارات أو لوح الطيران؟"
+
+msgid "Zone"
+msgstr "المنطقة"
+
+msgid "Zones qui ont fait penser au varroa (en rouge) :"
+msgstr "المناطق التي أوحت بالفاروا (بالأحمر):"
+
+msgid "Zones qui ont influencé la décision"
+msgstr "المناطق التي أثّرت في القرار"
+
+msgid "absente"
+msgstr "غائبة"
+
+msgid "aide à la décision"
+msgstr "أداة مساعدة على القرار"
+
+msgid "analyse"
+msgstr "تحليل"
+
+msgid "au départ"
+msgstr "في البداية"
+
+msgid "aucun suivi enregistré"
+msgstr "لا متابعة مسجّلة"
+
+msgid "aucune"
+msgstr "لا شيء"
+
+msgid "avec"
+msgstr "مع"
+
+msgid "coché(s) — ne rien cocher si la ruche paraît saine)"
+msgstr "محدَّد — لا تحدّد شيئًا إذا بدت الخلية سليمة)"
+
+msgid "confiance"
+msgstr "الثقة"
+
+msgid "dans"
+msgstr "في"
+
+msgid "dans la ruche"
+msgstr "داخل الخلية"
+
+#, python-format
+msgid "dernier contrôle il y a %(n)s jours"
+msgstr "آخر فحص منذ %(n)s يومًا"
+
+msgid "dernier risque Moyen"
+msgstr "آخر خطر: متوسط"
+
+msgid "dernier risque Élevé"
+msgstr "آخر خطر: مرتفع"
+
+msgid "diagnostic IA récent à risque Élevé, non encore validé"
+msgstr "تشخيص حديث بخطر مرتفع، لم يُعتمد بعد"
+
+msgid "du"
+msgstr "بتاريخ"
+
+msgid "en 3D"
+msgstr "بالأبعاد الثلاثة"
+
+msgid "en 3D | BeeFlow"
+msgstr "بالأبعاد الثلاثة | BeeFlow"
+
+msgid ""
+"est une maladie à signaler : en cas de doute, contactez les services "
+"vétérinaires."
+msgstr "مرض واجب الإبلاغ: عند الشك اتصل بالمصالح البيطرية."
+
+msgid "et"
+msgstr "و"
+
+msgid "fait"
+msgstr "تمّ"
+
+msgid "fois"
+msgstr "مرة"
+
+msgid "jour"
+msgstr "يوم"
+
+msgid "la date"
+msgstr "التاريخ"
+
+msgid "la dose"
+msgstr "الجرعة"
+
+msgid "la photo sera enregistrée mais pas analysée."
+msgstr "ستُحفظ الصورة لكن لن تُحلَّل."
+
+msgid "le produit"
+msgstr "المنتج"
+
+msgid "n'a pas encore été fait."
+msgstr "لم يُنجز بعد."
+
+msgid "non"
+msgstr "لا"
+
+msgid "non renseignée (valeurs moyennes utilisées)"
+msgstr "غير محدَّدة (استُخدمت قيم متوسطة)"
+
+msgid "oui"
+msgstr "نعم"
+
+msgid "pour le créer."
+msgstr "لإنشائه."
+
+msgid "présente"
+msgstr "موجودة"
+
+msgid "rappel"
+msgstr "الاسترجاع"
+
+msgid "reine absente"
+msgstr "الملكة غائبة"
+
+msgid "respectée"
+msgstr "محترَمة"
+
+msgid "sera définitivement effacé, avec son diagnostic et son traitement."
+msgstr "ستُحذف نهائيًا مع تشخيصها وعلاجها."
+
+msgid "sont obligatoires."
+msgstr "إلزامية."
+
+msgid "suivi"
+msgstr "متابعة"
+
+msgid "suivi(s) réel(s)"
+msgstr "متابعة حقيقية"
+
+msgid "suivis réels"
+msgstr "متابعات حقيقية"
+
+msgid "suivis réels (poids ×"
+msgstr "متابعات حقيقية (الوزن ×"
+
+msgid "sur"
+msgstr "من"
+
+msgid "sur Google Colab (GPU), puis copier"
+msgstr "على Google Colab (GPU)، ثم انسخ"
+
+msgid "varroa"
+msgstr "فاروا"
+
+msgid "visites simulées +"
+msgstr "زيارات محاكاة +"
+
+msgid "| BeeFlow"
+msgstr "| BeeFlow"
+
+msgid "| BeeFlow administration"
+msgstr "| إدارة BeeFlow"
+
+msgid "· AUC"
+msgstr "· AUC"
+
+msgid "· F1-macro"
+msgstr "· F1-macro"
+
+msgid "· accuracy"
+msgstr "· الدقة الإجمالية"
+
+msgid "· précision"
+msgstr "· الدقة"
+
+msgid "· rappel test"
+msgstr "· استرجاع الاختبار"
+
+msgid "· top-3"
+msgstr "· أفضل 3"
+
+msgid "À signaler"
+msgstr "واجب الإبلاغ"
+
+msgid "À signaler aux services vétérinaires"
+msgstr "يجب الإبلاغ عنه للمصالح البيطرية"
+
+msgid "Âge de la ruche"
+msgstr "عمر الخلية"
+
+msgid "Écrivez à Butineuse…"
+msgstr "اكتب إلى بوتينوز…"
+
+msgid "Élevé"
+msgstr "مرتفع"
+
+msgid "État"
+msgstr "الحالة"
+
+msgid "État critique ou risque élevé."
+msgstr "حالة حرجة أو خطر مرتفع."
+
+msgid "État de l'abeille"
+msgstr "حالة النحلة"
+
+msgid "État de la colonie"
+msgstr "حالة الطائفة"
+
+msgid "État de santé"
+msgstr "الحالة الصحية"
+
+msgid "État observé"
+msgstr "الحالة الملاحَظة"
+
+msgid "Évolution"
+msgstr "التطور"
+
+msgid "Évolution dans la ruche"
+msgstr "التطور داخل الخلية"
+
+msgid "Évolution mensuelle (12 derniers mois)"
+msgstr "التطور الشهري (آخر 12 شهرًا)"
+
+msgid "à compléter"
+msgstr "للإكمال"
+
+msgid "à corriger"
+msgstr "للتصحيح"
+
+msgid "à entraîner"
+msgstr "للتدريب"
+
+msgid "à entraîner (notebook 1)"
+msgstr "للتدريب (notebook 1)"
+
+msgid "état Critique"
+msgstr "الحالة حرجة"
+
+msgid "— facultative"
+msgstr "— اختيارية"
+
+msgid "Varroase"
+msgstr "داء الفاروا"
+
+msgid ""
+"Un acarien qui se nourrit des abeilles et du couvain, et transmet des virus."
+" C'est la première cause d'affaiblissement des colonies."
+msgstr ""
+"عُثّ يتغذّى على النحل والحضنة وينقل الفيروسات. وهو السبب الأول لضعف الطوائف."
+
+msgid "Petits acariens brun-rouge sur les abeilles ou dans le couvain"
+msgstr "عُثّ صغير بنّي محمرّ على النحل أو في الحضنة"
+
+msgid "Abeilles aux ailes déformées, incapables de voler"
+msgstr "نحل بأجنحة مشوّهة عاجز عن الطيران"
+
+msgid "Couvain irrégulier, en mosaïque"
+msgstr "حضنة غير منتظمة ومتقطّعة"
+
+msgid "Colonie qui s'affaiblit à la fin de l'été"
+msgstr "طائفة تضعف في نهاية الصيف"
+
+msgid "Compter la chute naturelle d'acariens sur un lange graissé"
+msgstr "عُدَّ العُثّ المتساقط طبيعيًا على لوح قاع مدهون"
+
+msgid ""
+"Traiter avec un produit autorisé (acide oxalique, acide formique, thymol…)"
+msgstr "عالج بمنتج مرخَّص (حمض الأكساليك، حمض الفورميك، الثيمول…)"
+
+msgid "Traiter toutes les ruches du rucher en même temps"
+msgstr "عالج جميع خلايا المنحل في الوقت نفسه"
+
+msgid "Surveiller le niveau d'infestation chaque mois"
+msgstr "راقب مستوى الإصابة كل شهر"
+
+msgid "Retirer le couvain de mâles, très recherché par l'acarien"
+msgstr "أزل حضنة الذكور التي يفضّلها العُثّ كثيرًا"
+
+msgid "Prévoir un traitement après la dernière récolte"
+msgstr "خطّط لعلاج بعد آخر جني"
+
+msgid "Loque américaine"
+msgstr "تعفن الحضنة الأمريكي"
+
+msgid ""
+"Une bactérie très contagieuse qui tue les larves après l'operculation. Ses "
+"spores survivent des dizaines d'années dans le matériel."
+msgstr ""
+"بكتيريا شديدة العدوى تقتل اليرقات بعد إغلاق الخلايا. وتعيش أبواغها عشرات "
+"السنين في المعدات."
+
+msgid "Opercules affaissés, gras et parfois percés"
+msgstr "أغطية شمعية منخسفة ودهنية ومثقوبة أحيانًا"
+
+msgid "Larves brunes et filantes (test de l'allumette : un fil se forme)"
+msgstr "يرقات بنية لزجة (اختبار عود الثقاب: يتكوّن خيط)"
+
+msgid "Couvain en mosaïque et odeur désagréable"
+msgstr "حضنة متقطّعة ورائحة كريهة"
+
+msgid "Écailles sèches collées au fond des cellules"
+msgstr "قشور جافة ملتصقة بقاع الخلايا"
+
+msgid "Ne déplacer aucun cadre ni aucune ruche"
+msgstr "لا تنقل أي إطار أو خلية"
+
+msgid "Prévenir les services vétérinaires : c'est une maladie à signaler"
+msgstr "أبلغ المصالح البيطرية: إنه مرض واجب الإبلاغ"
+
+msgid "Suivre les mesures imposées (destruction ou transvasement)"
+msgstr "اتّبع الإجراءات المفروضة (الإتلاف أو نقل النحل إلى خلية جديدة)"
+
+msgid "Ne jamais nourrir avec du miel d'origine inconnue"
+msgstr "لا تُطعم أبدًا بعسل مجهول المصدر"
+
+msgid "Renouveler régulièrement les cadres"
+msgstr "جدِّد الإطارات بانتظام"
+
+msgid "Désinfecter le matériel à la flamme"
+msgstr "عقِّم المعدات باللهب"
+
+msgid "Loque européenne"
+msgstr "تعفن الحضنة الأوروبي"
+
+msgid ""
+"Une bactérie qui touche les jeunes larves avant l'operculation, souvent "
+"quand la colonie manque de nourriture ou de force."
+msgstr ""
+"بكتيريا تصيب اليرقات الصغيرة قبل إغلاق الخلايا، غالبًا عندما تفتقر الطائفة "
+"إلى الغذاء أو القوة."
+
+msgid "Larves jaunâtres puis brunes, tordues dans les cellules ouvertes"
+msgstr "يرقات مصفرّة ثم بنية، ملتوية في الخلايا المفتوحة"
+
+msgid "Odeur aigre dans la ruche"
+msgstr "رائحة حامضة في الخلية"
+
+msgid "Couvain irrégulier"
+msgstr "حضنة غير منتظمة"
+
+msgid "Signaler la maladie aux services vétérinaires"
+msgstr "أبلغ المصالح البيطرية بالمرض"
+
+msgid "Renforcer la colonie et renouveler les cadres atteints"
+msgstr "قوِّ الطائفة وجدِّد الإطارات المصابة"
+
+msgid "Envisager le remplacement de la reine"
+msgstr "فكِّر في استبدال الملكة"
+
+msgid "Garder des colonies fortes et bien nourries"
+msgstr "حافظ على طوائف قوية وجيدة التغذية"
+
+msgid "Éviter les échanges de cadres entre ruches"
+msgstr "تجنّب تبادل الإطارات بين الخلايا"
+
+msgid "Nosémose"
+msgstr "النوزيما"
+
+msgid ""
+"Des micro-champignons qui envahissent l'intestin des abeilles adultes et "
+"raccourcissent leur vie."
+msgstr "فطريات مجهرية تغزو أمعاء النحل البالغ وتقصّر عمره."
+
+msgid "Traces de diarrhée sur la planche d'envol et les cadres"
+msgstr "آثار إسهال على لوح الطيران والإطارات"
+
+msgid "Abeilles traînantes devant la ruche"
+msgstr "نحل زاحف أمام الخلية"
+
+msgid "Dépopulation au printemps, parfois sans autre signe"
+msgstr "تناقص عدد النحل في الربيع، أحيانًا دون علامات أخرى"
+
+msgid "Confirmer par une analyse au microscope en laboratoire"
+msgstr "أكِّد بتحليل مجهري في المختبر"
+
+msgid "Remplacer les cadres souillés"
+msgstr "استبدل الإطارات المتّسخة"
+
+msgid "Regrouper ou renforcer les colonies faibles"
+msgstr "ادمج الطوائف الضعيفة أو قوِّها"
+
+msgid "Hiverner les ruches au sec, à l'abri de l'humidité"
+msgstr "اشتِّ الخلايا في مكان جاف بعيدًا عن الرطوبة"
+
+msgid "Nourrir avec une nourriture de qualité"
+msgstr "أطعم بغذاء جيد النوعية"
+
+msgid "Renouveler les cires régulièrement"
+msgstr "جدِّد الشمع بانتظام"
+
+msgid "Couvain plâtré"
+msgstr "الحضنة الطباشيرية"
+
+msgid ""
+"Un champignon qui transforme les larves en petites momies dures, favorisé "
+"par l'humidité et le froid."
+msgstr "فطر يحوّل اليرقات إلى مومياوات صغيرة صلبة، وتساعده الرطوبة والبرد."
+
+msgid "Larves momifiées blanches ou grises, dures comme de la craie"
+msgstr "يرقات محنّطة بيضاء أو رمادية، صلبة كالطباشير"
+
+msgid "Momies au fond de la ruche ou devant l'entrée"
+msgstr "مومياوات في قاع الخلية أو أمام المدخل"
+
+msgid "Couvain clairsemé"
+msgstr "حضنة متفرّقة"
+
+msgid "Retirer les cadres très atteints"
+msgstr "أزل الإطارات شديدة الإصابة"
+
+msgid "Améliorer l'aération de la ruche"
+msgstr "حسِّن تهوية الخلية"
+
+msgid "Remplacer la reine si le problème revient"
+msgstr "استبدل الملكة إذا عادت المشكلة"
+
+msgid "Installer les ruches dans un endroit sec et ensoleillé"
+msgstr "ضع الخلايا في مكان جاف ومشمس"
+
+msgid "Garder des colonies fortes"
+msgstr "حافظ على طوائف قوية"
+
+msgid "Virus des ailes déformées"
+msgstr "فيروس الأجنحة المشوّهة"
+
+msgid ""
+"Un virus transmis surtout par le varroa. Les abeilles naissent avec des "
+"ailes froissées et meurent vite."
+msgstr "فيروس ينقله الفاروا أساسًا. يولد النحل بأجنحة مجعّدة ويموت سريعًا."
+
+msgid "Ailes froissées ou atrophiées"
+msgstr "أجنحة مجعّدة أو ضامرة"
+
+msgid "Abdomen court et gonflé"
+msgstr "بطن قصير ومنتفخ"
+
+msgid "Abeilles qui marchent sans pouvoir voler"
+msgstr "نحل يمشي دون أن يستطيع الطيران"
+
+msgid "Il n'existe pas de traitement contre le virus lui-même"
+msgstr "لا يوجد علاج للفيروس نفسه"
+
+msgid "Lutter contre le varroa, qui le transmet"
+msgstr "كافح الفاروا الذي ينقله"
+
+msgid "Garder le varroa sous contrôle toute l'année"
+msgstr "أبقِ الفاروا تحت السيطرة طوال العام"
+
+msgid "Frelon asiatique"
+msgstr "الدبور الآسيوي"
+
+msgid ""
+"Un frelon qui chasse les abeilles en vol devant la ruche. La colonie, "
+"stressée, arrête de butiner."
+msgstr ""
+"دبور يصطاد النحل أثناء طيرانه أمام الخلية. فتتوقف الطائفة المجهَدة عن "
+"السروح."
+
+msgid "Frelons en vol stationnaire devant l'entrée"
+msgstr "دبابير تحلّق ثابتة أمام المدخل"
+
+msgid "Abeilles qui ne sortent presque plus"
+msgstr "نحل لا يكاد يخرج"
+
+msgid "Réserves qui baissent à la fin de l'été"
+msgstr "مخزون يتناقص في نهاية الصيف"
+
+msgid "Réduire l'entrée avec une grille de protection"
+msgstr "ضيِّق المدخل بشبكة حماية"
+
+msgid "Utiliser des pièges sélectifs"
+msgstr "استخدم مصائد انتقائية"
+
+msgid "Faire détruire les nids par un professionnel"
+msgstr "اطلب من مختص إتلاف الأعشاش"
+
+msgid "Piéger les reines fondatrices au printemps"
+msgstr "اصطد الملكات المؤسِّسة في الربيع"
+
+msgid "Signaler les nids repérés à la mairie"
+msgstr "أبلغ البلدية بالأعشاش المكتشفة"
+
+msgid "Petit coléoptère des ruches"
+msgstr "خنفساء الخلية الصغيرة"
+
+msgid ""
+"Un petit scarabée dont les larves creusent les rayons. Le miel fermente et "
+"coule hors des cadres."
+msgstr "خنفساء صغيرة تحفر يرقاتها الأقراص. فيتخمّر العسل ويسيل خارج الإطارات."
+
+msgid "Petits coléoptères brun-noir (5 à 7 mm) qui fuient la lumière"
+msgstr "خنافس صغيرة بنية سوداء (5 إلى 7 مم) تهرب من الضوء"
+
+msgid "Larves dans les rayons de miel et de couvain"
+msgstr "يرقات في أقراص العسل والحضنة"
+
+msgid "Miel fermenté qui coule, odeur d'orange pourrie"
+msgstr "عسل متخمّر يسيل برائحة البرتقال المتعفن"
+
+msgid "Signaler immédiatement aux services vétérinaires"
+msgstr "أبلغ المصالح البيطرية فورًا"
+
+msgid "Ne déplacer ni ruche ni matériel"
+msgstr "لا تنقل الخلية ولا المعدات"
+
+msgid "Inspecter régulièrement les ruches"
+msgstr "افحص الخلايا بانتظام"
+
+msgid "Yeux"
+msgstr "العيون"
+
+msgid ""
+"Deux grands yeux composés, faits de milliers de petites facettes, et trois "
+"petits yeux simples (ocelles) sur le dessus de la tête. L'abeille voit "
+"l'ultraviolet, invisible pour nous."
+msgstr ""
+"عينان مركّبتان كبيرتان مكوّنتان من آلاف الأوجه الصغيرة، وثلاث عيون بسيطة "
+"صغيرة (عُيَيْنات) أعلى الرأس. ترى النحلة الأشعة فوق البنفسجية غير المرئية "
+"لنا."
+
+msgid ""
+"Rien à surveiller en particulier : les yeux sont rarement touchés par les "
+"maladies."
+msgstr "لا شيء خاص للمراقبة: نادرًا ما تصاب العيون بالأمراض."
+
+msgid "Antennes"
+msgstr "قرون الاستشعار"
+
+msgid ""
+"Le nez et les doigts de l'abeille : elles sentent les odeurs, touchent, et "
+"servent à communiquer dans la ruche."
+msgstr "أنف النحلة وأصابعها: تشمّ الروائح وتلمس وتُستخدم للتواصل داخل الخلية."
+
+msgid ""
+"Une abeille qui bouge peu ses antennes ou qui tremble peut être affaiblie."
+msgstr "النحلة التي تحرّك قرونها قليلًا أو ترتجف قد تكون ضعيفة."
+
+msgid "Ailes"
+msgstr "الأجنحة"
+
+msgid ""
+"Deux paires d'ailes accrochées l'une à l'autre en vol. Elles battent environ"
+" 230 fois par seconde : c'est le bourdonnement."
+msgstr ""
+"زوجان من الأجنحة يتشابكان أثناء الطيران. تخفق نحو 230 مرة في الثانية: وهذا "
+"هو الطنين."
+
+msgid "Des ailes froissées, trop courtes ou écartées sont un signe d'alerte."
+msgstr "الأجنحة المجعّدة أو القصيرة جدًا أو المتباعدة علامة إنذار."
+
+msgid "Thorax"
+msgstr "الصدر"
+
+msgid ""
+"Le centre moteur : il porte les ailes et les six pattes, et contient les "
+"muscles du vol."
+msgstr "مركز الحركة: يحمل الأجنحة والأرجل الست ويحتوي عضلات الطيران."
+
+msgid "Regardez s'il porte de petits points brun-rouge (acariens)."
+msgstr "انظر إن كانت عليه نقاط صغيرة بنية محمرّة (عُثّ)."
+
+msgid "Abdomen"
+msgstr "البطن"
+
+msgid ""
+"Il contient le jabot (réserve de nectar), l'intestin, les glandes à cire et "
+"le dard."
+msgstr "يحتوي على حويصلة العسل (مخزن الرحيق) والأمعاء وغدد الشمع واللسعة."
+
+msgid ""
+"Un abdomen gonflé, raccourci ou des acariens entre les anneaux sont des "
+"signes de maladie."
+msgstr "البطن المنتفخ أو القصير أو وجود عُثّ بين الحلقات علامات مرض."
+
+msgid "Pattes"
+msgstr "الأرجل"
+
+msgid ""
+"Trois paires de pattes. Les pattes arrière portent les corbeilles où "
+"l'abeille ramène le pollen."
+msgstr ""
+"ثلاثة أزواج من الأرجل. تحمل الأرجل الخلفية السلال التي تعيد فيها النحلة حبوب"
+" اللقاح."
+
+msgid "Des pelotes de pollen montrent que la colonie butine normalement."
+msgstr "كرات حبوب اللقاح تدلّ على أن الطائفة تسرح بشكل طبيعي."
+
+msgid "Dard"
+msgstr "اللسعة"
+
+msgid ""
+"L'arme de défense des ouvrières. Il est barbelé : l'abeille meurt après "
+"avoir piqué un mammifère."
+msgstr "سلاح الدفاع لدى الشغالات. وهي مسنّنة: تموت النحلة بعد لسع حيوان ثديي."
+
+msgid "Rien à surveiller pour les maladies."
+msgstr "لا شيء للمراقبة فيما يخص الأمراض."
+
+msgid "Intestin"
+msgstr "الأمعاء"
+
+msgid ""
+"Il digère le nectar et le pollen. Il est caché à l'intérieur de l'abdomen."
+msgstr "تهضم الرحيق وحبوب اللقاح، وهي مخفية داخل البطن."
+
+msgid ""
+"Il ne se voit pas à l'œil nu : une analyse au microscope est nécessaire."
+msgstr "لا تُرى بالعين المجردة: يلزم تحليل مجهري."
+
+msgid "Larve (couvain)"
+msgstr "اليرقة (الحضنة)"
+
+msgid "Larve"
+msgstr "اليرقة"
+
+msgid ""
+"Le bébé abeille, couché en forme de C au fond de son alvéole. Il est nourri "
+"par les nourrices, puis l'alvéole est fermée (operculée) pour la "
+"transformation."
+msgstr ""
+"صغير النحل، مستلقٍ على شكل حرف C في قاع خليته. تغذّيه الحاضنات، ثم تُغلق "
+"الخلية بغطاء شمعي ليتحوّل."
+
+msgid "Une larve saine est blanc nacré, brillante et bien enroulée."
+msgstr "اليرقة السليمة بيضاء لؤلؤية لامعة وملتفّة جيدًا."
+
+msgid ""
+"Les acariens se glissent entre les anneaux de l'abdomen et se nourrissent "
+"des réserves de l'abeille."
+msgstr "يتسلّل العُثّ بين حلقات البطن ويتغذّى على مخزون النحلة."
+
+msgid "On voit souvent l'acarien, brun-rouge et ovale, accroché au thorax."
+msgstr "كثيرًا ما يُرى العُثّ البني المحمرّ البيضوي متشبّثًا بالصدر."
+
+msgid ""
+"Le varroa se reproduit dans les alvéoles de couvain : la larve est attaquée "
+"avant même de naître."
+msgstr "يتكاثر الفاروا في خلايا الحضنة: تُهاجَم اليرقة حتى قبل أن تولد."
+
+msgid ""
+"En transmettant des virus, le varroa provoque des ailes déformées chez les "
+"jeunes abeilles."
+msgstr "ينقل الفاروا الفيروسات فيسبّب تشوّه أجنحة النحل الصغير."
+
+msgid ""
+"La larve meurt après l'operculation, devient brune et fond en une masse "
+"filante."
+msgstr "تموت اليرقة بعد الإغلاق وتصبح بنية وتذوب في كتلة لزجة."
+
+msgid ""
+"L'abeille adulte n'est pas malade, mais elle transporte les spores dans son "
+"jabot et contamine la ruche en nourrissant les larves."
+msgstr ""
+"النحلة البالغة ليست مريضة، لكنها تحمل الأبواغ في حويصلتها وتنقل العدوى إلى "
+"الخلية عند تغذية اليرقات."
+
+msgid ""
+"La jeune larve meurt avant l'operculation : elle jaunit, brunit et se tord "
+"dans l'alvéole."
+msgstr "تموت اليرقة الصغيرة قبل الإغلاق: تصفرّ ثم تسمرّ وتلتوي في الخلية."
+
+msgid "Les nourrices transmettent la bactérie aux larves en les nourrissant."
+msgstr "تنقل الحاضنات البكتيريا إلى اليرقات أثناء تغذيتها."
+
+msgid ""
+"Les spores se multiplient dans les cellules de l'intestin : l'abeille digère"
+" mal et vit moins longtemps."
+msgstr "تتكاثر الأبواغ في خلايا الأمعاء: فتسوء هضم النحلة ويقصر عمرها."
+
+msgid "L'abdomen peut paraître gonflé, et l'abeille souffre de diarrhée."
+msgstr "قد يبدو البطن منتفخًا، وتعاني النحلة من الإسهال."
+
+msgid ""
+"Les abeilles très atteintes volent mal et restent traînantes devant la "
+"ruche."
+msgstr "النحل شديد الإصابة يطير بصعوبة ويبقى زاحفًا أمام الخلية."
+
+msgid ""
+"Le champignon envahit la larve, qui se transforme en momie blanche et dure "
+"comme de la craie."
+msgstr "يغزو الفطر اليرقة فتتحوّل إلى مومياء بيضاء صلبة كالطباشير."
+
+msgid ""
+"Les ailes naissent froissées et atrophiées : l'abeille ne pourra jamais "
+"voler."
+msgstr "تولد الأجنحة مجعّدة وضامرة: لن تستطيع النحلة الطيران أبدًا."
+
+msgid "L'abdomen est souvent plus court et plus rond que la normale."
+msgstr "غالبًا ما يكون البطن أقصر وأكثر استدارة من المعتاد."
+
+msgid ""
+"Le frelon capture la butineuse en vol et garde surtout le thorax, riche en "
+"muscles, pour nourrir ses larves."
+msgstr ""
+"يمسك الدبور بالنحلة السارحة أثناء طيرانها ويحتفظ أساسًا بالصدر الغني "
+"بالعضلات ليغذّي يرقاته."
+
+msgid ""
+"Stressées, les abeilles ne sortent plus butiner : la colonie s'affaiblit."
+msgstr "يتوقف النحل المجهَد عن الخروج للسروح: فتضعف الطائفة."
+
+msgid "Les larves du coléoptère dévorent le couvain, le pollen et le miel."
+msgstr "تلتهم يرقات الخنفساء الحضنة وحبوب اللقاح والعسل."
+
+msgid ""
+"Traitement anti-varroa homologué (acide oxalique ou lanières) sur toutes les"
+" ruches du rucher."
+msgstr ""
+"علاج مرخَّص ضد الفاروا (حمض الأكساليك أو الشرائط) على جميع خلايا المنحل."
+
+msgid "Quelques varroas cachés"
+msgstr "بعض الفاروا المختبئ"
+
+msgid ""
+"Les acariens se reproduisent dans le couvain operculé. On n'en voit presque "
+"pas sur les abeilles."
+msgstr "يتكاثر العُثّ في الحضنة المغلقة، ولا يكاد يُرى على النحل."
+
+msgid "Le seuil est dépassé"
+msgstr "تم تجاوز العتبة"
+
+msgid ""
+"Le comptage sur lange montre plus de varroas que le seuil. C'est le bon "
+"moment pour traiter."
+msgstr ""
+"يُظهر العدّ على لوح القاع فاروا أكثر من العتبة. إنه الوقت المناسب للعلاج."
+
+msgid ""
+"Des cellules restent vides au milieu du couvain, certains opercules sont "
+"percés."
+msgstr "تبقى خلايا فارغة وسط الحضنة، وبعض الأغطية مثقوبة."
+
+msgid "Abeilles aux ailes froissées"
+msgstr "نحل بأجنحة مجعّدة"
+
+msgid ""
+"Les virus transmis par le varroa apparaissent : des abeilles naissent avec "
+"des ailes déformées et rampent devant la ruche."
+msgstr ""
+"تظهر الفيروسات التي ينقلها الفاروا: يولد نحل بأجنحة مشوّهة ويزحف أمام "
+"الخلية."
+
+msgid "Effondrement"
+msgstr "الانهيار"
+
+msgid ""
+"La population chute très vite, le couvain disparaît. La colonie ne passera "
+"pas l'hiver."
+msgstr "ينخفض عدد النحل بسرعة كبيرة وتختفي الحضنة. لن تنجو الطائفة من الشتاء."
+
+msgid "Traitement appliqué"
+msgstr "تم تطبيق العلاج"
+
+msgid ""
+"La grande majorité des varroas meurent. Les cellules perforées se vident "
+"puis sont nettoyées par les ouvrières."
+msgstr "يموت معظم الفاروا. وتفرغ الخلايا المثقوبة ثم تنظّفها الشغالات."
+
+msgid "La colonie récupère"
+msgstr "الطائفة تتعافى"
+
+msgid ""
+"Le couvain redevient compact. Il reste quelques varroas : on recompte au "
+"prochain contrôle."
+msgstr "تعود الحضنة متراصّة. يبقى بعض الفاروا: يُعاد العدّ في الفحص القادم."
+
+msgid ""
+"Déclaration aux services vétérinaires, puis transvasement des abeilles sur "
+"cadres neufs et destruction des cadres atteints."
+msgstr ""
+"إبلاغ المصالح البيطرية، ثم نقل النحل إلى إطارات جديدة وإتلاف الإطارات "
+"المصابة."
+
+msgid "Quelques larves infectées"
+msgstr "بعض اليرقات المصابة"
+
+msgid ""
+"Les spores sont dans la nourriture. Rien ne se voit encore sur le cadre."
+msgstr "الأبواغ في الغذاء. لا شيء ظاهر على الإطار بعد."
+
+msgid "Opercules affaissés"
+msgstr "أغطية منخسفة"
+
+msgid ""
+"Des opercules deviennent foncés, creusés et percés. Le test de l'allumette "
+"fait un fil gluant."
+msgstr ""
+"تصبح الأغطية داكنة ومجوّفة ومثقوبة. ويُخرج اختبار عود الثقاب خيطًا لزجًا."
+
+msgid "Odeur et écailles"
+msgstr "رائحة وقشور"
+
+msgid ""
+"Le couvain est très irrégulier, une odeur de colle chaude sort de la ruche. "
+"Les larves séchées collent aux cellules."
+msgstr ""
+"الحضنة غير منتظمة جدًا، وتخرج من الخلية رائحة غراء ساخن. وتلتصق اليرقات "
+"الجافة بالخلايا."
+
+msgid "Colonie perdue"
+msgstr "طائفة مفقودة"
+
+msgid ""
+"Presque plus de jeunes abeilles ne naissent. Les ruches voisines risquent "
+"d'être contaminées par pillage."
+msgstr "لا يكاد يولد نحل صغير. والخلايا المجاورة معرّضة للعدوى عبر السرقة."
+
+msgid "Transvasement"
+msgstr "النقل إلى إطارات جديدة"
+
+msgid ""
+"Les abeilles repartent sur des cadres neufs : tout l'ancien couvain est "
+"détruit, le cadre est vide un moment."
+msgstr ""
+"يبدأ النحل من جديد على إطارات جديدة: تُتلف كل الحضنة القديمة ويبقى الإطار "
+"فارغًا لفترة."
+
+msgid "Nouveau couvain sain"
+msgstr "حضنة جديدة سليمة"
+
+msgid ""
+"La reine pond sur la cire neuve. La colonie reste sous surveillance des "
+"services vétérinaires."
+msgstr ""
+"تضع الملكة البيض على الشمع الجديد. وتبقى الطائفة تحت مراقبة المصالح "
+"البيطرية."
+
+msgid ""
+"Retrait des cadres les plus atteints, nourrissement et, si besoin, "
+"changement de reine."
+msgstr "إزالة أكثر الإطارات إصابة، والتغذية، وتغيير الملكة عند الحاجة."
+
+msgid "Larves stressées"
+msgstr "يرقات مجهَدة"
+
+msgid ""
+"La bactérie profite d'un manque de nourriture ou d'un printemps difficile."
+msgstr "تستغلّ البكتيريا نقص الغذاء أو ربيعًا صعبًا."
+
+msgid "Larves tordues"
+msgstr "يرقات ملتوية"
+
+msgid ""
+"Dans les cellules ouvertes, des larves jaunâtres se tordent au lieu d'être "
+"bien enroulées."
+msgstr "في الخلايا المفتوحة تلتوي يرقات مصفرّة بدل أن تكون ملتفّة جيدًا."
+
+msgid ""
+"Beaucoup de larves meurent avant l'operculation. La colonie se renouvelle "
+"mal."
+msgstr "تموت يرقات كثيرة قبل الإغلاق، فتتجدّد الطائفة بصعوبة."
+
+msgid "Colonie affaiblie"
+msgstr "طائفة ضعيفة"
+
+msgid ""
+"La population baisse ; la colonie peut s'en remettre seule si la saison "
+"devient favorable."
+msgstr "ينخفض عدد النحل؛ وقد تتعافى الطائفة وحدها إذا تحسّن الموسم."
+
+msgid "Cadres retirés"
+msgstr "إطارات أُزيلت"
+
+msgid ""
+"On enlève les cadres les plus touchés et on nourrit : les larves sont mieux "
+"soignées."
+msgstr "تُزال أكثر الإطارات إصابة وتُغذّى الطائفة: فتحظى اليرقات برعاية أفضل."
+
+msgid "Couvain régulier"
+msgstr "حضنة منتظمة"
+
+msgid "Les nouvelles larves sont bien blanches et enroulées."
+msgstr "اليرقات الجديدة بيضاء وملتفّة جيدًا."
+
+msgid ""
+"Cadres et matériel désinfectés, ruche au sec, nourrissement léger. Pas "
+"d'antibiotique autorisé."
+msgstr ""
+"تعقيم الإطارات والمعدات، وإبقاء الخلية جافة، وتغذية خفيفة. لا مضاد حيوي "
+"مرخَّص."
+
+msgid "Intestins infectés"
+msgstr "أمعاء مصابة"
+
+msgid ""
+"Le parasite se multiplie dans l'intestin des abeilles adultes, sans signe "
+"visible."
+msgstr "يتكاثر الطفيلي في أمعاء النحل البالغ دون علامة ظاهرة."
+
+msgid "Traces brunes"
+msgstr "بقع بنية"
+
+msgid ""
+"Des taches de diarrhée apparaissent sur les cadres et la planche d'envol."
+msgstr "تظهر بقع إسهال على الإطارات ولوح الطيران."
+
+msgid "Ouvrières épuisées"
+msgstr "شغالات منهَكة"
+
+msgid ""
+"Les abeilles vivent moins longtemps. La reine pond moins car il y a moins de"
+" nourrices."
+msgstr "يقصر عمر النحل. وتقلّ وضع الملكة لأن الحاضنات أقل."
+
+msgid "Dépopulation"
+msgstr "تناقص النحل"
+
+msgid "La colonie s'affaiblit, surtout à la sortie de l'hiver."
+msgstr "تضعف الطائفة، خاصة عند نهاية الشتاء."
+
+msgid "Hygiène renforcée"
+msgstr "نظافة معزَّزة"
+
+msgid "Cadres souillés remplacés, ruche au sec : la contamination ralentit."
+msgstr "استُبدلت الإطارات المتّسخة وبقيت الخلية جافة: تتباطأ العدوى."
+
+msgid "Remontée lente"
+msgstr "تعافٍ بطيء"
+
+msgid ""
+"Les nouvelles abeilles sont saines ; les taches disparaissent peu à peu."
+msgstr "النحل الجديد سليم؛ والبقع تختفي تدريجيًا."
+
+msgid ""
+"Ruche aérée, cadres atteints retirés, et changement de reine si la maladie "
+"revient."
+msgstr "تهوية الخلية، وإزالة الإطارات المصابة، وتغيير الملكة إذا عاد المرض."
+
+msgid "Spores dans le couvain"
+msgstr "أبواغ في الحضنة"
+
+msgid ""
+"Le champignon se développe surtout au printemps, quand il fait froid et "
+"humide."
+msgstr "ينمو الفطر خاصة في الربيع عندما يكون الجو باردًا ورطبًا."
+
+msgid "Momies blanches"
+msgstr "مومياوات بيضاء"
+
+msgid ""
+"Des larves durcies, blanches puis grises, comme de petits morceaux de craie,"
+" restent dans les cellules."
+msgstr "تبقى في الخلايا يرقات متصلّبة، بيضاء ثم رمادية، كقطع طباشير صغيرة."
+
+msgid "Momies sur la planche"
+msgstr "مومياوات على اللوح"
+
+msgid "Les ouvrières sortent les momies : on en trouve devant la ruche."
+msgstr "تُخرج الشغالات المومياوات: فتوجد أمام الخلية."
+
+msgid "Couvain réduit"
+msgstr "حضنة متقلّصة"
+
+msgid "La colonie perd des générations d'abeilles mais survit souvent."
+msgstr "تفقد الطائفة أجيالًا من النحل لكنها تنجو غالبًا."
+
+msgid "Ruche aérée"
+msgstr "خلية مهوّاة"
+
+msgid "Moins d'humidité : le champignon se développe beaucoup moins."
+msgstr "رطوبة أقل: ينمو الفطر أقل بكثير."
+
+msgid "Couvain propre"
+msgstr "حضنة نظيفة"
+
+msgid ""
+"Les ouvrières ont nettoyé les cellules ; les nouvelles larves sont saines."
+msgstr "نظّفت الشغالات الخلايا؛ واليرقات الجديدة سليمة."
+
+msgid ""
+"Lutte contre le varroa, qui transmet le virus : traitement anti-varroa et "
+"suivi du taux d'infestation."
+msgstr "مكافحة الفاروا الناقل للفيروس: علاج ضد الفاروا ومتابعة نسبة الإصابة."
+
+msgid "Virus discret"
+msgstr "فيروس خفي"
+
+msgid ""
+"Le virus est présent mais ne se voit pas tant qu'il y a peu de varroas."
+msgstr "الفيروس موجود لكنه لا يظهر ما دام الفاروا قليلًا."
+
+msgid "Premières ailes froissées"
+msgstr "أولى الأجنحة المجعّدة"
+
+msgid "Des abeilles naissent avec des ailes chiffonnées et un abdomen court."
+msgstr "يولد نحل بأجنحة مجعّدة وبطن قصير."
+
+msgid "Rampantes devant la ruche"
+msgstr "زاحفة أمام الخلية"
+
+msgid "Les abeilles malades ne volent pas et sont rejetées hors de la ruche."
+msgstr "النحل المريض لا يطير ويُطرد خارج الخلية."
+
+msgid "Colonie qui s'éteint"
+msgstr "طائفة تنقرض"
+
+msgid "Trop d'abeilles ne peuvent plus travailler : la colonie s'effondre."
+msgstr "عدد كبير من النحل لم يعد قادرًا على العمل: فتنهار الطائفة."
+
+msgid "Varroas éliminés"
+msgstr "القضاء على الفاروا"
+
+msgid "Sans varroa, le virus se transmet beaucoup moins."
+msgstr "دون الفاروا ينتقل الفيروس أقل بكثير."
+
+msgid "Naissances normales"
+msgstr "ولادات طبيعية"
+
+msgid "Les nouvelles abeilles ont des ailes bien formées."
+msgstr "النحل الجديد بأجنحة سليمة التكوين."
+
+msgid ""
+"Pièges sélectifs au printemps, muselière ou grille devant l'entrée, et "
+"signalement des nids pour destruction."
+msgstr ""
+"مصائد انتقائية في الربيع، وكمامة أو شبكة أمام المدخل، والإبلاغ عن الأعشاش "
+"لإتلافها."
+
+msgid "Premiers frelons"
+msgstr "أولى الدبابير"
+
+msgid "Quelques frelons chassent en vol stationnaire devant la ruche."
+msgstr "بضعة دبابير تصطاد وهي تحلّق ثابتة أمام الخلية."
+
+msgid "Butineuses bloquées"
+msgstr "السارحات محاصرة"
+
+msgid ""
+"Les abeilles n'osent plus sortir : le pollen et le nectar rentrent moins."
+msgstr "لم يعد النحل يجرؤ على الخروج: فيقلّ دخول حبوب اللقاح والرحيق."
+
+msgid "Réserves vides"
+msgstr "مخزون فارغ"
+
+msgid "Les cellules de pollen se vident, la reine pond moins."
+msgstr "تفرغ خلايا حبوب اللقاح وتقلّ وضع الملكة."
+
+msgid "Colonie trop faible"
+msgstr "طائفة ضعيفة جدًا"
+
+msgid "La colonie entre en hiver avec trop peu d'abeilles et de réserves."
+msgstr "تدخل الطائفة الشتاء بنحل ومخزون قليلين جدًا."
+
+msgid "Entrée protégée"
+msgstr "مدخل محميّ"
+
+msgid "Les pièges et la muselière réduisent la pression des frelons."
+msgstr "تقلّل المصائد والكمامة ضغط الدبابير."
+
+msgid "Butinage reparti"
+msgstr "عودة السروح"
+
+msgid "Les abeilles ressortent et les réserves remontent."
+msgstr "يخرج النحل من جديد ويرتفع المخزون."
+
+msgid ""
+"Déclaration obligatoire aux services vétérinaires, pièges à coléoptères, "
+"colonie resserrée et forte."
+msgstr "إبلاغ إلزامي للمصالح البيطرية، ومصائد للخنافس، وطائفة متراصّة وقوية."
+
+msgid "Quelques coléoptères"
+msgstr "بعض الخنافس"
+
+msgid "Les adultes se cachent dans les coins de la ruche."
+msgstr "تختبئ الخنافس البالغة في زوايا الخلية."
+
+msgid "Larves dans les cadres"
+msgstr "يرقات في الإطارات"
+
+msgid ""
+"Les larves du coléoptère creusent les rayons et mangent pollen, miel et "
+"couvain."
+msgstr "تحفر يرقات الخنفساء الأقراص وتأكل حبوب اللقاح والعسل والحضنة."
+
+msgid "Miel qui fermente"
+msgstr "عسل يتخمّر"
+
+msgid "Le miel coule, mousse et sent l'orange pourrie."
+msgstr "يسيل العسل ويرغو وتفوح منه رائحة البرتقال المتعفن."
+
+msgid "Ruche abandonnée"
+msgstr "خلية مهجورة"
+
+msgid "Les abeilles quittent la ruche, devenue inutilisable."
+msgstr "يهجر النحل الخلية التي أصبحت غير صالحة."
+
+msgid "Pièges posés"
+msgstr "تم وضع المصائد"
+
+msgid ""
+"Les coléoptères sont piégés et la colonie, resserrée, défend mieux ses "
+"cadres."
+msgstr "تُصاد الخنافس، والطائفة المتراصّة تدافع عن إطاراتها بشكل أفضل."
+
+msgid "Cadres protégés"
+msgstr "إطارات محمية"
+
+msgid "Plus de nouvelles galeries : les rayons sont réparés."
+msgstr "لا أنفاق جديدة: وتُصلَح الأقراص."
+
+msgid "Abeilles atteintes"
+msgstr "النحل المصاب"
+
+msgid "Pression des frelons"
+msgstr "ضغط الدبابير"
+
+#, python-format
+msgid "S%(n)s"
+msgstr "%(n)s"
+
+#, python-format
+msgid "Semaine %(n)s"
+msgstr "الأسبوع %(n)s"
+
+#, python-format
+msgid "Semaine %(t)s sur %(s)s"
+msgstr "الأسبوع %(t)s من %(s)s"
+
+#, python-format
+msgid "%(d)s %% depuis le départ"
+msgstr "%(d)s %% منذ البداية"
+
+msgid ", après traitement"
+msgstr "، بعد العلاج"
+
+#, python-format
+msgid "Action en semaine %(n)s"
+msgstr "الإجراء في الأسبوع %(n)s"
+
+msgid "Moment idéal pour agir"
+msgstr "أفضل وقت للتدخّل"
+
+msgid "Passez en « Avec traitement » pour voir la différence."
+msgstr "انتقل إلى «مع العلاج» لترى الفرق."
+
+msgid "Mettre en pause"
+msgstr "إيقاف مؤقت"
+
+#, python-format
+msgid "%(l)s : %(n)s abeilles"
+msgstr "%(l)s: %(n)s نحلة"
+
+msgid "Miel"
+msgstr "عسل"
+
+msgid "Pollen"
+msgstr "حبوب اللقاح"
+
+msgid "Couvain operculé"
+msgstr "حضنة مغلقة"
+
+msgid "Jeune larve"
+msgstr "يرقة صغيرة"
+
+msgid "Cellule vide"
+msgstr "خلية فارغة"
+
+msgid "Cire neuve"
+msgstr "شمع جديد"
+
+msgid "Opercule percé"
+msgstr "غطاء مثقوب"
+
+msgid "Opercule affaissé, percé"
+msgstr "غطاء منخسف ومثقوب"
+
+msgid "Larve tordue, jaunie"
+msgstr "يرقة ملتوية مصفرّة"
+
+msgid "Larve momifiée"
+msgstr "يرقة محنّطة"
+
+msgid "Galeries de larves"
+msgstr "أنفاق اليرقات"
+
+msgid "Coléoptère"
+msgstr "خنفساء"
+
+msgid "Cire neuve (après transvasement)"
+msgstr "شمع جديد (بعد النقل)"
+
+msgid "Varroa sur une abeille"
+msgstr "فاروا على نحلة"
+
+msgid "Abeille aux ailes froissées"
+msgstr "نحلة بأجنحة مجعّدة"
+
+msgid "touchée"
+msgstr "مصاب"
+
+msgid "Où la maladie frappe"
+msgstr "أين يضرب المرض"
+
+msgid "Parties touchées :"
+msgstr "الأجزاء المصابة:"
+
+msgid ", "
+msgstr "، "
+
+msgid ""
+"Cliquez sur un point doré de l'abeille, ou choisissez une partie dans la "
+"liste. Les points rouges sont les parties touchées."
+msgstr ""
+"انقر على نقطة ذهبية على النحلة، أو اختر جزءًا من القائمة. النقاط الحمراء هي "
+"الأجزاء المصابة."
+
+msgid "Partie touchée par la maladie"
+msgstr "جزء أصابه المرض"
+
+msgid "Partie de l'abeille"
+msgstr "جزء من النحلة"
+
+msgid "À surveiller :"
+msgstr "ما يجب مراقبته:"
+
+msgid "Avec la maladie"
+msgstr "مع المرض"
+
+msgid "Abeille saine : rien d'anormal ici"
+msgstr "نحلة سليمة: لا شيء غير طبيعي هنا"
+
+#, python-format
+msgid "%(p)s (partie touchée)"
+msgstr "%(p)s (جزء مصاب)"
+
+msgid ""
+"La vue <strong>Évolution dans la ruche</strong> arrive à la prochaine étape."
+msgstr "عرض <strong>التطور داخل الخلية</strong> قادم في المرحلة التالية."
+
+msgid "Parasite"
+msgstr "طفيلي"
+
+msgid "Bactérie"
+msgstr "بكتيريا"
+
+msgid "Champignon"
+msgstr "فطر"
+
+msgid "Virus"
+msgstr "فيروس"
+
+msgid "Prédateur"
+msgstr "مفترس"
+
+msgid "%%(n)s abeilles"
+msgstr "%%(n)s نحلة"
+
+msgid "%%(n)s an(s)"
+msgstr "%%(n)s سنة"
+
+msgid "%%(n)s contrôle(s) en retard"
+msgstr "%%(n)s فحص متأخر"
+
+msgid "%%(n)s dans les %%(j)s prochains jours"
+msgstr "%%(n)s خلال الأيام %%(j)s القادمة"
+
+msgid "%%(n)s prévu(s) aujourd'hui"
+msgstr "%%(n)s مقرر اليوم"
+
+msgid "%%(z)s — %%(t)s °C, %%(h)s %%%% d'humidité"
+msgstr "%%(z)s — %%(t)s °م، رطوبة %%(h)s %%%%"
+
+msgid "**%%(m)s** est le plus probable (%%(p)s), niveau de risque **%%(r)s**."
+msgstr "**%%(m)s** هو الأرجح (%%(p)s)، ومستوى الخطر **%%(r)s**."
+
+msgid ""
+"Attention : %%(m)s est une maladie à signaler aux services vétérinaires."
+msgstr "تنبيه: %%(m)s مرض يجب الإبلاغ عنه للمصالح البيطرية."
+
+msgid "Ce qui a pesé pour le risque : %%(l)s."
+msgstr "ما أثّر في الخطر: %%(l)s."
+
+msgid "Diagnostic guidé de %%(r)s"
+msgstr "تشخيص موجَّه لـ %%(r)s"
+
+msgid "Diagnostiquer %%(r)s"
+msgstr "تشخيص %%(r)s"
+
+msgid "Explorer %%(v1)s en 3D"
+msgstr "استكشف %%(v1)s بالأبعاد الثلاثة"
+
+msgid "Fiche : %%(m)s"
+msgstr "بطاقة: %%(m)s"
+
+msgid "Fiche complète : %%(m)s"
+msgstr "البطاقة الكاملة: %%(m)s"
+
+msgid "Gravité %%(g)s/5."
+msgstr "الخطورة %%(g)s/5."
+
+msgid "Gravité %%(v1)s sur 5"
+msgstr "الخطورة %%(v1)s من 5"
+
+msgid "Il manque %%(x)s."
+msgstr "ينقص %%(x)s."
+
+msgid "L'analyse IA n°%%(n)s a été supprimée."
+msgstr "تم حذف تحليل الذكاء الاصطناعي رقم %%(n)s."
+
+msgid "Le contrôle doit être après le %%(d)s."
+msgstr "يجب أن يكون الفحص بعد %%(d)s."
+
+msgid "Le suivi #%%(n)s a été ajouté avec succès."
+msgstr "تمت إضافة المتابعة رقم %%(n)s بنجاح."
+
+msgid "Le suivi #%%(n)s a été modifié avec succès."
+msgstr "تم تعديل المتابعة رقم %%(n)s بنجاح."
+
+msgid "Le suivi #%%(n)s a été supprimé."
+msgstr "تم حذف المتابعة رقم %%(n)s."
+
+msgid "Les signes de %%(m)s :"
+msgstr "علامات %%(m)s:"
+
+msgid "Lire la fiche %%(v1)s"
+msgstr "اقرأ بطاقة %%(v1)s"
+
+msgid "Modifier le suivi #%%(n)s"
+msgstr "تعديل المتابعة رقم %%(n)s"
+
+msgid "Modifier le suivi %%(v1)s"
+msgstr "تعديل المتابعة %%(v1)s"
+
+msgid "Nouveau suivi pour %%(r)s"
+msgstr "متابعة جديدة لـ %%(r)s"
+
+msgid "Photo analysée par l'IA : varroa %%(p)s"
+msgstr "صورة حلّلها الذكاء الاصطناعي: فاروا %%(p)s"
+
+msgid "Pour l'instant, je pense à : %%(m)s (%%(p)s)."
+msgstr "حتى الآن أفكّر في: %%(m)s (%%(p)s)."
+
+msgid "Pour prévenir %%(m)s :"
+msgstr "للوقاية من %%(m)s:"
+
+msgid "Premier geste conseillé : %%(g)s."
+msgstr "الإجراء الأول الموصى به: %%(g)s."
+
+msgid "Probabilité de varroa sur l'abeille : **%%(p)s**. %%(m)s"
+msgstr "احتمال وجود الفاروا على النحلة: **%%(p)s**. %%(m)s"
+
+msgid "Que faire contre %%(m)s :"
+msgstr "ماذا تفعل ضد %%(m)s:"
+
+msgid "Question %%(n)s : %%(q)s"
+msgstr "السؤال %%(n)s: %%(q)s"
+
+msgid ""
+"Ruche %%(r)s, c'est noté. Avez-vous une photo rapprochée d'une abeille de "
+"cette ruche ? Envoyez-la avec le bouton photo, ou passez cette étape."
+msgstr ""
+"الخلية %%(r)s، تمّ. هل لديك صورة قريبة لنحلة من هذه الخلية؟ أرسلها بزر "
+"الصورة، أو تخطَّ هذه الخطوة."
+
+msgid "Suivi #%%(n)s ajouté."
+msgstr "أُضيفت المتابعة رقم %%(n)s."
+
+msgid "Suivi #%%(n)s modifié."
+msgstr "عُدّلت المتابعة رقم %%(n)s."
+
+msgid "Suivi #%%(n)s supprimé."
+msgstr "حُذفت المتابعة رقم %%(n)s."
+
+msgid "Supprimer l'analyse %%(v1)s"
+msgstr "حذف التحليل %%(v1)s"
+
+msgid "Supprimer le suivi %%(v1)s"
+msgstr "حذف المتابعة %%(v1)s"
+
+msgid "Sélectionner le suivi %%(v1)s"
+msgstr "تحديد المتابعة %%(v1)s"
+
+msgid "Voilà mon diagnostic pour la ruche %%(r)s après %%(n)s questions."
+msgstr "هذا تشخيصي للخلية %%(r)s بعد %%(n)s أسئلة."
+
+msgid "Voir l'analyse %%(v1)s"
+msgstr "عرض التحليل %%(v1)s"
+
+msgid "Voir le suivi %%(v1)s"
+msgstr "عرض المتابعة %%(v1)s"
+
+msgid "dernier contrôle il y a %%(n)s jours"
+msgstr "آخر فحص منذ %%(n)s يومًا"
+
+msgid "S%%(n)s"
+msgstr "%%(n)s"
+
+msgid "Semaine %%(n)s"
+msgstr "الأسبوع %%(n)s"
+
+msgid "Semaine %%(t)s sur %%(s)s"
+msgstr "الأسبوع %%(t)s من %%(s)s"
+
+msgid "%%(d)s %%%% depuis le départ"
+msgstr "%%(d)s %%%% منذ البداية"
+
+msgid "Action en semaine %%(n)s"
+msgstr "الإجراء في الأسبوع %%(n)s"
+
+msgid "%%(l)s : %%(n)s abeilles"
+msgstr "%%(l)s: %%(n)s نحلة"
+
+msgid "%%(p)s (partie touchée)"
+msgstr "%%(p)s (جزء مصاب)"
+
+#, python-format
+msgid "contrôle en retard de %(n)s jour"
+msgid_plural "contrôle en retard de %(n)s jours"
+msgstr[0] "فحص متأخر بـ %(n)s يوم"
+msgstr[1] "فحص متأخر بـ %(n)s يوم"
+msgstr[2] "فحص متأخر بـ %(n)s يوم"
+msgstr[3] "فحص متأخر بـ %(n)s أيام"
+msgstr[4] "فحص متأخر بـ %(n)s يومًا"
+msgstr[5] "فحص متأخر بـ %(n)s يوم"
+
+#, python-format
+msgid "%(n)s suivi supprimé."
+msgid_plural "%(n)s suivis supprimés."
+msgstr[0] "تم حذف %(n)s متابعة."
+msgstr[1] "تم حذف %(n)s متابعة."
+msgstr[2] "تم حذف %(n)s متابعة."
+msgstr[3] "تم حذف %(n)s متابعات."
+msgstr[4] "تم حذف %(n)s متابعة."
+msgstr[5] "تم حذف %(n)s متابعة."

@@ -8,6 +8,12 @@
    Mêmes règles que SuiviSanitaire.clean() côté serveur (le serveur vérifie toujours).
    ========================================================================== */
 (function () {
+    // Textes traduits (fr / en / ar) fournis par la page ; à défaut, le français
+    const T = (cle, defaut, valeurs) => {
+        let t = (window.SS_TEXTES && window.SS_TEXTES[cle]) || defaut;
+        for (const k in (valeurs || {})) t = t.split("%(" + k + ")s").join(valeurs[k]);
+        return t;
+    };
     "use strict";
 
     const panel = document.getElementById("regles");
@@ -26,31 +32,31 @@
         date() {
             const d = date("date_suivi");
             if (!d) return { etat: "idle" };
-            if (d > today()) return { etat: "bad", msg: "La date choisie est dans le futur.", champs: ["date_suivi"] };
+            if (d > today()) return { etat: "bad", msg: T("futur", "La date choisie est dans le futur."), champs: ["date_suivi"] };
             return { etat: "ok" };
         },
         traitement() {
             const type = val("type_traitement"), dose = val("dose"), dt = date("date_traitement"), ds = date("date_suivi");
             if (!type && !dose && !dt) return { etat: "idle" };
-            if (dt && ds && dt < ds) return { etat: "bad", msg: "Le traitement est daté avant le suivi.", champs: ["date_traitement"] };
+            if (dt && ds && dt < ds) return { etat: "bad", msg: T("trait_avant", "Le traitement est daté avant le suivi."), champs: ["date_traitement"] };
             if (type && dose && dt) return { etat: "ok" };
             const manque = [];
-            if (!type) manque.push("le produit");
-            if (!dose) manque.push("la dose");
-            if (!dt) manque.push("la date");
-            return { etat: "pending", msg: "Il manque " + manque.join(" et ") + ".", champs: [] };
+            if (!type) manque.push(T("le_produit", "le produit"));
+            if (!dose) manque.push(T("la_dose", "la dose"));
+            if (!dt) manque.push(T("la_date", "la date"));
+            return { etat: "pending", msg: T("il_manque", "Il manque %(x)s.", { x: manque.join(T("et", " et ")) }), champs: [] };
         },
         controle() {
             const ds = date("date_suivi"), dc = date("date_prochain_controle");
             if (!dc) return { etat: "idle" };
-            if (!ds) return { etat: "pending", msg: "Choisissez d'abord la date du suivi." };
-            if (dc <= ds) return { etat: "bad", msg: "Le contrôle doit être après le " + ds.toLocaleDateString("fr-FR") + ".", champs: ["date_prochain_controle"] };
+            if (!ds) return { etat: "pending", msg: T("date_dabord", "Choisissez d'abord la date du suivi.") };
+            if (dc <= ds) return { etat: "bad", msg: T("controle_apres", "Le contrôle doit être après le %(d)s.", { d: ds.toLocaleDateString(window.SS_LANGUE === "ar" ? "ar-TN" : window.SS_LANGUE === "en" ? "en-GB" : "fr-FR") }), champs: ["date_prochain_controle"] };
             return { etat: "ok" };
         },
         risque() {
             const etat = val("etat_sante"), risque = val("niveau_risque");
             if (!etat || !risque) return { etat: "idle" };
-            if (etat === "Critique" && risque === "Faible") return { etat: "bad", msg: "Choisissez un risque moyen ou élevé.", champs: ["niveau_risque"] };
+            if (etat === "Critique" && risque === "Faible") return { etat: "bad", msg: T("risque_min", "Choisissez un risque moyen ou élevé."), champs: ["niveau_risque"] };
             return { etat: "ok" };
         },
     };
@@ -150,7 +156,7 @@
             sfx("erreur");
             fautive.classList.remove("shake"); void fautive.offsetWidth; fautive.classList.add("shake");
             fautive.scrollIntoView({ behavior: "smooth", block: "center" });
-            window.BeeFlow && BeeFlow.toast("Corrigez la règle en rouge avant d'enregistrer.", "error");
+            window.BeeFlow && BeeFlow.toast(T("corrigez", "Corrigez la règle en rouge avant d'enregistrer."), "error");
         }
     });
 })();

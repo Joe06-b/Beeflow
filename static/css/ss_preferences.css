@@ -1,0 +1,133 @@
+/* ==========================================================================
+   SUIVI SANITAIRE — préférences d'affichage : mode sombre + arabe (RTL)
+   Chargé uniquement par les pages du module : le reste de BeeFlow n'est pas concerné.
+   Le mode sombre redéfinit les variables de beeflow.css, puis corrige les quelques couleurs écrites en dur.
+   ========================================================================== */
+
+/* ---------- Barre de réglages ---------- */
+.ss-prefs { position: fixed; left: 22px; bottom: 22px; z-index: 890; display: flex; align-items: center; gap: 2px;
+  padding: 5px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.ss-prefs a, .ss-prefs button { min-width: 36px; height: 36px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent;
+  display: grid; place-items: center; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; cursor: var(--cursor-pointer); }
+.ss-prefs a:hover, .ss-prefs button:hover { background: var(--wax); color: var(--ink); }
+.ss-prefs a.is-actif { background: var(--honey); color: #2B1B0F; }
+.ss-prefs a:focus-visible, .ss-prefs button:focus-visible { outline: none; box-shadow: var(--ring); }
+.ss-prefs-ar { font-size: 16px !important; font-family: "Segoe UI", "Noto Naskh Arabic", "Arial", sans-serif; }
+.ss-prefs-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.ss-prefs svg { width: 18px; height: 18px; }
+.ss-ico-soleil { display: none; }
+html[data-ss-theme="dark"] .ss-ico-soleil { display: block; }
+html[data-ss-theme="dark"] .ss-ico-lune { display: none; }
+@media (max-width: 720px) { .ss-prefs { left: 12px; bottom: 12px; } }
+@media print { .ss-prefs { display: none; } }
+
+/* ---------- Mode sombre : variables de la charte ---------- */
+html[data-ss-theme="dark"] {
+  color-scheme: dark;
+  --propolis: #F6ECDD;          /* en clair, propolis sert surtout de couleur de TITRE : elle devient claire */
+  --ss-fond-sombre: #0F0A07;    /* ... et les éléments qui l'utilisaient comme FOND la retrouvent ci-dessous */
+  --brown: #D9A86C;
+  --brown-2: #C9965E;
+  --honey: #E9B949;
+  --honey-2: #8C6A22;
+  --honey-ink: #F2CB6B;
+  --wax: #2A2017;
+  --paper: #17110C;
+  --white: #211912;
+  --line: #3B2D21;
+  --line-2: #2F241A;
+  --ink: #F3E9DA;
+  --muted: #BCA992;
+  --good: #8BD39A;  --good-bg: #1C3322;
+  --warn: #F0C062;  --warn-bg: #3A2D12;
+  --bad:  #F4978A;  --bad-bg:  #401E1A;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 32px -18px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, .9);
+}
+html[data-ss-theme="dark"] body { background-color: var(--paper); color: var(--ink); }
+/* fond alvéolé de la page : on l'atténue */
+html[data-ss-theme="dark"] body::before, html[data-ss-theme="dark"] .front-main::before { opacity: .08; }
+html[data-ss-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
+
+/* ---------- Mode sombre : éléments qui utilisaient propolis comme FOND ---------- */
+html[data-ss-theme="dark"] .sidebar, html[data-ss-theme="dark"] .front-footer, html[data-ss-theme="dark"] .welcome,
+html[data-ss-theme="dark"] .atlas-featured, html[data-ss-theme="dark"] .page-enter-chip { background: var(--ss-fond-sombre); }
+html[data-ss-theme="dark"] .btn-dark { background: var(--honey); border-color: var(--honey); color: #2B1B0F; }
+html[data-ss-theme="dark"] .hex-dark, html[data-ss-theme="dark"] .pagination .is-current,
+html[data-ss-theme="dark"] .chip.is-active { background: #3A2C12; border-color: #5A4420; color: var(--honey); }
+html[data-ss-theme="dark"] .ia-spin { background: #2B1B0F; }
+/* texte foncé sur fond miel (le miel reste le même en sombre) */
+html[data-ss-theme="dark"] .btn-honey, html[data-ss-theme="dark"] .btn-primary, html[data-ss-theme="dark"] .hex-honey,
+html[data-ss-theme="dark"] .profile .hex, html[data-ss-theme="dark"] .ia-steps li::before, html[data-ss-theme="dark"] .atlas-3d-btn,
+html[data-ss-theme="dark"] .atlas-3d-btn:hover { color: #2B1B0F; }
+html[data-ss-theme="dark"] ::selection { color: #2B1B0F; background: var(--honey); }
+html[data-ss-theme="dark"] .logo span, html[data-ss-theme="dark"] .front-logo span, html[data-ss-theme="dark"] .welcome h1 { color: #FFF9ED; }
+html[data-ss-theme="dark"] .topbar { background: rgba(33, 25, 18, .88); }
+
+/* ---------- Mode sombre : couleurs écrites en dur dans les feuilles du module ---------- */
+html[data-ss-theme="dark"] .table th, html[data-ss-theme="dark"] table th { background: #2A2017; }
+html[data-ss-theme="dark"] .table tbody tr:hover, html[data-ss-theme="dark"] .table tr.is-selected { background: #261C14; }
+html[data-ss-theme="dark"] .badge.is-neutral { background: #2F241A; }
+html[data-ss-theme="dark"] .tabs { background: #2A2017; }
+html[data-ss-theme="dark"] .hex:not(.hex-honey):not(.hex-dark) { background: #3A2C12; color: var(--honey-ink); }
+html[data-ss-theme="dark"] .field.has-error .bf-input, html[data-ss-theme="dark"] .field.has-error .bf-select { background: #2A1512; }
+html[data-ss-theme="dark"] .ss-facts-row > div { background: #1A130D; }
+html[data-ss-theme="dark"] .ss-next.is-late { border-color: #6A2E26; }
+html[data-ss-theme="dark"] .ss-rank-bar, html[data-ss-theme="dark"] .evo-bar, html[data-ss-theme="dark"] .grav-cells i:not(.on) { background: #3B2D21; }
+html[data-ss-theme="dark"] .ss-rule-icon { background: #3B2D21; }
+html[data-ss-theme="dark"] .ss-rules li.is-ok { color: #A9DDB2; }
+html[data-ss-theme="dark"] .ss-rules li.is-pending { color: #F2D08A; }
+html[data-ss-theme="dark"] .ss-rules li.is-bad { color: #F6B0A6; }
+html[data-ss-theme="dark"] .ss-rules-panel.is-complete { border-color: #2F5A37; }
+html[data-ss-theme="dark"] .evo-steps .evo-step-week { background: #2A2017; }
+html[data-ss-theme="dark"] .bf-input, html[data-ss-theme="dark"] .bf-select,
+html[data-ss-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html[data-ss-theme="dark"] select, html[data-ss-theme="dark"] textarea {
+  background-color: #1A130D; color: var(--ink); border-color: var(--line);
+}
+html[data-ss-theme="dark"] ::placeholder { color: #8E7C68; }
+html[data-ss-theme="dark"] .btn-dark { background: var(--honey); color: #2B1B0F; }
+html[data-ss-theme="dark"] .btn-honey { color: #2B1B0F; }
+html[data-ss-theme="dark"] .ia-drop { background: #1A130D; }
+html[data-ss-theme="dark"] .ia-symptomes li label:has(input:checked) { background: #3A2C12; }
+html[data-ss-theme="dark"] .ia-chip { background: #3A2C12; border-color: #5A4420; color: var(--ink); }
+html[data-ss-theme="dark"] .ia-photo-grid img { border-color: var(--line); }
+
+/* Butineuse */
+html[data-ss-theme="dark"] .bn { --bn-creme: #2A2017; --bn-ligne: #3B2D21; }
+html[data-ss-theme="dark"] .bn-panneau, html[data-ss-theme="dark"] .bn-saisie { background: #211912; }
+html[data-ss-theme="dark"] .bn-fil, html[data-ss-theme="dark"] .bn-choix { background: #17110C; }
+html[data-ss-theme="dark"] .bn-msg.bot, html[data-ss-theme="dark"] .bn-carte, html[data-ss-theme="dark"] .bn-ecrit,
+html[data-ss-theme="dark"] .bn-liens a:not(:first-child), html[data-ss-theme="dark"] .bn-choix button { background: #2A2017; color: var(--ink); }
+html[data-ss-theme="dark"] .bn-msg.bot strong { color: var(--honey-ink); }
+html[data-ss-theme="dark"] .bn-msg.moi { background: #4A3420; }
+html[data-ss-theme="dark"] .bn-saisie input[type=text] { background: #17110C; }
+html[data-ss-theme="dark"] .bn-tete { background: #0D0906; }
+
+/* ---------- Arabe : lecture de droite à gauche (contenu du module seulement) ---------- */
+html[data-ss-rtl] .front-main, html[data-ss-rtl] main.main, html[data-ss-rtl] .bn-panneau { direction: rtl; }
+html[data-ss-rtl] .front-main, html[data-ss-rtl] main.main, html[data-ss-rtl] .bn {
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, var(--font-body);
+}
+html[data-ss-rtl] .front-main h1, html[data-ss-rtl] .front-main h2, html[data-ss-rtl] .front-main h3,
+html[data-ss-rtl] main.main h1, html[data-ss-rtl] main.main h2, html[data-ss-rtl] main.main h3 {
+  font-family: "Segoe UI", "Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, var(--font-display);
+}
+/* les flèches « suivant » pointent vers la gauche en arabe */
+html[data-ss-rtl] .breadcrumb .ico, html[data-ss-rtl] .pagination .ico { transform: scaleX(-1); }
+/* les nombres, codes et dates restent lisibles de gauche à droite */
+html[data-ss-rtl] .num, html[data-ss-rtl] .hive-id, html[data-ss-rtl] code { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- Mode sombre : bandeaux et carte mise en avant de l'atlas ---------- */
+html[data-ss-theme="dark"] .notice.is-bad { border-color: #6A2E26; color: #F6B0A6; }
+html[data-ss-theme="dark"] .notice.is-warn { border-color: #5A4420; color: #F2D08A; }
+html[data-ss-theme="dark"] .notice.is-good { border-color: #2F5A37; color: #A9DDB2; }
+html[data-ss-theme="dark"] .atlas-featured h2 { color: #FFF9ED; }
+html[data-ss-theme="dark"] .btn-outline-light { color: #F3E9DA; border-color: rgba(255, 249, 237, .35); }
+
+/* En arabe, les textes restés en français (fiches de l'atlas, noms de maladies, saisies)
+   gardent leur sens de lecture : la direction suit le contenu de chaque paragraphe. */
+html[data-ss-rtl] .front-main :is(p, h2, h3, h4, li, th, td, dd, blockquote, em),
+html[data-ss-rtl] main.main :is(p, h2, h3, h4, li, th, td, dd, blockquote, em) {
+  unicode-bidi: plaintext;
+}

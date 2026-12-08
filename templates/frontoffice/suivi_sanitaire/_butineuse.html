@@ -1,0 +1,45 @@
+{% load i18n %}
+{% load static %}
+{# Butineuse, l'abeille assistante du Suivi sanitaire. À inclure à la fin du bloc content d'une page du module. #}
+<link rel="stylesheet" href="{% static 'css/butineuse.css' %}?v=1">
+
+<div class="bn" id="butineuse" data-url="{% url 'suivi_sanitaire:butineuse' %}">
+  <form class="bn-csrf" hidden>{% csrf_token %}</form>
+
+  <button type="button" class="bn-lanceur" aria-controls="bn-panneau" aria-expanded="false" aria-label="{% translate "Ouvrir Butineuse, l'abeille assistante" %}">
+    <span class="bn-bulle-aide" aria-hidden="true">{% translate "Besoin d'aide ?" %}</span>
+    {% include "frontoffice/suivi_sanitaire/_butineuse_abeille.html" %}
+  </button>
+
+  <section class="bn-panneau" id="bn-panneau" role="dialog" aria-label="{% translate "Butineuse, l'abeille assistante" %}" hidden>
+    <header class="bn-tete">
+      <span class="bn-avatar">{% include "frontoffice/suivi_sanitaire/_butineuse_abeille.html" %}</span>
+      <div>
+        <strong>{% translate "Butineuse" %}</strong>
+        <small><span class="bn-point"></span> {% translate "Assistante sanitaire · hors ligne" %}</small>
+      </div>
+      <button type="button" class="bn-icone" data-bn="reset" title="{% translate "Nouvelle conversation" %}" aria-label="{% translate "Nouvelle conversation" %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="bn-icone" data-bn="fermer" title="{% translate "Fermer" %}" aria-label="{% translate "Fermer" %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="bn-fil" aria-live="polite"></div>
+    <div class="bn-choix"></div>
+
+    <form class="bn-saisie" autocomplete="off">
+      <label class="bn-icone bn-photo" title="{% translate "Envoyer une photo d'abeille" %}" aria-label="{% translate "Envoyer une photo d'abeille" %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <input type="file" accept="image/*" hidden>
+      </label>
+      <input type="text" name="message" placeholder="{% translate "Écrivez à Butineuse…" %}" maxlength="500" aria-label="{% translate "Votre message" %}">
+      <button type="submit" class="bn-envoyer" aria-label="{% translate "Envoyer" %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </section>
+</div>
+
+<script src="{% static 'js/butineuse.js' %}?v=1" defer></script>

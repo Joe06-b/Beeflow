@@ -1,0 +1,112 @@
+/* ==========================================================================
+   MODULE SUIVI SANITAIRE — MÉTIER IA (diagnostic par photo + symptômes)
+   Préfixe "ia-" : aucun conflit avec les modules de l'équipe.
+   Couleurs et composants : variables de beeflow.css.
+   ========================================================================== */
+
+/* ---------- Formulaire ---------- */
+.ia-drop { position: relative; display: grid; grid-template-columns: 148px 1fr; gap: 18px; align-items: center;
+  padding: 16px; border: 1.5px dashed var(--line); border-radius: var(--r); background: #FFFCF6; transition: border-color .2s, background .2s; }
+.ia-drop:hover, .ia-drop.is-over { border-color: var(--honey); background: var(--wax); }
+.ia-drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: var(--cursor-pointer); }
+.ia-drop-preview { width: 148px; height: 148px; border-radius: 12px; background: var(--paper) center/cover no-repeat;
+  display: grid; place-items: center; color: var(--muted); border: 1px solid var(--line-2); }
+.ia-drop-preview .ico { width: 34px; height: 34px; opacity: .55; }
+.ia-drop-preview.has-img .ico { display: none; }
+.ia-drop strong { display: block; color: var(--propolis); font-family: var(--font-display); font-size: 16px; }
+.ia-drop p { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.ia-drop-name { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--honey-ink); }
+
+.ia-symptomes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.ia-symptomes li label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--white); cursor: var(--cursor-pointer); transition: border-color .15s, background .15s, box-shadow .15s; height: 100%; }
+.ia-symptomes li label:hover { border-color: var(--honey); }
+.ia-symptomes input { margin-top: 3px; accent-color: var(--brown); width: 16px; height: 16px; flex: none; }
+.ia-symptomes span strong { display: block; font-size: 14px; color: var(--ink); font-weight: 600; }
+.ia-symptomes span small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.ia-symptomes li label:has(input:checked) { border-color: var(--honey); background: #FFF6DE; box-shadow: 0 0 0 2px rgba(233,185,73,.35) inset; }
+.ia-count { font-size: 13px; color: var(--muted); }
+.ia-count b { color: var(--propolis); }
+
+.ia-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: s; font-size: 13.5px; color: var(--muted); }
+.ia-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; counter-increment: s; }
+.ia-steps li::before { content: counter(s); width: 26px; height: 30px; clip-path: var(--hex); background: var(--honey); color: var(--propolis);
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.ia-steps strong { color: var(--propolis); }
+.ia-model { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-2); font-size: 13.5px; }
+.ia-model:first-of-type { border-top: none; }
+.ia-model small { display: block; color: var(--muted); font-size: 12px; }
+.ia-mini-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ia-mini-list a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; }
+.ia-mini-list a:hover { background: var(--wax); }
+.ia-loading { display: none; }
+.is-busy .ia-loading { display: inline-flex; align-items: center; gap: 10px; }
+.is-busy .ia-idle { display: none; }
+.ia-spin { width: 16px; height: 18px; clip-path: var(--hex); background: var(--propolis); animation: ia-spin 1s linear infinite; }
+@keyframes ia-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Résultat ---------- */
+.ia-hero { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.ia-hero .hex { width: 70px; height: 80px; }
+.ia-hero .hex .ico { width: 30px; height: 30px; }
+.ia-hero h2 { font-size: 26px; }
+.ia-hero p { color: var(--muted); margin-top: 4px; }
+.ia-conf { font-family: var(--font-display); font-weight: 700; color: var(--honey-ink); }
+
+.ia-bars { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.ia-bar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 6px; }
+.ia-bar-top a { font-weight: 600; color: var(--propolis); }
+.ia-bar-top a:hover { color: var(--honey-ink); text-decoration: underline; }
+.ia-bar-top b { font-variant-numeric: tabular-nums; }
+.ia-track { height: 10px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
+.ia-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--honey-2), var(--honey)); width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.ia-bars li:first-child .ia-fill { background: linear-gradient(90deg, var(--honey), var(--brown-2)); }
+.ia-fill.r-Faible { background: var(--good); }
+.ia-fill.r-Moyen { background: #D9A13A; }
+.ia-fill.r-Eleve { background: var(--bad); }
+
+.ia-why { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.ia-why h3 { font-size: 15px; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.ia-why ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ia-why li { display: grid; grid-template-columns: 1fr 110px 48px; gap: 10px; align-items: center; font-size: 13.5px; }
+.ia-why li .ia-track { height: 7px; }
+.ia-why li .ia-fill { background: var(--brown-2); }
+.ia-why li.is-contre .ia-fill { background: #9CB59F; }
+.ia-why li b { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.ia-why .muted { font-size: 13.5px; }
+
+.ia-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ia-photo-grid figure { margin: 0; }
+.ia-photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line-2); background: var(--paper); }
+.ia-photo-grid figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.ia-gauge { margin-top: 16px; }
+.ia-gauge .ia-track { height: 12px; position: relative; overflow: visible; }
+.ia-gauge .ia-fill { background: linear-gradient(90deg, var(--good), #D9A13A 55%, var(--bad)); }
+.ia-gauge-seuil { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--propolis); }
+.ia-gauge-seuil::after { content: "seuil"; position: absolute; top: 18px; left: -12px; font-size: 11px; color: var(--muted); }
+
+.ia-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-chip { padding: 6px 11px; border-radius: 999px; background: #FFF6DE; border: 1px solid #F1DDA6; font-size: 13px; color: var(--propolis); }
+
+.ia-risk { text-align: center; padding: 8px 0 4px; }
+.ia-risk .hex { display: grid; place-items: center; width: 92px; height: 104px; margin: 0 auto 12px; }
+.ia-risk .hex .ico { width: 36px; height: 36px; }
+.ia-risk.r-Faible .hex { background: var(--good-bg); color: var(--good); }
+.ia-risk.r-Moyen .hex { background: var(--warn-bg); color: var(--warn); }
+.ia-risk.r-Eleve .hex { background: var(--bad-bg); color: var(--bad); }
+.ia-risk strong { display: block; font-family: var(--font-display); font-size: 28px; color: var(--propolis); }
+.ia-risk > span:not(.hex) { display: block; color: var(--muted); font-size: 13.5px; }
+.ia-aside-actions { display: flex; flex-direction: column; gap: 10px; }
+.ia-aside-actions .btn { width: 100%; }
+.ia-versions { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.ia-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 720px) {
+  .ia-drop { grid-template-columns: 1fr; }
+  .ia-drop-preview { width: 100%; height: 200px; }
+  .ia-photo-grid { grid-template-columns: 1fr; }
+  .ia-why li { grid-template-columns: 1fr 80px 38px; }
+  .ia-stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ia-fill { transition: none; } .ia-spin { animation: none; } }
