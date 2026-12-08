@@ -2,83 +2,76 @@ from datetime import date
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class EtatSante(models.TextChoices):
     """<<enumeration>> EtatSante"""
-    BON = "Bon", "Bon"
-    MOYEN = "Moyen", "Moyen"
-    CRITIQUE = "Critique", "Critique"
+    BON = "Bon", _("Bon")
+    MOYEN = "Moyen", _("Moyen")
+    CRITIQUE = "Critique", _("Critique")
 
 
 class NiveauRisque(models.TextChoices):
     """<<enumeration>> NiveauRisque"""
-    FAIBLE = "Faible", "Faible"
-    MOYEN = "Moyen", "Moyen"
-    ELEVE = "Eleve", "Élevé"
-
-
-# ------------------------------------------------------------------
-# TEMPORAIRE (en attendant l'intégration avec l'app Ruche de mon binôme)
-# Liste statique de ruches de test, utilisée pour la liste déroulante.
-# À SUPPRIMER le jour de l'intégration.
-# ------------------------------------------------------------------
-RUCHES_TEST = [
-    (1, "R-001"),
-    (2, "R-002"),
-    (3, "R-003"),
-    (4, "R-004"),
-    (5, "R-005"),
-]
+    FAIBLE = "Faible", _("Faible")
+    MOYEN = "Moyen", _("Moyen")
+    ELEVE = "Eleve", _("Élevé")
 
 
 class SuiviSanitaire(models.Model):
     # - id_suivi : int
     id_suivi = models.AutoField(primary_key=True)
 
-    # - id_ruche : int  -> association "Avoir" : 1 Ruche  ---  0..* SuiviSanitaire
-    # TEMPORAIRE : entier statique. Sera remplacé par une ForeignKey vers Ruche
-    # lors de l'intégration (voir commentaire en bas du fichier).
-    id_ruche = models.PositiveIntegerField(choices=RUCHES_TEST, verbose_name="Ruche")
+    # - ruche : association "Avoir" : 1 Ruche  ---  0..* SuiviSanitaire
+    # Clé étrangère vers la Ruche de rucheapp. La colonne en base reste "id_ruche"
+    # (même nom que dans le diagramme de classes). Supprimer une ruche supprime ses suivis.
+    ruche = models.ForeignKey(
+        "rucheapp.Ruche",
+        on_delete=models.CASCADE,
+        related_name="suivis",
+        db_column="id_ruche",
+        verbose_name=_("Ruche"),
+    )
 
     # - date_suivi : Date
-    date_suivi = models.DateField(default=date.today, verbose_name="Date du suivi")
+    date_suivi = models.DateField(default=date.today, verbose_name=_("Date du suivi"))
 
     # - etat_sante : EtatSante
     etat_sante = models.CharField(
         max_length=10,
         choices=EtatSante.choices,
         default=EtatSante.BON,
-        verbose_name="État de santé",
+        verbose_name=_("État de santé"),
     )
 
     # - maladie_detectee : String
     maladie_detectee = models.CharField(
-        max_length=150, blank=True, verbose_name="Maladie détectée"
+        max_length=150, blank=True, verbose_name=_("Maladie détectée")
     )
 
     # - symptomes : String
-    symptomes = models.TextField(blank=True, verbose_name="Symptômes")
+    symptomes = models.TextField(blank=True, verbose_name=_("Symptômes"))
 
     # - observation : String
-    observation = models.TextField(blank=True, verbose_name="Observation")
+    observation = models.TextField(blank=True, verbose_name=_("Observation"))
 
     # - type_traitement : String
     type_traitement = models.CharField(
-        max_length=150, blank=True, verbose_name="Type de traitement"
+        max_length=150, blank=True, verbose_name=_("Type de traitement")
     )
 
     # - dose : String
-    dose = models.CharField(max_length=100, blank=True, verbose_name="Dose")
+    dose = models.CharField(max_length=100, blank=True, verbose_name=_("Dose"))
 
     # - date_traitement : Date
     date_traitement = models.DateField(
-        null=True, blank=True, verbose_name="Date du traitement"
+        null=True, blank=True, verbose_name=_("Date du traitement")
     )
 
     # - date_prochain_controle : Date
     date_prochain_controle = models.DateField(
-        null=True, blank=True, verbose_name="Date du prochain contrôle"
+        null=True, blank=True, verbose_name=_("Date du prochain contrôle")
     )
 
     # - niveau_risque : NiveauRisque
@@ -86,40 +79,40 @@ class SuiviSanitaire(models.Model):
         max_length=10,
         choices=NiveauRisque.choices,
         default=NiveauRisque.FAIBLE,
-        verbose_name="Niveau de risque",
+        verbose_name=_("Niveau de risque"),
     )
 
     class Meta:
         db_table = "suivi_sanitaire"
-        verbose_name = "Suivi sanitaire"
-        verbose_name_plural = "Suivis sanitaires"
+        verbose_name = _("Suivi sanitaire")
+        verbose_name_plural = _("Suivis sanitaires")
         ordering = ["-date_suivi", "-id_suivi"]
 
     def __str__(self):
-        return f"Suivi #{self.id_suivi} – Ruche {self.get_id_ruche_display()} – {self.date_suivi}"
+        return f"Suivi #{self.id_suivi} – Ruche {self.ruche} – {self.date_suivi}"
 
     # ---------- Règles de validation (appelées par les formulaires / full_clean) ----------
     def clean(self):
         errors = {}
 
         if self.date_suivi and self.date_suivi > date.today():
-            errors["date_suivi"] = "La date du suivi ne peut pas être dans le futur."
+            errors["date_suivi"] = _("La date du suivi ne peut pas être dans le futur.")
 
         if self.date_traitement and self.date_suivi and self.date_traitement < self.date_suivi:
-            errors["date_traitement"] = "La date du traitement doit être postérieure ou égale à la date du suivi."
+            errors["date_traitement"] = _("La date du traitement doit être postérieure ou égale à la date du suivi.")
 
         if self.date_prochain_controle and self.date_suivi and self.date_prochain_controle <= self.date_suivi:
-            errors["date_prochain_controle"] = "Le prochain contrôle doit être après la date du suivi."
+            errors["date_prochain_controle"] = _("Le prochain contrôle doit être après la date du suivi.")
 
         # Un traitement saisi doit avoir une dose et une date
         if self.type_traitement and not self.dose:
-            errors["dose"] = "Indiquez la dose du traitement."
+            errors["dose"] = _("Indiquez la dose du traitement.")
         if self.type_traitement and not self.date_traitement:
-            errors["date_traitement"] = "Indiquez la date du traitement."
+            errors["date_traitement"] = _("Indiquez la date du traitement.")
 
         # Une ruche en état critique ne peut pas être classée à risque faible
         if self.etat_sante == EtatSante.CRITIQUE and self.niveau_risque == NiveauRisque.FAIBLE:
-            errors["niveau_risque"] = "Un état critique ne peut pas avoir un risque faible."
+            errors["niveau_risque"] = _("Un état critique ne peut pas avoir un risque faible.")
 
         if errors:
             raise ValidationError(errors)
@@ -138,7 +131,7 @@ class SuiviSanitaire(models.Model):
             self._remplace = self.remplace           # valeur annotée par services.avec_remplace()
         if getattr(self, "_remplace", None) is None:
             self._remplace = (
-                SuiviSanitaire.objects.filter(id_ruche=self.id_ruche)
+                SuiviSanitaire.objects.filter(ruche_id=self.ruche_id)
                 .filter(models.Q(date_suivi__gt=self.date_suivi)
                         | models.Q(date_suivi=self.date_suivi, id_suivi__gt=self.id_suivi))
                 .exists()
@@ -168,17 +161,74 @@ class SuiviSanitaire(models.Model):
         return (self.est_critique and not self.est_remplace) or self.controle_en_retard
 
 
-# ------------------------------------------------------------------
-# INTÉGRATION (plus tard) : remplacer le champ id_ruche ci-dessus par :
-#
-#     ruche = models.ForeignKey(
-#         "NomAppDeMonAmi.Ruche",
-#         on_delete=models.CASCADE,
-#         related_name="suivis",
-#         db_column="id_ruche",
-#         verbose_name="Ruche",
-#     )
-#
-# puis supprimer RUCHES_TEST, remplacer id_ruche par ruche dans forms/views/templates,
-# et refaire makemigrations / migrate.
-# ------------------------------------------------------------------
+# ===========================================================================
+# MÉTIER IA : analyse d'une ruche (photo + symptômes) -> maladie probable + niveau de risque
+# Une analyse peut être liée ensuite au suivi que l'apiculteur enregistre : la maladie et le
+# risque qu'il VALIDE dans ce suivi servent d'étiquettes réelles pour ré-entraîner le modèle 2.
+# ===========================================================================
+class StatutPhoto(models.TextChoices):
+    ABSENTE = "absente", _("Pas de photo")
+    ANALYSEE = "analysee", _("Photo analysée")
+    INCERTAINE = "incertaine", _("Résultat incertain")
+    NON_EXPLOITABLE = "non_exploitable", _("Photo inexploitable")
+    MODELE_ABSENT = "modele_absent", _("Modèle photo non installé")
+
+
+class AnalyseIA(models.Model):
+    id_analyse = models.AutoField(primary_key=True)
+    ruche = models.ForeignKey("rucheapp.Ruche", on_delete=models.CASCADE, related_name="analyses_ia", verbose_name=_("Ruche"))
+    suivi = models.ForeignKey(SuiviSanitaire, on_delete=models.SET_NULL, null=True, blank=True,
+                              related_name="analyses_ia", verbose_name=_("Suivi créé à partir de l'analyse"))
+    date_analyse = models.DateTimeField(auto_now_add=True, verbose_name=_("Date de l'analyse"))
+
+    # Modèle 1 : photo
+    photo = models.ImageField(upload_to="suivi_sanitaire/analyses/%Y/%m/", blank=True, verbose_name=_("Photo d'abeille"))
+    carte_zones = models.ImageField(upload_to="suivi_sanitaire/analyses/%Y/%m/", blank=True,
+                                    verbose_name=_("Zones qui ont influencé la décision"))
+    statut_photo = models.CharField(max_length=20, choices=StatutPhoto.choices, default=StatutPhoto.ABSENTE)
+    proba_varroa = models.FloatField(null=True, blank=True, verbose_name=_("Probabilité de varroa"))
+
+    # Entrées du modèle 2
+    symptomes = models.JSONField(default=list, blank=True, verbose_name=_("Symptômes cochés"))
+    observation = models.TextField(blank=True, verbose_name=_("Observation"))
+    caracteristiques = models.JSONField(default=dict, blank=True, verbose_name=_("Valeurs envoyées au modèle"))
+
+    # Sorties du modèle 2
+    maladie_predite = models.CharField(max_length=40, blank=True, verbose_name=_("Maladie probable"))
+    probas_maladies = models.JSONField(default=dict, blank=True)
+    risque_predit = models.CharField(max_length=10, choices=NiveauRisque.choices, blank=True, verbose_name=_("Risque prédit"))
+    probas_risque = models.JSONField(default=dict, blank=True)
+    explication = models.JSONField(default=dict, blank=True)
+    versions = models.JSONField(default=dict, blank=True, verbose_name=_("Versions des modèles"))
+
+    class Meta:
+        db_table = "analyse_ia"
+        verbose_name = _("Analyse IA")
+        verbose_name_plural = _("Analyses IA")
+        ordering = ["-date_analyse", "-id_analyse"]
+
+    def __str__(self):
+        return f"Analyse IA #{self.id_analyse} – Ruche {self.ruche} – {self.date_analyse:%d/%m/%Y}"
+
+    @property
+    def photo_utilisee(self):
+        return self.statut_photo in (StatutPhoto.ANALYSEE, StatutPhoto.INCERTAINE)
+
+    @property
+    def maladie_predite_nom(self):
+        from .maladies import fiche_par_slug
+
+        fiche = fiche_par_slug(self.maladie_predite)
+        return fiche["nom"] if fiche else _("Aucune maladie")
+
+    @property
+    def top3(self):
+        return list(self.probas_maladies.items())[:3]
+
+    @property
+    def confiance_maladie(self):
+        return self.probas_maladies.get(self.maladie_predite, 0.0)
+
+    @property
+    def confiance_risque(self):
+        return self.probas_risque.get(self.risque_predit, 0.0)

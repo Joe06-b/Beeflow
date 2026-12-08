@@ -39,20 +39,24 @@
      SUPPRIMER MON COMPTE (même principe d'intégration)
      ============================================================ -->
 <dialog class="modal modal-sm" id="modal-supprimer-compte" aria-labelledby="modal-suppr-titre">
-    <form method="post" action="" class="modal-box" data-demo data-delete-account-form novalidate>
+    <form method="post" action="{% url 'utilisateurs:supprimer_mon_compte' %}" class="modal-box"
+        data-delete-account-form novalidate>
         {% csrf_token %}
         <div class="modal-body modal-center">
             <span class="hex modal-danger-icon">{% include "includes/icon.html" with i="user-x" %}</span>
             <h2 id="modal-suppr-titre">Supprimer mon compte ?</h2>
-            <p class="muted">Le compte <strong>{{ nom_admin }}</strong> sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration.</p>
+            <p class="muted">Le compte <strong>{{ nom_admin }}</strong> sera définitivement supprimé. Vous serez
+                déconnecté et ne pourrez plus accéder à l'administration.</p>
             <div class="field">
                 <label for="del-mdp">Confirmez avec votre mot de passe</label>
-                <input class="bf-input" id="del-mdp" name="password" type="password" placeholder="Mot de passe" required autocomplete="current-password">
+                <input class="bf-input" id="del-mdp" name="password" type="password" placeholder="Mot de passe" required
+                    autocomplete="current-password">
             </div>
         </div>
         <div class="modal-foot">
             <button type="button" class="btn btn-ghost" data-modal-close>Annuler</button>
-            <button type="submit" class="btn btn-danger" disabled>{% include "includes/icon.html" with i="trash" %} Supprimer mon compte</button>
+            <button type="submit" class="btn btn-danger" disabled>{% include "includes/icon.html" with i="trash" %}
+                Supprimer mon compte</button>
         </div>
     </form>
 </dialog>

@@ -327,6 +327,10 @@
                 let msg = "";
                 if (!v("username")) msg = "Le nom d'utilisateur est obligatoire.";
                 else if (v("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) msg = "L'adresse e-mail n'est pas valide.";
+                else if (!v("telephone")) msg = "Le numéro de téléphone est obligatoire.";
+                else if (!/^\+?[0-9]{8,12}$/.test(v("telephone").replace(/\s+/g, ''))) msg = "Numéro de téléphone invalide (8 à 12 chiffres).";
+                else if (!v("date_naissance")) msg = "La date de naissance est obligatoire.";
+                else if (!v("sexe")) msg = "Veuillez sélectionner le sexe.";
                 else if (!v("old_password")) msg = "Saisissez votre mot de passe actuel pour enregistrer.";
                 else if (v("new_password1") && v("new_password1").length < 8) msg = "Le nouveau mot de passe doit contenir au moins 8 caractères.";
                 else if (v("new_password1") !== v("new_password2")) msg = "Les deux nouveaux mots de passe ne sont pas identiques.";

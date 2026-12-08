@@ -1,0 +1,158 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load i18n ss_i18n %}
+{% load static %}
+
+{% block title %}{% translate "Diagnostic IA n°" %}{{ a.id_analyse }} {% translate "| BeeFlow" %}{% endblock %}
+{% block extra_css %}{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}<link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}?v=9"><link rel="stylesheet" href="{% static 'css/atlas.css' %}?v=9"><link rel="stylesheet" href="{% static 'css/diagnostic_ia.css' %}?v=1">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/atlas.js' %}?v=9"></script><script src="{% static 'js/diagnostic_ia.js' %}?v=1" defer></script>{% endblock %}
+
+{% block content %}
+<div class="container page">
+
+  <nav class="breadcrumb" aria-label="{% translate "Fil d'Ariane" %}">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} {% translate "Mon espace" %}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'suivi_sanitaire:liste' %}">{% translate "Suivi sanitaire" %}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'suivi_sanitaire:diagnostic_ia' %}">{% translate "Diagnostic IA" %}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">{% translate "Résultat n°" %}{{ a.id_analyse }}</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>{% translate "Diagnostic IA de la ruche" %} {{ a.ruche.code_ruche }}</h1>
+      <p>{% translate "Analyse n°" %}{{ a.id_analyse }}{% translate ", le" %} {{ a.date_analyse|date:"j F Y à H:i" }}.</p>
+    </div>
+    <div class="page-actions">
+      <a href="{% url 'suivi_sanitaire:diagnostic_ia' %}?ruche={{ a.ruche_id }}" class="btn btn-ghost">{% include "includes/icon.html" with i="rotate" %} {% translate "Nouveau diagnostic" %}</a>
+    </div>
+  </header>
+
+  <div class="notice">{% include "includes/icon.html" with i="alert" %}
+    <div>{% translate "Ce résultat est une" %} <strong style="display:inline">{% translate "aide à la décision" %}</strong>{% translate ", pas un diagnostic vétérinaire. Vérifiez les signes sur les cadres avant de traiter." %}{% if fiche.a_signaler %} <b>{{ fiche.nom }} {% translate "est une maladie à signaler : en cas de doute, contactez les services vétérinaires." %}</b>{% endif %}</div>
+  </div>
+
+  <div class="grid-aside">
+    <div class="stack">
+
+      {# ---------- Maladie probable ---------- #}
+      <section class="panel">
+        <div class="ia-hero">
+          <span class="hex hex-honey">{% include "includes/icon.html" with i="microbe" %}</span>
+          <div>
+            <span class="muted small">{% translate "Maladie la plus probable" %}</span>
+            <h2>{% if fiche %}{{ fiche.nom }}{% else %}{% translate "Aucune maladie détectée" %}{% endif %}</h2>
+            <p>{% translate "Probabilité estimée :" %} <span class="ia-conf">{% widthratio a.confiance_maladie 1 100 %} %</span>{% if fiche %} · <i>{{ fiche.nom_scientifique }}</i>{% endif %}</p>
+          </div>
+        </div>
+
+        <ul class="ia-bars" aria-label="{% translate "Les 3 hypothèses les plus probables" %}">
+          {% for m in top3 %}
+          <li>
+            <div class="ia-bar-top">
+              {% if m.fiche %}<a href="{% url 'suivi_sanitaire:atlas' %}#{{ m.slug }}">{{ m.nom }}</a>{% else %}<span>{{ m.nom }}</span>{% endif %}
+              <b>{{ m.pct }} %</b>
+            </div>
+            <div class="ia-track"><div class="ia-fill" data-w="{{ m.pct }}"></div></div>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <div class="ia-why">
+          <h3>{% include "includes/icon.html" with i="search" class="ico-sm" %} {% translate "Pourquoi cette hypothèse ?" %}</h3>
+          {% include "frontoffice/suivi_sanitaire/_explication_ia.html" with e=expl_maladie vide=_("Aucun indice particulier : c'est la situation la plus fréquente pour une ruche de ce profil, à cette saison.") %}
+        </div>
+      </section>
+
+      {# ---------- Photo ---------- #}
+      <section class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="eye" %} {% translate "Photo de l'abeille" %}</h2>
+          <span class="badge {% if a.statut_photo == 'analysee' %}is-good{% elif a.statut_photo == 'incertaine' %}is-warn{% elif a.statut_photo == 'non_exploitable' %}is-bad{% else %}is-neutral{% endif %}">{{ a.get_statut_photo_display }}</span>
+        </div>
+        {% if a.photo %}
+          <div class="ia-photo-grid">
+            <figure><img src="{{ a.photo.url }}" alt="{% translate "Photo envoyée" %}"><figcaption>{% translate "Photo envoyée" %}</figcaption></figure>
+            {% if a.carte_zones %}
+            <figure><img src="{{ a.carte_zones.url }}" alt="{% translate "Zones qui ont influencé la décision" %}"><figcaption>{% translate "En rouge : zones qui ont le plus influencé la détection (méthode par occlusion)." %}</figcaption></figure>
+            {% endif %}
+          </div>
+          {% if a.proba_varroa is not None %}
+          <div class="ia-gauge">
+            <div class="ia-bar-top"><span>{% translate "Probabilité de varroa sur l'abeille" %}</span><b>{% widthratio a.proba_varroa 1 100 %} %</b></div>
+            <div class="ia-track"><div class="ia-fill" data-w="{% widthratio a.proba_varroa 1 100 %}"></div><span class="ia-gauge-seuil" style="left: {% widthratio seuil_photo 1 100 %}%"></span></div>
+          </div>
+          {% endif %}
+          {% if a.explication.message_photo %}<p class="muted small" style="margin-top:22px">{% translate a.explication.message_photo %}</p>{% endif %}
+        {% else %}
+          <p class="muted">{% translate "Aucune photo pour ce diagnostic : seuls les symptômes et le contexte de la ruche ont été utilisés." %}</p>
+        {% endif %}
+      </section>
+
+      {# ---------- Entrées ---------- #}
+      <section class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="list" %} {% translate "Ce que l'IA a pris en compte" %}</h2></div>
+        <h3 class="small muted" style="margin-bottom:8px">{% translate "Symptômes cochés" %}</h3>
+        {% if symptomes %}
+        <div class="ia-chips">{% for s in symptomes %}<span class="ia-chip">{{ s }}</span>{% endfor %}</div>
+        {% else %}<p class="muted">{% translate "Aucun symptôme signalé." %}</p>{% endif %}
+        <dl class="ss-facts" style="margin-top:18px">
+          {% for libelle, valeur in contexte %}<div><dt>{{ libelle }}</dt><dd>{{ valeur }}</dd></div>{% endfor %}
+          {% if a.observation %}<div><dt>{% translate "Observation" %}</dt><dd>{{ a.observation|linebreaksbr }}</dd></div>{% endif %}
+        </dl>
+      </section>
+
+      {% if fiche %}{% include "frontoffice/suivi_sanitaire/_fiche_maladie.html" with m=fiche %}{% endif %}
+    </div>
+
+    {# ---------- Risque + actions ---------- #}
+    <aside class="sticky stack">
+      <div class="panel">
+        <div class="ia-risk r-{{ a.risque_predit }}">
+          <span class="hex">{% include "includes/icon.html" with i="alert" %}</span>
+          <span>{% translate "Niveau de risque" %}</span>
+          <strong>{{ risque_libelle }}</strong>
+          <span>{% translate "confiance" %} {% widthratio a.confiance_risque 1 100 %} %</span>
+        </div>
+        <ul class="ia-bars">
+          {% for r in risques %}
+          <li><div class="ia-bar-top"><span>{{ r.libelle }}</span><b>{{ r.pct }} %</b></div>
+            <div class="ia-track"><div class="ia-fill r-{{ r.code }}" data-w="{{ r.pct }}"></div></div></li>
+          {% endfor %}
+        </ul>
+        <div class="ia-why">
+          <h3>{% include "includes/icon.html" with i="search" class="ico-sm" %} {% translate "Ce qui mène à «" %} {{ risque_libelle }} »</h3>
+          {% include "frontoffice/suivi_sanitaire/_explication_ia.html" with e=expl_risque vide=_("Aucun indice marquant : profil habituel pour ce niveau.") %}
+        </div>
+      </div>
+
+      <div class="panel ia-aside-actions">
+        {% if a.suivi %}
+          <a href="{% url 'suivi_sanitaire:detail' a.suivi_id %}" class="btn btn-honey">{% include "includes/icon.html" with i="check" %} {% translate "Voir le suivi n°" %}{{ a.suivi_id }}</a>
+          <p class="muted small">{% translate "Ce diagnostic a été validé dans un suivi : il sert à améliorer l'IA." %}</p>
+        {% else %}
+          <a href="{% url 'suivi_sanitaire:ajouter' %}?analyse={{ a.pk }}" class="btn btn-honey">{% include "includes/icon.html" with i="plus" %} {% translate "Créer le suivi avec ce diagnostic" %}</a>
+          <p class="muted small">{% translate "Le formulaire est pré-rempli : vous pouvez tout corriger avant d'enregistrer." %}</p>
+        {% endif %}
+        <a href="{% url 'ruches_front:detail' a.ruche_id %}" class="btn btn-ghost">{% include "includes/icon.html" with i="hive" %} {% translate "Voir la ruche" %}</a>
+      </div>
+
+      {% if historique %}
+      <div class="panel">
+        <div class="panel-head"><h2>{% include "includes/icon.html" with i="history" %} {% translate "Diagnostics précédents" %}</h2></div>
+        <ul class="ia-mini-list">
+          {% for h in historique %}
+          <li><a href="{% url 'suivi_sanitaire:resultat_ia' h.pk %}"><span class="small">{{ h.date_analyse|date:"d/m/Y H:i" }}</span><span class="badge lvl-{{ h.risque_predit|lower }}">{{ h.get_risque_predit_display }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <p class="ia-versions">{% translate "Modèle de diagnostic entraîné le" %} {% if a.versions.modele2 %}{{ a.versions.modele2 }}{% else %}{% translate "—" %}{% endif %}{% if a.versions.modele2_reels %} {% translate "avec" %} {{ a.versions.modele2_reels }} {% translate "suivi(s) réel(s)" %}{% endif %}.{% if a.versions.photo %} {% translate "Modèle photo :" %} {{ a.versions.photo }}.{% endif %}</p>
+    </aside>
+  </div>
+
+</div>
+{% include "frontoffice/suivi_sanitaire/_butineuse.html" %}
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
+{% endblock %}

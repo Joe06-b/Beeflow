@@ -1,0 +1,119 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load i18n ss_i18n %}
+{% load static %}
+
+{% block title %}{% translate "Analyses IA | BeeFlow administration" %}{% endblock %}
+{% block extra_css %}{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}<link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}?v=9"><link rel="stylesheet" href="{% static 'css/diagnostic_ia.css' %}?v=1">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/diagnostic_ia.js' %}?v=1" defer></script>{% endblock %}
+
+{% block content %}
+{% include "backoffice/suivi_sanitaire/_onglets.html" with onglet="ia" %}
+
+<section class="kpis ia-stat-grid" aria-label="{% translate "Indicateurs IA" %}">
+  <div class="kpi">
+    <span class="hex hex-honey">{% include "includes/icon.html" with i="eye" %}</span>
+    <div><div class="kpi-value">{{ nb_total }}</div><div class="kpi-label">{% translate "Diagnostics IA" %}</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="microbe" %}</span>
+    <div><div class="kpi-value">{{ nb_photo }}</div><div class="kpi-label">{% translate "Photos analysées" %}</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="check" %}</span>
+    <div><div class="kpi-value">{{ nb_valides }}</div><div class="kpi-label">{% translate "Validés dans un suivi" %}</div></div>
+  </div>
+  <div class="kpi is-good">
+    <span class="hex">{% include "includes/icon.html" with i="chart" %}</span>
+    <div>
+      <div class="kpi-value">{% if accord.n %}{% widthratio accord.risque 1 100 %}<small>%</small>{% else %}—{% endif %}</div>
+      <div class="kpi-label">{% translate "Accord apiculteur / IA sur le risque" %}{% if accord.n %} {% translate "(maladie :" %} {% widthratio accord.maladie 1 100 %} %){% endif %}</div>
+    </div>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% include "includes/icon.html" with i="settings" %} {% translate "Modèle 2 — maladie et risque" %}</h2>
+      {% if taches %}<span class="badge is-good">{% translate "Actif" %}</span>{% else %}<span class="badge is-bad">{% translate "Non installé" %}</span>{% endif %}</div>
+    {% if taches %}
+    <dl class="ss-facts">
+      <div><dt>{% translate "Entraînement" %}</dt><dd>{{ meta2.date_entrainement }} — {{ meta2.n_synthetiques }} {% translate "visites simulées +" %} <b>{{ meta2.n_reels }}</b> {% translate "suivis réels (poids ×" %}{{ meta2.poids_reel|floatformat:0 }})</dd></div>
+      <div><dt>{% translate "Maladie (9 classes)" %}</dt><dd>{{ taches.maladie.modele }} {% translate "· F1-macro" %} {{ taches.maladie.test.f1_macro|floatformat:3 }} {% translate "· top-3" %} {{ taches.maladie.test.top3_accuracy|floatformat:3 }}</dd></div>
+      <div><dt>{% translate "Risque (3 classes)" %}</dt><dd>{{ taches.risque.modele }} {% translate "· F1-macro" %} {{ taches.risque.test.f1_macro|floatformat:3 }} {% translate "· accuracy" %} {{ taches.risque.test.accuracy|floatformat:3 }}</dd></div>
+    </dl>
+    {% endif %}
+    <p class="muted small" style="margin-top:12px">{% translate "Ré-entraîner avec les suivis validés :" %} <code>python manage.py entrainer_ia</code></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>{% include "includes/icon.html" with i="eye" %} {% translate "Modèle 1 — photo → varroa" %}</h2>
+      {% if photo_ok %}<span class="badge is-good">{% translate "Actif" %}</span>{% else %}<span class="badge is-neutral">{% translate "Non installé" %}</span>{% endif %}</div>
+    {% if photo_ok %}
+    <dl class="ss-facts">
+      <div><dt>{% translate "Architecture" %}</dt><dd>{{ meta_photo.architecture }} {% translate "(seuil" %} {{ meta_photo.seuil }})</dd></div>
+      <div><dt>{% translate "Test (vraies images)" %}</dt><dd>{% translate "rappel" %} {{ meta_photo.metriques_test.rappel|floatformat:3 }} {% translate "· précision" %} {{ meta_photo.metriques_test.precision|floatformat:3 }} · F1 {{ meta_photo.metriques_test.f1|floatformat:3 }} {% translate "· AUC" %} {{ meta_photo.metriques_test.auc|floatformat:3 }}</dd></div>
+      <div><dt>{% translate "Données" %}</dt><dd>{{ meta_photo.dataset }}</dd></div>
+    </dl>
+    {% else %}
+    <p class="muted">{% translate "Entraîner" %} <code>SuiviSanitaireApp/notebooks/1_varroa_photo.ipynb</code> {% translate "sur Google Colab (GPU), puis copier" %} <code>varroa.onnx</code> {% translate "et" %} <code>varroa_meta.json</code> {% translate "dans" %} <code>SuiviSanitaireApp/ia/modeles/</code>.</p>
+    {% endif %}
+    <ul class="ia-bars">
+      {% for code, libelle, n in repartition %}
+      <li><div class="ia-bar-top"><span>{% translate "Risque prédit" %} {{ libelle|lower }}</span><b>{{ n }}</b></div>
+        <div class="ia-track"><div class="ia-fill r-{{ code }}" data-w="{% if nb_total %}{% widthratio n nb_total 100 %}{% else %}0{% endif %}"></div></div></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<div class="table-card ss-mt">
+  <div class="table-card-head">
+    <span>{{ page.paginator.count }} {% translate "analyse" %}{{ page.paginator.count|ss_pluriel }}{% if risque %} {% translate "(risque" %} {{ risque }}){% endif %}</span>
+    <form method="get" class="toolbar-actions">
+      <select name="risque" class="bf-select" onchange="this.form.submit()" aria-label="{% translate "Filtrer par risque prédit" %}">
+        <option value="">{% translate "Tous les risques" %}</option>
+        {% for code, libelle, n in repartition %}<option value="{{ code }}" {% if risque == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+  {% if page.object_list %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>N°</th><th>{% translate "Date" %}</th><th>{% translate "Ruche" %}</th><th>{% translate "Photo" %}</th><th>{% translate "Maladie proposée" %}</th><th>{% translate "Risque proposé" %}</th><th>{% translate "Décision de l'apiculteur" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>
+        {% for a in page %}
+        <tr>
+          <td class="num">{{ a.id_analyse }}</td>
+          <td>{{ a.date_analyse|date:"d/m/Y H:i" }}</td>
+          <td><span class="hive-id">{{ a.ruche.code_ruche }}</span></td>
+          <td>{% if a.proba_varroa is not None %}{% translate "varroa" %} {% widthratio a.proba_varroa 1 100 %} %{% else %}<span class="muted">{{ a.get_statut_photo_display }}</span>{% endif %}</td>
+          <td>{{ a.maladie_predite_nom }} <span class="muted small">{% widthratio a.confiance_maladie 1 100 %} %</span></td>
+          <td><span class="badge lvl-{{ a.risque_predit|lower }}">{{ a.get_risque_predit_display }}</span></td>
+          <td>{% if a.suivi %}<a href="{% url 'suivi_sanitaire_bo:modifier' a.suivi_id %}">{% translate "Suivi n°" %}{{ a.suivi_id }}</a> · {% if a.suivi.maladie_detectee %}{{ a.suivi.maladie_detectee|ss_maladie }}{% else %}{% translate "aucune" %}{% endif %} · <span class="badge lvl-{{ a.suivi.niveau_risque|lower }}">{{ a.suivi.get_niveau_risque_display }}</span>{% else %}<span class="muted">{% translate "Non validé" %}</span>{% endif %}</td>
+          <td><div class="actions">
+            <a href="{% url 'suivi_sanitaire:resultat_ia' a.pk %}" class="icon-btn" title="{% translate "Voir" %}" aria-label="{% blocktranslate with v1=a.id_analyse %}Voir l'analyse {{ v1 }}{% endblocktranslate %}">{% include "includes/icon.html" with i="eye" %}</a>
+            <form method="post" action="{% url 'suivi_sanitaire_bo:supprimer_analyse' a.pk %}" onsubmit="return confirm('Supprimer l\'analyse n°{{ a.id_analyse }} ?');">{% csrf_token %}
+              <button type="submit" class="icon-btn danger" title="{% translate "Supprimer" %}" aria-label="{% blocktranslate with v1=a.id_analyse %}Supprimer l'analyse {{ v1 }}{% endblocktranslate %}">{% include "includes/icon.html" with i="trash" %}</button></form>
+          </div></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <span class="hex">{% include "includes/icon.html" with i="eye" %}</span>
+    <h3>{% translate "Aucune analyse IA" %}</h3>
+    <p>{% translate "Les diagnostics lancés par les apiculteurs depuis le front office apparaîtront ici." %}</p>
+  </div>
+  {% endif %}
+  {% if page.has_other_pages %}
+  <nav class="pagination" aria-label="{% translate "Pagination" %}">
+    {% if page.has_previous %}<a href="?risque={{ risque }}&page={{ page.previous_page_number }}" aria-label="{% translate "Page précédente" %}">{% include "includes/icon.html" with i="chevron-left" %}</a>{% endif %}
+    <span class="is-current" aria-current="page">{{ page.number }}</span>
+    {% if page.has_next %}<a href="?risque={{ risque }}&page={{ page.next_page_number }}" aria-label="{% translate "Page suivante" %}">{% include "includes/icon.html" with i="chevron-right" %}</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
+{% endblock %}

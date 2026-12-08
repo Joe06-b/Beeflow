@@ -1,0 +1,13 @@
+# Métier IA du Suivi sanitaire
+# --- Nécessaire pour FAIRE TOURNER le site (déjà présent dans le .venv de l'équipe) ---
+onnxruntime>=1.17
+numpy>=1.24
+Pillow>=10.0
+# --- Nécessaire seulement pour RÉ-ENTRAÎNER le modèle 2 (python manage.py entrainer_ia / notebook 2) ---
+scikit-learn>=1.6
+skl2onnx>=1.17
+onnx>=1.16
+# --- Notebook 2 (graphiques) ---
+pandas
+matplotlib
+# Le notebook 1 (photo) s'exécute sur Google Colab : PyTorch y est déjà installé.

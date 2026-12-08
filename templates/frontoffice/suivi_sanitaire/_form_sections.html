@@ -1,18 +1,19 @@
+{% load i18n %}
 {# Champs du formulaire, regroupés par étape de la visite. Utilisé en front office ET en back office. #}
 {% if form.non_field_errors %}
 <div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}<div>{{ form.non_field_errors }}</div></div>
 {% endif %}
 
 <fieldset class="ss-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="hive" %}</span> Ruche et date</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="hive" %}</span> {% translate "Ruche et date" %}</legend>
   <div class="form-row">
-    {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.id_ruche %}
+    {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.ruche %}
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.date_suivi %}
   </div>
 </fieldset>
 
 <fieldset class="ss-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="sanitaire" %}</span> État observé</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="sanitaire" %}</span> {% translate "État observé" %}</legend>
   <div class="form-row">
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.etat_sante %}
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.niveau_risque %}
@@ -20,7 +21,7 @@
 </fieldset>
 
 <fieldset class="ss-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="microbe" %}</span> Diagnostic</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="microbe" %}</span> {% translate "Diagnostic" %}</legend>
   {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.maladie_detectee %}
   <datalist id="maladies-connues">{% for nom in form.maladies_connues %}<option value="{{ nom }}">{% endfor %}</datalist>
   <div class="form-row">
@@ -30,7 +31,7 @@
 </fieldset>
 
 <fieldset class="ss-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="flask" %}</span> Traitement</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="flask" %}</span> {% translate "Traitement" %}</legend>
   <div class="form-row">
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.type_traitement %}
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.dose %}
@@ -41,7 +42,7 @@
 </fieldset>
 
 <fieldset class="ss-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="calendar" %}</span> Prochain contrôle</legend>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="calendar" %}</span> {% translate "Prochain contrôle" %}</legend>
   <div class="form-row">
     {% include "frontoffice/suivi_sanitaire/_champ.html" with field=form.date_prochain_controle %}
   </div>
