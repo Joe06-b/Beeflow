@@ -9,6 +9,7 @@
     <li data-rule="stock"><span class="pr-check-icon">{% include "includes/icon.html" with i="hub" %}</span><span>Le stock d'affectation est sélectionné (type compatible, capacité suffisante en m³).</span></li>
     <li data-rule="quantite"><span class="pr-check-icon">{% include "includes/icon.html" with i="box" %}</span><span>La quantité est renseignée et n'est pas négative.</span></li>
     <li data-rule="prix"><span class="pr-check-icon">{% include "includes/icon.html" with i="droplet" %}</span><span>Le prix est renseigné et n'est pas négatif.</span></li>
+    <li data-rule="volume"><span class="pr-check-icon">{% include "includes/icon.html" with i="hub" %}</span><span>Le volume de stockage (m³) n'est pas nul si la quantité est supérieure à 0, et vaut 0 en rupture de stock.</span></li>
     <li data-rule="etat"><span class="pr-check-icon">{% include "includes/icon.html" with i="alert" %}</span><span>L'état est cohérent avec la quantité (disponible &gt; 0, rupture = 0).</span></li>
     <li data-rule="ean"><span class="pr-check-icon">{% include "includes/icon.html" with i="note" %}</span><span>Le code-barres EAN-13 sera généré automatiquement.</span></li>
   </ul>

@@ -1,0 +1,94 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Inspecteur qualité IA | BeeFlow{% endblock %}
+{% block body_class %}bf3d bf3d-inspector{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produits/css/bf3d_core.css' %}">
+<link rel="stylesheet" href="{% static 'produits/css/quality_inspector.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="qi-ambient" aria-hidden="true">
+  <span class="qi-cell c1"></span><span class="qi-cell c2"></span><span class="qi-cell c3"></span><span class="qi-cell c4"></span>
+  <span class="qi-cell c5"></span><span class="qi-cell c6"></span><span class="qi-cell c7"></span><span class="qi-cell c8"></span>
+  <span class="qi-fly f1">{% include "includes/_bee.html" %}</span>
+  <span class="qi-fly f2">{% include "includes/_bee.html" %}</span>
+  <span class="qi-fly f3">{% include "includes/_bee.html" %}</span>
+  <i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i><i class="qi-pollen"></i>
+</div>
+<div class="x-shell qi-shell">
+  {% csrf_token %}
+  <nav class="x-crumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'produits_front:liste' %}">Gestion des produits</a>
+    {% if produit %}{% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'produits_front:detail' produit.pk %}">Produit #{{ produit.pk }}</a>{% endif %}
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Inspecteur qualité IA</span>
+  </nav>
+
+  <header class="x-head">
+    <div>
+      <span class="x-kicker">Vision par ordinateur · Deep Learning</span>
+      <h1 class="x-title">BeeFlow <em>Inspecteur qualité IA</em></h1>
+      <p class="x-sub">Importez une photographie d'un produit conditionné : le modèle entraîné localise les anomalies visibles du pot, du couvercle et de l'étiquette.{% if produit %} Produit analysé : <strong>#{{ produit.pk }} · {{ produit.get_categorie_produit_display }}{% if produit.origine_florale %} {{ produit.origine_florale }}{% endif %}</strong>.{% endif %}</p>
+    </div>
+    <div class="qi-head-side">
+      <div class="qi-floats" aria-hidden="true">
+        <div class="qi-float fl-1"><span class="qi-float-ico">{% include "includes/icon.html" with i="jar" %}</span><b>Pot</b><small>verre · fissure</small></div>
+        <div class="qi-float fl-2"><span class="qi-float-ico">{% include "includes/icon.html" with i="hive" %}</span><b>Couvercle</b><small>vu de dessus</small></div>
+        <div class="qi-float fl-3"><span class="qi-float-ico">{% include "includes/icon.html" with i="note" %}</span><b>Étiquette</b><small>présence · position</small></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="qi-grid">
+    <section class="x-panel qi-input qi-orbit" aria-label="Photographie à analyser">
+      <div class="qi-drop" id="qi-drop" tabindex="0" role="button" aria-label="Importer une photographie (cliquer ou glisser-déposer)">
+        <input type="file" id="qi-file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="qi-drop-empty" id="qi-empty">
+          <div class="qi-comb" aria-hidden="true"><i class="qi-comb-main">{% include "includes/icon.html" with i="download" %}</i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="qi-sweep" aria-hidden="true"></span>
+          <h2>Glissez-déposez une photographie</h2>
+          <p>ou <span class="qi-link">parcourez vos fichiers</span> · JPG, PNG, WEBP · 8 Mo max.</p>
+          <ul class="qi-tips">
+            <li><strong>Couvercles vus de dessus</strong> : mode validé sur photos réelles (un ou plusieurs pots)</li>
+            <li>Pot et étiquette de face : catégories expérimentales, résultats à confirmer</li>
+            <li>Photo nette, bien éclairée, produit entièrement visible</li>
+          </ul>
+        </div>
+        <div class="qi-preview" id="qi-preview" hidden>
+          <img id="qi-img" alt="Photographie importée">
+          <svg class="qi-boxes" id="qi-boxes" aria-hidden="true"></svg>
+          <div class="qi-scan" id="qi-scan" hidden><i></i><span>Inférence du modèle en cours…</span></div>
+        </div>
+      </div>
+      <div class="qi-actions">
+        <button type="button" class="x-btn" id="qi-change" hidden>{% include "includes/icon.html" with i="rotate" %} Changer de photo</button>
+        <label class="x-switch qi-toggle" hidden id="qi-toggle-wrap"><span>Afficher les éléments reconnus</span><input type="checkbox" id="qi-toggle" checked></label>
+        <button type="button" class="x-btn x-btn-primary" id="qi-run" disabled>{% include "includes/icon.html" with i="search" %} Analyser la photographie</button>
+      </div>
+    </section>
+
+    <section class="x-panel qi-report qi-orbit" aria-live="polite" aria-label="Rapport d'inspection">
+      <div id="qi-report">
+        <div class="x-empty qi-wait">
+          <span class="x-hex">{% include "includes/icon.html" with i="eye" %}</span>
+          <h3>Rapport d'inspection</h3>
+          <p>Le rapport apparaîtra ici : état général, anomalies localisées, gravité estimée, confiance et recommandations.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% if not modele_disponible %}<p class="qi-unavailable">{% include "includes/icon.html" with i="alert" %} Le modèle n'est pas installé : les poids sont introuvables dans <code>ProduitApp/ml/weights/</code> (voir <code>ProduitApp/ml/README.md</code>).</p>{% endif %}
+  <p class="qi-disclaimer">Analyse visuelle indicative : elle ne constitue pas une certification de sécurité alimentaire.</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>window.QI_URL = "{% url 'produits_front:inspecteur_analyser' %}";</script>
+<script src="{% static 'produits/js/quality_inspector.js' %}" defer></script>
+{% endblock %}

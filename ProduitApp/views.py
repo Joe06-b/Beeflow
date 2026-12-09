@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from .forms import ProduitForm
-from .models import Produit
+from .models import EtatProduit, Produit
 from .services import contexte_liste, png_code_barre
 
 TEMPLATE_DIR = "frontoffice/produits/"
@@ -43,9 +43,9 @@ def ajouter_produit(request):
         form = ProduitForm(request.POST, request.FILES)
         if form.is_valid():
             produit = form.save()
-            messages.success(request, "Le produit a été ajouté avec succès.")
+            messages.success(request, "Le produit a été ajouté avec succès.", extra_tags="son-pr-valide")
             return redirect("produits_front:detail", pk=produit.pk)
-        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.")
+        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.", extra_tags="son-pr-erreur")
     else:
         form = ProduitForm()
     return render(request, TEMPLATE_DIR + "form.html", {"form": form, "titre": "Ajouter un produit", "mode": "ajout"})
@@ -54,13 +54,16 @@ def ajouter_produit(request):
 # UPDATE
 def modifier_produit(request, pk):
     produit = get_object_or_404(Produit, pk=pk)
+    etat_avant = produit.etat   # lu avant la validation, qui modifie l'instance
     if request.method == "POST":
         form = ProduitForm(request.POST, request.FILES, instance=produit)
         if form.is_valid():
             form.save()
-            messages.success(request, "Le produit a été modifié avec succès.")
+            archive = produit.etat == EtatProduit.ARCHIVE and etat_avant != EtatProduit.ARCHIVE
+            messages.success(request, "Le produit a été archivé." if archive else "Le produit a été modifié avec succès.",
+                             extra_tags="son-pr-archive" if archive else "son-pr-valide")
             return redirect("produits_front:detail", pk=produit.pk)
-        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.")
+        messages.error(request, "Le formulaire contient des erreurs. Veuillez les corriger.", extra_tags="son-pr-erreur")
     else:
         form = ProduitForm(instance=produit)
     return render(request, TEMPLATE_DIR + "form.html", {

@@ -1,0 +1,186 @@
+/* Inspecteur qualité IA BeeFlow — palette BeeFlow */
+.qi-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.qi-input { padding: 16px; }
+.qi-drop {
+    position: relative; min-height: 440px; border-radius: 14px; border: 2px dashed #DCCBAE; display: grid; place-items: center;
+    background: var(--wax); transition: border-color .2s, background .2s; overflow: hidden;
+}
+.qi-drop:hover, .qi-drop:focus-visible, .qi-drop.is-over { border-color: var(--honey); background: #FFF4DA; outline: none; }
+.qi-drop-empty { text-align: center; display: grid; justify-items: center; gap: 10px; padding: 28px; }
+.qi-drop-empty h2 { font-size: 20px; color: var(--propolis); }
+.qi-drop-empty p { color: var(--muted); }
+.qi-link { color: var(--honey-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.qi-tips { margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--muted); text-align: left; }
+.qi-tips li { list-style: none; }
+.qi-tips li::before { content: "⬢ "; color: var(--honey); }
+.qi-tips strong { color: var(--brown); }
+
+.qi-preview { position: relative; width: 100%; height: 100%; display: grid; place-items: center; padding: 12px; }
+.qi-preview img { max-width: 100%; max-height: 520px; border-radius: 10px; display: block; box-shadow: var(--shadow); }
+.qi-boxes { position: absolute; pointer-events: none; overflow: visible; }
+.qi-boxes rect { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; transition: stroke-width .2s; }
+.qi-boxes .b-rouge { stroke: var(--bad); }
+.qi-boxes .b-orange { stroke: #E08A00; }
+.qi-boxes .b-element { stroke: var(--good); stroke-dasharray: 6 5; stroke-width: 2; }
+.qi-boxes .b-hl { stroke-width: 6; }
+.qi-boxes text { font: 700 12px var(--font-body); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.qi-boxes .t-rouge { fill: var(--bad); } .qi-boxes .t-orange { fill: #A86400; } .qi-boxes .t-element { fill: var(--good); }
+.qi-boxes.hide-elements .b-element, .qi-boxes.hide-elements .t-element { display: none; }
+
+.qi-scan { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 22px; background: rgba(255, 249, 237, .35); }
+.qi-scan i { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--honey), transparent); box-shadow: 0 0 18px 4px rgba(233, 185, 73, .6); animation: qi-sweep 1.4s ease-in-out infinite alternate; }
+.qi-scan span { padding: 8px 14px; border-radius: 999px; background: var(--propolis); color: var(--wax); font: 600 13px var(--font-body); }
+@keyframes qi-sweep { from { top: 6%; } to { top: 94%; } }
+
+.qi-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.qi-toggle { border: 0; margin-right: auto; padding: 0; }
+
+.qi-report { padding: 18px; min-height: 520px; }
+.qi-status { display: grid; grid-template-columns: 60px 1fr; gap: 16px; align-items: center; padding: 18px; border-radius: 16px; margin-bottom: 16px; border: 1px solid; }
+.qi-status h2 { font-size: 21px; }
+.qi-status p { color: var(--brown-2); margin-top: 4px; font-size: 14px; }
+.qi-orb { width: 54px; height: 60px; clip-path: var(--hex); display: grid; place-items: center; }
+.qi-orb svg { width: 24px; height: 24px; }
+.st-conforme { border-color: #CFE3CC; background: var(--good-bg); } .st-conforme .qi-orb { background: var(--good); color: #fff; }
+.st-a_verifier, .st-incertain { border-color: #F2DCA6; background: var(--warn-bg); } .st-a_verifier .qi-orb, .st-incertain .qi-orb { background: var(--warn); color: #fff; }
+.st-defaut { border-color: #F0C3BC; background: var(--bad-bg); } .st-defaut .qi-orb { background: var(--bad); color: #fff; }
+.st-non_exploitable { border-color: var(--line); background: var(--line-2); } .st-non_exploitable .qi-orb { background: var(--muted); color: #fff; }
+
+.qi-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.qi-zone { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); font-size: 13px; color: var(--muted); }
+.qi-zone strong { display: block; font-size: 14px; color: var(--propolis); margin-bottom: 4px; }
+.qi-zone.is-ok { border-color: #CFE3CC; background: var(--good-bg); color: var(--good); }
+.qi-zone.is-warn { border-color: #F2DCA6; background: var(--warn-bg); color: var(--warn); }
+.qi-zone.is-bad { border-color: #F0C3BC; background: var(--bad-bg); color: var(--bad); }
+
+.qi-list { display: grid; gap: 10px; margin-bottom: 16px; }
+.qi-anom { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); border-left: 4px solid var(--warn); transition: background .2s; }
+.qi-anom.n-rouge { border-left-color: var(--bad); }
+.qi-anom:hover { background: var(--wax); }
+.qi-anom-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.qi-anom h3 { font-size: 15.5px; }
+.qi-anom p { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.qi-anom .qi-reco { color: var(--ink); }
+.qi-anom .qi-reco::before { content: "→ "; color: var(--honey-ink); font-weight: 700; }
+.qi-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.qi-conf { display: grid; grid-template-columns: 80px 1fr 44px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.qi-conf .bar { display: block; height: 6px; border-radius: 6px; background: var(--line-2); overflow: hidden; }
+.qi-conf .bar i { display: block; height: 100%; background: var(--honey); }
+.qi-conf b { color: var(--propolis); font-weight: 700; text-align: right; }
+.qi-sub { font: 700 11.5px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--honey-ink); margin: 18px 0 10px; }
+.qi-quality { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12.5px; color: var(--muted); }
+.qi-quality div { padding: 8px 10px; border-radius: 10px; background: var(--wax); border: 1px solid var(--line-2); }
+.qi-quality b { display: block; color: var(--propolis); font-family: var(--font-display); font-size: 16px; }
+.qi-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+
+.qi-total td { color: var(--honey-ink); font-weight: 700; }
+.qi-disclaimer { margin-top: 14px; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+
+@media (max-width: 980px) { .qi-grid { grid-template-columns: 1fr; } .qi-drop { min-height: 320px; } .qi-zones, .qi-quality { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Ambiance immersive (2D, aux couleurs BeeFlow) : alvéoles flottantes,
+   abeilles en vol, pollen, fil lumineux autour des blocs, cartes flottantes.
+   ========================================================================== */
+.bf3d-inspector .front-main { overflow: hidden; }
+.qi-shell { position: relative; z-index: 1; }
+.qi-unavailable { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--bad-bg); color: var(--bad); font-size: 14px; }
+.qi-unavailable svg { width: 18px; height: 18px; flex: none; }
+.qi-disclaimer { border-top: 0; text-align: center; padding-top: 0; }
+
+.qi-ambient { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.qi-cell { position: absolute; width: var(--s, 90px); aspect-ratio: 1 / 1.1547; clip-path: var(--hex); background: linear-gradient(160deg, rgba(233, 185, 73, .22), rgba(233, 185, 73, .04)); animation: qi-drift var(--d, 18s) ease-in-out infinite alternate; }
+.qi-cell::after { content: ""; position: absolute; inset: 3px; clip-path: var(--hex); background: var(--paper, #FBF6EC); opacity: .7; }
+.qi-cell.c1 { --s: 120px; left: 3%; top: 18%; --d: 20s; }
+.qi-cell.c2 { --s: 64px; left: 12%; top: 72%; --d: 15s; animation-delay: -4s; }
+.qi-cell.c3 { --s: 150px; right: 2%; top: 8%; --d: 24s; animation-delay: -8s; }
+.qi-cell.c4 { --s: 54px; right: 14%; top: 58%; --d: 13s; animation-delay: -2s; }
+.qi-cell.c5 { --s: 86px; left: 46%; top: 88%; --d: 19s; animation-delay: -11s; }
+.qi-cell.c6 { --s: 40px; left: 30%; top: 6%; --d: 12s; animation-delay: -6s; }
+.qi-cell.c7 { --s: 100px; right: 32%; top: 96%; --d: 22s; animation-delay: -3s; }
+.qi-cell.c8 { --s: 46px; right: 6%; top: 84%; --d: 16s; animation-delay: -9s; }
+@keyframes qi-drift { from { transform: translate(0, 0) rotate(0); } 50% { transform: translate(18px, -26px) rotate(14deg); } to { transform: translate(-14px, 12px) rotate(-10deg); } }
+
+.qi-fly { position: absolute; width: 34px; height: 34px; offset-rotate: auto 90deg; animation: qi-fly var(--d, 26s) linear infinite; opacity: .85; filter: drop-shadow(0 6px 6px rgba(43, 27, 15, .18)); }
+.qi-fly .bee-svg { width: 100%; height: 100%; }
+.qi-fly .bee-wing { transform-box: fill-box; animation: qi-wing .09s ease-in-out infinite alternate; }
+.qi-fly .bee-wing-l { transform-origin: 100% 100%; } .qi-fly .bee-wing-r { transform-origin: 0 100%; --w: -1; }
+@keyframes qi-wing { to { transform: rotate(calc(var(--w, 1) * -24deg)) scaleY(.65); } }
+.qi-fly.f1 { offset-path: path("M -60 160 C 300 20, 600 300, 900 120 S 1500 260, 1900 90"); --d: 28s; }
+.qi-fly.f2 { offset-path: path("M 1900 520 C 1500 380, 1200 640, 860 470 S 300 600, -80 420"); --d: 34s; animation-delay: -12s; width: 26px; height: 26px; }
+.qi-fly.f3 { offset-path: path("M 200 900 C 380 640, 120 420, 420 300 S 820 60, 1100 -60"); --d: 40s; animation-delay: -22s; width: 22px; height: 22px; opacity: .6; }
+@keyframes qi-fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+.qi-pollen { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #FFF1C9, var(--honey) 60%, transparent 70%); box-shadow: 0 0 10px 2px rgba(233, 185, 73, .55); animation: qi-rise var(--d, 14s) linear infinite; animation-delay: var(--dl, 0s); }
+.qi-pollen:nth-of-type(1) { left: 6%; --d: 13s; } .qi-pollen:nth-of-type(2) { left: 17%; --d: 17s; --dl: -5s; }
+.qi-pollen:nth-of-type(3) { left: 28%; --d: 11s; --dl: -8s; } .qi-pollen:nth-of-type(4) { left: 41%; --d: 19s; --dl: -2s; }
+.qi-pollen:nth-of-type(5) { left: 53%; --d: 15s; --dl: -10s; } .qi-pollen:nth-of-type(6) { left: 64%; --d: 12s; --dl: -4s; }
+.qi-pollen:nth-of-type(7) { left: 73%; --d: 18s; --dl: -13s; } .qi-pollen:nth-of-type(8) { left: 82%; --d: 14s; --dl: -7s; }
+.qi-pollen:nth-of-type(9) { left: 90%; --d: 16s; --dl: -1s; } .qi-pollen:nth-of-type(10) { left: 97%; --d: 20s; --dl: -9s; }
+@keyframes qi-rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(24px, -50vh); } 90% { opacity: .8; } 100% { transform: translate(-16px, -105vh); opacity: 0; } }
+
+/* Fil lumineux qui tourne autour des blocs */
+@property --qi-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.qi-orbit::before {
+    content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: calc(var(--r-lg) + 2px); padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--qi-a), transparent 0deg, transparent 250deg, rgba(233, 185, 73, .2) 290deg, var(--honey) 335deg, #FFF1C9 352deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: qi-turn 5s linear infinite;
+}
+.qi-orbit::after {
+    content: ""; position: absolute; inset: -16px; z-index: -2; border-radius: calc(var(--r-lg) + 16px); padding: 14px; pointer-events: none; opacity: .6;
+    background: conic-gradient(from var(--qi-a), transparent 0deg, transparent 290deg, rgba(233, 185, 73, .5) 330deg, var(--honey) 348deg, transparent 360deg);
+    filter: blur(8px);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: qi-turn 5s linear infinite;
+}
+.qi-report.qi-orbit::before, .qi-report.qi-orbit::after { animation-delay: -2.5s; }
+.qi-busy .qi-orbit::before, .qi-busy .qi-orbit::after { animation-duration: 1.4s; }
+@keyframes qi-turn { to { --qi-a: 360deg; } }
+
+/* Cartes flottantes de l'en-tête */
+.qi-head-side { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.qi-floats { display: flex; gap: 10px; perspective: 700px; }
+.qi-float {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 9px; align-items: center; padding: 9px 13px 9px 9px;
+    border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 30px -16px rgba(43, 27, 15, .45);
+    animation: qi-bob 4.6s ease-in-out infinite; transform-style: preserve-3d; transition: box-shadow .25s;
+}
+.qi-float:hover { box-shadow: 0 18px 34px -14px rgba(133, 92, 11, .5), 0 0 0 2px var(--honey-2); }
+.qi-float-ico { grid-row: span 2; width: 34px; height: 38px; display: grid; place-items: center; clip-path: var(--hex); background: var(--honey); color: var(--propolis); }
+.qi-float-ico svg { width: 17px; height: 17px; }
+.qi-float b { font-size: 13.5px; color: var(--propolis); line-height: 1.1; }
+.qi-float small { font-size: 11.5px; color: var(--muted); }
+.qi-float.fl-2 { animation-delay: -1.5s; } .qi-float.fl-3 { animation-delay: -3s; }
+@keyframes qi-bob { 0%, 100% { transform: translateY(0) rotateX(6deg) rotateY(-8deg); } 50% { transform: translateY(-9px) rotateX(-4deg) rotateY(8deg); } }
+
+/* Zone de dépôt : rayon de scan au repos et alvéoles qui pulsent */
+.qi-drop-empty { position: relative; z-index: 1; }
+.qi-sweep { position: absolute; left: -28px; right: -28px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--honey), #FFF1C9, var(--honey), transparent); box-shadow: 0 0 18px 4px rgba(233, 185, 73, .45); animation: qi-sweep 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes qi-sweep { 0% { top: -10%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+.qi-comb { position: relative; width: 120px; height: 105px; margin: 6px 0 2px; }
+.qi-comb i { position: absolute; width: 34px; height: 39px; clip-path: var(--hex); background: var(--honey); opacity: .15; animation: qi-cell-pulse 2.8s ease-in-out infinite; }
+.qi-comb i:nth-child(1) { left: 43px; top: 26px; opacity: .9; animation-delay: 0s; }
+.qi-comb i:nth-child(2) { left: 8px; top: 6px; animation-delay: .2s; } .qi-comb i:nth-child(3) { left: 43px; top: -14px; animation-delay: .4s; }
+.qi-comb i:nth-child(4) { left: 78px; top: 6px; animation-delay: .6s; } .qi-comb i:nth-child(5) { left: 78px; top: 46px; animation-delay: .8s; }
+.qi-comb i:nth-child(6) { left: 43px; top: 66px; animation-delay: 1s; } .qi-comb i:nth-child(7) { left: 8px; top: 46px; animation-delay: 1.2s; }
+@keyframes qi-cell-pulse { 0%, 100% { opacity: .15; transform: scale(.92); } 40% { opacity: .75; transform: scale(1); } }
+.qi-comb i.qi-comb-main { display: grid; place-items: center; color: var(--propolis); animation: qi-main 2.8s ease-in-out infinite; }
+.qi-comb-main svg { width: 17px; height: 17px; }
+@keyframes qi-main { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* Panneaux qui s'inclinent légèrement vers le pointeur (JS) */
+.qi-tilt { transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+/* Rapport : apparition en cascade */
+#qi-report > * { animation: qi-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+#qi-report > *:nth-child(2) { animation-delay: .08s; } #qi-report > *:nth-child(3) { animation-delay: .16s; } #qi-report > *:nth-child(4) { animation-delay: .24s; }
+#qi-report > *:nth-child(5) { animation-delay: .32s; } #qi-report > *:nth-child(n+6) { animation-delay: .4s; }
+.qi-list > * { animation: qi-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: .3s; }
+@keyframes qi-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 980px) { .qi-floats { display: none; } .qi-fly { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .qi-cell, .qi-fly, .qi-pollen, .qi-orbit::before, .qi-orbit::after, .qi-float, .qi-sweep, .qi-comb i, #qi-report > *, .qi-list > * { animation: none !important; }
+    .qi-fly, .qi-pollen, .qi-sweep { display: none; }
+}

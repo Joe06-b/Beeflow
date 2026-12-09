@@ -4,7 +4,7 @@ from decimal import Decimal
 from io import BytesIO
 
 from django.core.paginator import Paginator
-from django.db.models import Avg, Count, DecimalField, ExpressionWrapper, F, Q, Sum
+from django.db.models import Avg, Count, DecimalField, ExpressionWrapper, F, Max, Min, Q, Sum
 from django.utils import timezone
 
 from .forms import RechercheProduitForm
@@ -185,4 +185,52 @@ def statistiques_produits():
         "taux_rupture": _pct(c["ruptures"], total), "taux_archive": _pct(c["archives"], total),
         "par_categorie_total": nb_par_cat,
         "valeur_stock": float(valeur), "prix_moyen": float(prix_moyen),
+        **_statistiques_detaillees(categories, total, c),
+    }
+
+
+def _statistiques_detaillees(categories, total, c):
+    """Indicateurs complémentaires (valeur, prix, volumes, stocks, origines) : uniquement des données enregistrées."""
+    valeur_expr = ExpressionWrapper(F("quantite") * F("prix"), output_field=DecimalField(max_digits=16, decimal_places=2))
+    # Valeur du stock disponible et prix (moyen / min / max) par catégorie
+    par_cat = {l["categorie_produit"]: l for l in Produit.objects.order_by().values("categorie_produit").annotate(
+        moyen=Avg("prix"), mini=Min("prix"), maxi=Max("prix"), volume=Sum("volume_stockage"))}
+    valeur_cat = {l["categorie_produit"]: l["v"] for l in Produit.objects.filter(etat=EtatProduit.DISPONIBLE).order_by()
+                  .values("categorie_produit").annotate(v=Sum(valeur_expr))}
+    cles = [cle for cle, _ in categories]
+    prix_categorie = {
+        "labels": [lib for _, lib in categories],
+        "moyen": [round(float(par_cat[k]["moyen"]), 2) if k in par_cat else 0 for k in cles],
+        "mini": [float(par_cat[k]["mini"]) if k in par_cat else 0 for k in cles],
+        "maxi": [float(par_cat[k]["maxi"]) if k in par_cat else 0 for k in cles],
+    }
+    valeur_categorie = {"labels": [lib for _, lib in categories], "data": [float(valeur_cat.get(k) or 0) for k in cles]}
+    volume_categorie = {"labels": [lib for _, lib in categories], "data": [float(par_cat[k]["volume"] or 0) if k in par_cat else 0 for k in cles]}
+
+    # Occupation des stocks : volume des produits affectés / capacité maximale (m³)
+    from StocksApp.models import Stock   # lecture seule
+    occupe = {l["stock"]: l["v"] for l in Produit.objects.exclude(stock=None).order_by().values("stock").annotate(v=Sum("volume_stockage"))}
+    stocks = []
+    for st in Stock.objects.order_by("nom_stock"):
+        utilise = float(occupe.get(st.pk) or 0)
+        capacite = float(st.capacite_max or 0)
+        stocks.append({"nom": st.nom_stock, "type": st.get_type_stock_display(), "utilise": round(utilise, 6),
+                       "capacite": capacite, "taux": round(utilise * 100 / capacite, 2) if capacite else 0})
+
+    # Origines florales les plus représentées
+    origines = list(Produit.objects.exclude(origine_florale="").order_by().values("origine_florale")
+                    .annotate(nb=Count("pk")).order_by("-nb", "origine_florale")[:6])
+
+    # Produits disponibles ayant la plus grande valeur (quantité × prix)
+    top = [{"id": p.pk, "nom": f"{p.get_categorie_produit_display()}{' · ' + p.origine_florale if p.origine_florale else ''}",
+            "valeur": float(p.v), "quantite": f"{p.quantite.normalize():f} {p.unite}"}
+           for p in Produit.objects.filter(etat=EtatProduit.DISPONIBLE).annotate(v=valeur_expr).order_by("-v", "pk")[:5]]
+
+    agg = Produit.objects.aggregate(vol=Sum("volume_stockage"), pmin=Min("prix"), pmax=Max("prix"))
+    return {
+        "prix_categorie": prix_categorie, "valeur_categorie": valeur_categorie, "volume_categorie": volume_categorie,
+        "stocks": stocks, "origines": {"labels": [o["origine_florale"] for o in origines], "data": [o["nb"] for o in origines]},
+        "top_valeur": top, "volume_total": float(agg["vol"] or 0),
+        "prix_min": float(agg["pmin"] or 0), "prix_max": float(agg["pmax"] or 0),
+        "nb_stocks_utilises": len(occupe),
     }

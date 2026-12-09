@@ -1,0 +1,8 @@
+# Uniquement pour ré-entraîner le modèle (jamais nécessaire pour faire tourner le site).
+ultralytics==8.4.226   # YOLO11 (licence AGPL-3.0)
+torch>=2.3
+onnx>=1.16
+onnxslim>=0.1
+onnxruntime>=1.18
+numpy
+Pillow

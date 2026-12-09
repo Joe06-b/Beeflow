@@ -1,0 +1,46 @@
+/* Fiche produit imprimable (3 modèles : vitrine, technique, éditorial) */
+.fp-body { background: #F7F2E7; color: #2E2219; font-family: var(--font-body); cursor: auto; padding: 24px 16px 48px; }
+.fp-toolbar { max-width: 210mm; margin: 0 auto 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.fp-btn { padding: 9px 14px; border-radius: 10px; border: 1px solid #EADFCB; background: #fff; color: #2E2219; font: 600 14px var(--font-body); text-decoration: none; cursor: pointer; }
+.fp-btn-primary { background: #2B1B0F; color: #fff; border-color: #2B1B0F; margin-left: auto; }
+.fp-sheet { max-width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 16mm 15mm 12mm; box-shadow: 0 20px 60px -30px rgba(11, 18, 32, .45); display: flex; flex-direction: column; }
+.fp-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8mm; border-bottom: 2px solid #2B1B0F; }
+.fp-brand { display: flex; align-items: center; gap: 8px; font: 800 20px var(--font-display); color: #2B1B0F; }
+.fp-brand img { width: 28px; height: 28px; }
+.fp-brand span { color: #E9B949; }
+.fp-status { font-size: 12px; color: #7A6A5B; text-transform: uppercase; letter-spacing: .1em; }
+.fp-hero { display: grid; grid-template-columns: 82mm 1fr; gap: 10mm; margin: 10mm 0; align-items: center; }
+.fp-visual img { width: 100%; border-radius: 6mm; display: block; }
+.fp-noimg { aspect-ratio: 1; border-radius: 6mm; background: #FFF9ED; display: grid; place-items: center; color: #9A8B7B; }
+.fp-cat { font: 700 12px var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: #855C0B; }
+.fp-intro h1 { font: 800 30px/1.08 var(--font-display); color: #2B1B0F; margin: 6px 0 8px; letter-spacing: -.02em; }
+.fp-origine { color: #A8740F; font-weight: 600; }
+.fp-prix { margin: 10px 0; font-size: 15px; color: #5B4A3C; }
+.fp-prix strong { font: 800 22px var(--font-display); color: #2B1B0F; }
+.fp-desc, .fp-sens { font-size: 14px; line-height: 1.55; color: #5B4A3C; margin-top: 8px; }
+.fp-sens { font-style: italic; }
+.fp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.fp-block { border: 1px solid #EADFCB; border-radius: 4mm; padding: 5mm; break-inside: avoid; }
+.fp-wide { grid-column: 1 / -1; }
+.fp-block h2 { font: 700 13px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #2B1B0F; margin-bottom: 3mm; }
+.fp-block p { font-size: 13px; line-height: 1.5; color: #5B4A3C; }
+.fp-block dl { display: grid; gap: 2mm; }
+.fp-block dl div { display: flex; justify-content: space-between; gap: 4mm; font-size: 13px; border-bottom: 1px dashed #F2EADB; padding-bottom: 1.5mm; }
+.fp-block dt { color: #7A6A5B; }
+.fp-block dd { font-weight: 600; text-align: right; }
+.fp-barcode { margin-top: 3mm; height: 18mm; }
+.fp-foot { margin-top: auto; padding-top: 6mm; font-size: 11px; color: #9A8B7B; text-align: center; }
+
+/* Modèle technique : visuel réduit, données d'abord */
+.fp-technique .fp-hero { grid-template-columns: 50mm 1fr; }
+.fp-technique .fp-intro h1 { font-size: 24px; }
+/* Modèle éditorial : visuel pleine largeur */
+.fp-editorial .fp-hero { grid-template-columns: 1fr; text-align: center; }
+.fp-editorial .fp-visual img { max-width: 120mm; margin: 0 auto; }
+
+@page { size: A4; margin: 0; }
+@media print {
+    .fp-body { background: #fff; padding: 0; }
+    .fp-toolbar { display: none; }
+    .fp-sheet { box-shadow: none; max-width: none; min-height: 297mm; }
+}

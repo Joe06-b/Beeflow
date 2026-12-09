@@ -63,6 +63,15 @@ class Produit(models.Model):
             raise ValidationError({"etat": "Un produit disponible doit avoir une quantité supérieure à 0."})
         if self.etat == EtatProduit.RUPTURE_STOCK and self.quantite > 0:
             raise ValidationError({"etat": "Un produit en rupture de stock doit avoir une quantité égale à 0."})
+        # Volume de stockage (m³) : il suit la quantité (non nul si quantité > 0, nul en rupture de stock)
+        if self.volume_stockage is None:
+            return
+        if self.etat == EtatProduit.RUPTURE_STOCK and self.volume_stockage != 0:
+            raise ValidationError({"volume_stockage": "Un produit en rupture de stock doit avoir un volume de stockage égal à 0, comme la quantité."})
+        if self.quantite > 0 and self.volume_stockage <= 0:
+            raise ValidationError({"volume_stockage": "Le volume de stockage ne doit pas être nul : il doit être supérieur à 0 quand la quantité est supérieure à 0."})
+        if self.quantite == 0 and self.volume_stockage > 0:
+            raise ValidationError({"volume_stockage": "La quantité est nulle : le volume de stockage doit aussi être égal à 0."})
 
     def save(self, *args, **kwargs):
         # Génération du code-barres si absent (EAN-13)
@@ -81,3 +90,5 @@ class Produit(models.Model):
             code = f"{base}{cle}"
             if not Produit.objects.filter(code_barre=code).exists():
                 return code
+
+from .models_3d import FicheProduit3D, StatutFiche  # noqa: E402,F401  BeeFlow IA & 3D

@@ -1,0 +1,78 @@
+{% comment %}Statistiques des produits (données réelles). Version complète : page Statistiques du back office.
+Version courte (complet=False) : fenêtre « Statistiques » du front office. Rempli par produits/js/produits_statistiques.js.{% endcomment %}
+<div class="ps{% if not complet %} ps-court{% endif %}" id="ps" data-url="{{ url_donnees }}" {% if rafraichir %}data-rafraichir="15000"{% endif %}>
+  <section class="ps-kpis" aria-label="Indicateurs clés">
+    <article class="ps-kpi">
+      <div class="ps-kpi-top"><span class="ps-kpi-ico">{% include "includes/icon.html" with i="jar" %}</span><span class="ps-kpi-label">Produits</span></div>
+      <strong class="ps-kpi-val" data-k="total">0</strong>
+      <div class="ps-kpi-foot"><span class="ps-kpi-note"><i class="ps-dot is-good"></i><span data-k="disponibles">0</span> disponibles <i class="ps-dot is-bad"></i><span data-k="ruptures">0</span> en rupture</span></div>
+    </article>
+    <article class="ps-kpi">
+      <div class="ps-kpi-top"><span class="ps-kpi-ico">{% include "includes/icon.html" with i="droplet" %}</span><span class="ps-kpi-label">Valeur du stock</span></div>
+      <strong class="ps-kpi-val"><span data-k="valeur_stock" data-dec="2">0</span><small>TND</small></strong>
+      <div class="ps-kpi-foot"><span class="ps-kpi-note">Produits disponibles uniquement</span></div>
+    </article>
+    <article class="ps-kpi">
+      <div class="ps-kpi-top"><span class="ps-kpi-ico">{% include "includes/icon.html" with i="note" %}</span><span class="ps-kpi-label">Prix moyen</span></div>
+      <strong class="ps-kpi-val"><span data-k="prix_moyen" data-dec="2">0</span><small>TND</small></strong>
+      <div class="ps-kpi-foot"><span class="ps-kpi-note" data-k-texte="prix_plage">—</span></div>
+    </article>
+    <article class="ps-kpi">
+      <div class="ps-kpi-top"><span class="ps-kpi-ico">{% include "includes/icon.html" with i="hub" %}</span><span class="ps-kpi-label">Volume occupé</span></div>
+      <strong class="ps-kpi-val"><span data-k="volume_total" data-dec="auto">0</span><small>m³</small></strong>
+      <div class="ps-kpi-foot"><span class="ps-kpi-note" data-k-texte="stocks_utilises">—</span></div>
+    </article>
+  </section>
+
+  <div class="ps-content">
+    <div class="ps-row">
+      <section class="ps-card">
+        <h3>Répartition par état</h3>
+        <div class="ps-etat">
+          <div class="ps-chart ps-chart-donut"><canvas data-chart="etat" role="img" aria-label="Nombre de produits par état"></canvas>
+            <p class="ps-donut-centre"><strong data-k="total">0</strong><span>produits</span></p></div>
+          <ul class="ps-legende" data-liste="etat"></ul>
+        </div>
+      </section>
+      <section class="ps-card">
+        <h3>Produits par catégorie</h3>
+        <div class="ps-chart"><canvas data-chart="categorie" role="img" aria-label="Produits par catégorie, par état"></canvas></div>
+      </section>
+    </div>
+
+    {% if complet %}
+    <div class="ps-row">
+      <section class="ps-card">
+        <h3>Valeur du stock disponible par catégorie <small>TND</small></h3>
+        <div class="ps-chart"><canvas data-chart="valeur" role="img" aria-label="Valeur du stock disponible par catégorie"></canvas></div>
+      </section>
+      <section class="ps-card">
+        <h3>Occupation des stocks <small>volume des produits / capacité</small></h3>
+        <ul class="ps-lignes" data-liste="stocks"></ul>
+      </section>
+    </div>
+    <div class="ps-row">
+      <section class="ps-card">
+        <h3>Évolution du catalogue <small>12 derniers mois</small></h3>
+        <div class="ps-chart"><canvas data-chart="evolution" role="img" aria-label="Produits ajoutés par mois et total cumulé"></canvas></div>
+      </section>
+      <section class="ps-card">
+        <h3>Produits disponibles les plus valorisés</h3>
+        <ol class="ps-lignes" data-liste="top"></ol>
+      </section>
+    </div>
+    {% else %}
+    <section class="ps-card">
+      <h3>Produits disponibles les plus valorisés</h3>
+      <ol class="ps-lignes" data-liste="top"></ol>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="ps-empty" hidden>
+    <span class="ps-empty-ico">{% include "includes/icon.html" with i="jar" %}</span>
+    <h3>Aucun produit enregistré</h3>
+    <p>Il n'y a pas encore de produits : les statistiques s'afficheront dès que le premier produit sera ajouté.</p>
+  </div>
+  <p class="ps-stamp" aria-live="polite"></p>
+</div>
