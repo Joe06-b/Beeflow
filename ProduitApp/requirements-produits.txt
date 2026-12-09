@@ -1,0 +1,6 @@
+# Dépendances d'exécution du module Produits (BeeFlow AI Quality Inspector, 3D Product Studio,
+# export Word). À installer dans l'environnement du projet ; le fichier global n'est pas modifié.
+onnxruntime>=1.18      # inférence du modèle (déjà présent dans env/ : 1.32.0)
+numpy>=1.26            # déjà présent
+Pillow>=10.1           # déjà présent
+python-docx>=1.1       # NOUVEAU : export du catalogue en Word

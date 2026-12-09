@@ -85,13 +85,12 @@ class ProduitForm(forms.ModelForm):
     def clean(self):
         cleaned = super().clean()
         stock, categorie = cleaned.get("stock"), cleaned.get("categorie_produit")
-        quantite, volume = cleaned.get("quantite"), cleaned.get("volume_stockage")
-        if quantite is not None and volume is not None and quantite > 0 and volume <= 0:
-            self.add_error("volume_stockage", "Le volume de stockage doit être supérieur à 0 quand la quantité est supérieure à 0.")
+        volume = cleaned.get("volume_stockage")
+        # Règles quantité / état / volume de stockage : Produit.clean() (appelé par le formulaire)
         if stock:
             if categorie and self.types_stock.get(stock.pk) != categorie:
                 self.add_error("stock", f"Le type du stock ({stock.get_type_stock_display()}) ne correspond pas à la catégorie du produit.")
-            elif volume is not None:
+            elif volume:   # volume nul (rupture de stock) : aucune place à réserver
                 restant = self.restants.get(stock.pk, Decimal("0"))
                 if restant <= 0:
                     self.add_error("stock", f"Le stock « {stock.nom_stock} » est plein.")

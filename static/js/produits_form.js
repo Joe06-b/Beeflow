@@ -144,12 +144,20 @@
       else etatChamp("stock", "valid");
     }
     
-    const volKo = !!champs.volume && (v === null || Number.isNaN(v) || v < 0 || (qOk && q > 0 && v === 0));
+    // Volume de stockage : suit la quantité (non nul si quantité > 0, nul en rupture de stock), comme Produit.clean()
+    let erreurV = null;
+    if (champs.volume && v !== null) {
+      if (Number.isNaN(v) || v < 0) erreurV = "Le volume de stockage ne peut pas être négatif.";
+      else if (e === "rupture_stock" && v !== 0) erreurV = "Rupture de stock : le volume de stockage doit être égal à 0, comme la quantité.";
+      else if (qOk && q > 0 && v === 0) erreurV = "Le volume de stockage ne doit pas être nul quand la quantité est supérieure à 0.";
+      else if (qOk && q === 0 && v > 0) erreurV = "Quantité nulle : le volume de stockage doit aussi être égal à 0.";
+    }
+    const volKo = !!champs.volume && (v === null || !!erreurV);
     if (champs.volume) {
       if (v === null) etatChamp("volume", manque("volume"), "Champ obligatoire.");
-      else if (Number.isNaN(v) || v < 0) etatChamp("volume", "invalid", "Le volume de stockage ne peut pas être négatif.");
-      else if (qOk && q > 0 && v === 0) etatChamp("volume", "invalid", "Le volume doit être supérieur à 0 quand la quantité est supérieure à 0.");
+      else if (erreurV) etatChamp("volume", "invalid", erreurV);
       else etatChamp("volume", "valid");
+      etatRegle("volume", v === null ? "pending" : (erreurV ? "bad" : "ok"));
     }
     const bloquant = volKo || !!erreurQ || !!erreurE || pNeg || !qOk || !pOk || cat === "" || stk === "";
     // EAN-13 : toujours généré par le serveur ; il est « prêt » dès que le formulaire est valide

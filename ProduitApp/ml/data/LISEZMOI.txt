@@ -1,0 +1,6 @@
+Données d'entraînement (non versionnées)
+
+1. Dataset Kaggle « Product defects / jarlids » : https://www.kaggle.com/datasets/rrighart/jarlids
+   Décompresser l'archive ici : ml/data/jarlids/  (168 images p*.JPG + jarlids_annots.csv)
+2. Photos BeeFlow annotées (facultatif, recommandé) : ml/data/beeflow/images/*.jpg + labels/*.txt
+   Format YOLO (classe cx cy w h normalisés), identifiants de classes : voir training/classes.py

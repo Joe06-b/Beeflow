@@ -12,3 +12,6 @@ urlpatterns = [
     path("<int:pk>/modifier/", views.modifier_produit, name="modifier"),
     path("<int:pk>/supprimer/", views.supprimer_produit, name="supprimer"),
 ]
+
+from .urls_3d import urlpatterns as urlpatterns_3d  # noqa: E402  BeeFlow IA & 3D
+urlpatterns += urlpatterns_3d

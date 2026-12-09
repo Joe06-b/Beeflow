@@ -1,0 +1,185 @@
+{
+  "seuils": {
+    "couvercle_intact": 0.776,
+    "couvercle_endommage": 0.85,
+    "pot": 0.85,
+    "etiquette": 0.799,
+    "etiquette_mal_positionnee": 0.355,
+    "etiquette_dechiree": 0.297,
+    "etiquette_pliee": 0.493,
+    "pot_fissure": 0.25,
+    "pot_salissure": 0.281,
+    "couvercle_mal_aligne": 0.843
+  },
+  "jeux": [
+    {
+      "nom": "Test réel (Kaggle jarlids)",
+      "description": "Photographies réelles de couvercles jamais vues à l'entraînement.",
+      "images": 25,
+      "classes": [
+        {
+          "id": 0,
+          "nom": "couvercle_intact",
+          "libelle": "Couvercle intact",
+          "source": "reel",
+          "precision": 0.9213,
+          "rappel": 0.9758,
+          "f1": 0.9478,
+          "map50": 0.9531,
+          "map50_95": 0.8825
+        },
+        {
+          "id": 1,
+          "nom": "couvercle_endommage",
+          "libelle": "Couvercle endommagé",
+          "source": "reel",
+          "precision": 0.9642,
+          "rappel": 0.9648,
+          "f1": 0.9645,
+          "map50": 0.9824,
+          "map50_95": 0.9101
+        }
+      ],
+      "global": {
+        "precision": 0.9428,
+        "rappel": 0.9703,
+        "f1": 0.9563,
+        "map50": 0.9678,
+        "map50_95": 0.8963
+      }
+    },
+    {
+      "nom": "Test synthétique",
+      "description": "Images générées (graine distincte) : ne reflète PAS la performance sur photos réelles.",
+      "images": 150,
+      "classes": [
+        {
+          "id": 0,
+          "nom": "couvercle_intact",
+          "libelle": "Couvercle intact",
+          "source": "reel",
+          "precision": 0.9451,
+          "rappel": 1.0,
+          "f1": 0.9718,
+          "map50": 0.9956,
+          "map50_95": 0.9537
+        },
+        {
+          "id": 1,
+          "nom": "couvercle_endommage",
+          "libelle": "Couvercle endommagé",
+          "source": "reel",
+          "precision": 0.8697,
+          "rappel": 0.8571,
+          "f1": 0.8634,
+          "map50": 0.8875,
+          "map50_95": 0.8356
+        },
+        {
+          "id": 2,
+          "nom": "pot",
+          "libelle": "Pot / contenant",
+          "source": "synthetique",
+          "precision": 0.9975,
+          "rappel": 1.0,
+          "f1": 0.9987,
+          "map50": 1.0,
+          "map50_95": 0.9902
+        },
+        {
+          "id": 3,
+          "nom": "etiquette",
+          "libelle": "Étiquette",
+          "source": "synthetique",
+          "precision": 0.9722,
+          "rappel": 1.0,
+          "f1": 0.9859,
+          "map50": 1.0,
+          "map50_95": 0.9679
+        },
+        {
+          "id": 4,
+          "nom": "etiquette_mal_positionnee",
+          "libelle": "Étiquette mal positionnée",
+          "source": "synthetique",
+          "precision": 0.9199,
+          "rappel": 1.0,
+          "f1": 0.9583,
+          "map50": 1.0,
+          "map50_95": 0.9132
+        },
+        {
+          "id": 5,
+          "nom": "etiquette_dechiree",
+          "libelle": "Étiquette déchirée / décollée",
+          "source": "synthetique",
+          "precision": 0.9,
+          "rappel": 0.7778,
+          "f1": 0.8345,
+          "map50": 0.8533,
+          "map50_95": 0.4897
+        },
+        {
+          "id": 6,
+          "nom": "etiquette_pliee",
+          "libelle": "Étiquette pliée",
+          "source": "synthetique",
+          "precision": 0.9641,
+          "rappel": 0.866,
+          "f1": 0.9124,
+          "map50": 0.908,
+          "map50_95": 0.6031
+        },
+        {
+          "id": 7,
+          "nom": "pot_fissure",
+          "libelle": "Fissure du pot",
+          "source": "synthetique",
+          "precision": 0.3822,
+          "rappel": 0.0571,
+          "f1": 0.0994,
+          "map50": 0.1792,
+          "map50_95": 0.0538
+        },
+        {
+          "id": 8,
+          "nom": "pot_salissure",
+          "libelle": "Salissure / coulure",
+          "source": "synthetique",
+          "precision": 0.8769,
+          "rappel": 0.6477,
+          "f1": 0.7451,
+          "map50": 0.7385,
+          "map50_95": 0.3831
+        },
+        {
+          "id": 9,
+          "nom": "couvercle_mal_aligne",
+          "libelle": "Couvercle mal aligné",
+          "source": "synthetique",
+          "precision": 0.9485,
+          "rappel": 1.0,
+          "f1": 0.9736,
+          "map50": 1.0,
+          "map50_95": 0.9425
+        }
+      ],
+      "global": {
+        "precision": 0.8776,
+        "rappel": 0.8206,
+        "f1": 0.8481,
+        "map50": 0.8562,
+        "map50_95": 0.7133
+      }
+    }
+  ],
+  "negatifs_reels": {
+    "images": 48,
+    "images_avec_fausse_detection": 1,
+    "taux_faux_positifs": 0.0208,
+    "par_classe": {
+      "etiquette_mal_positionnee": 1
+    },
+    "description": "Photos réelles sans pot ni couvercle (recadrages de photos sources jamais vues à l'entraînement)."
+  }
+}

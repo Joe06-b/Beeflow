@@ -1,0 +1,71 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche produit · {{ fiche }} | BeeFlow</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/beeflow.css' %}">
+  <link rel="stylesheet" href="{% static 'produits/css/fiche_3d_print.css' %}">
+</head>
+<body class="fp-body fp-{{ fiche.mise_en_page.modele|default:'vitrine' }}" data-honeycomb="off">
+  <div class="fp-toolbar">
+    <a href="{% url 'produits_front:galerie_3d' %}" class="fp-btn">← Galerie 3D des produits</a>
+    <a href="{% url 'produits_front:studio_3d' produit.pk %}" class="fp-btn">Modifier la conception</a>
+    <button type="button" class="fp-btn fp-btn-primary" onclick="window.print()">Imprimer la fiche</button>
+  </div>
+
+  <article class="fp-sheet">
+    <header class="fp-head">
+      <div class="fp-brand"><img src="{% static 'img/logo.svg' %}" alt="">Bee<span>Flow</span></div>
+      <div class="fp-status">{% if fiche.est_validee %}Fiche validée{% if fiche.valide_le %} le {{ fiche.valide_le|date:"d/m/Y" }}{% endif %}{% else %}Brouillon : non publié{% endif %}</div>
+    </header>
+
+    <section class="fp-hero">
+      <div class="fp-visual">
+        {% if fiche.rendu %}<img src="{{ fiche.rendu.url }}" alt="Rendu 3D du conditionnement">
+        {% elif produit.photo_produit %}<img src="{{ produit.photo_produit.url }}" alt="Photo du produit">
+        {% else %}<div class="fp-noimg">Aucun rendu</div>{% endif %}
+      </div>
+      <div class="fp-intro">
+        <p class="fp-cat">{{ produit.get_categorie_produit_display }}</p>
+        <h1>{{ fiche.nom_commercial|default:produit }}</h1>
+        {% if produit.origine_florale %}<p class="fp-origine">Origine florale : {{ produit.origine_florale }}</p>{% endif %}
+        <p class="fp-prix"><strong>{{ produit.prix }} TND</strong> · {{ produit.quantite|floatformat:"-2" }} {{ produit.get_unite_display|lower }}</p>
+        {% if fiche.mise_en_page.afficher_description|default_if_none:True and fiche.description_marketing %}<p class="fp-desc">{{ fiche.description_marketing }}</p>{% endif %}
+        {% if fiche.description_sensorielle %}<p class="fp-sens">{{ fiche.description_sensorielle }}</p>{% endif %}
+      </div>
+    </section>
+
+    <section class="fp-grid">
+      <div class="fp-block">
+        <h2>Identification</h2>
+        <dl>
+          <div><dt>Produit</dt><dd>#{{ produit.pk }}</dd></div>
+          <div><dt>Code-barres EAN-13</dt><dd>{{ produit.code_barre|default:"—" }}</dd></div>
+          <div><dt>Numéro de lot</dt><dd>{{ fiche.numero_lot|default:"—" }}</dd></div>
+        </dl>
+        {% if produit.code_barre %}<img class="fp-barcode" src="{% url 'produits_front:code_barre_image' produit.pk %}" alt="Code-barres {{ produit.code_barre }}">{% endif %}
+      </div>
+      <div class="fp-block">
+        <h2>Dates</h2>
+        <dl>
+          <div><dt>Récolte</dt><dd>{{ fiche.date_recolte|date:"d/m/Y"|default:"—" }}</dd></div>
+          <div><dt>Conditionnement</dt><dd>{{ fiche.date_conditionnement|date:"d/m/Y"|default:"—" }}</dd></div>
+          <div><dt>À consommer de préférence avant</dt><dd>{{ fiche.date_peremption|date:"d/m/Y"|default:"—" }}</dd></div>
+          <div><dt>Durée de conservation</dt><dd>{{ fiche.duree_conservation|default:"—" }}</dd></div>
+        </dl>
+      </div>
+      {% if fiche.mise_en_page.afficher_conservation|default_if_none:True and fiche.conditions_conservation %}
+      <div class="fp-block"><h2>Conservation</h2><p>{{ fiche.conditions_conservation|linebreaksbr }}</p></div>{% endif %}
+      {% if fiche.mise_en_page.afficher_conseils|default_if_none:True and fiche.conseils_utilisation %}
+      <div class="fp-block"><h2>Conseils d'utilisation</h2><p>{{ fiche.conseils_utilisation|linebreaksbr }}</p></div>{% endif %}
+      {% if fiche.informations_complementaires %}
+      <div class="fp-block fp-wide"><h2>Informations complémentaires</h2><p>{{ fiche.informations_complementaires|linebreaksbr }}</p></div>{% endif %}
+    </section>
+
+    <footer class="fp-foot">Fiche générée par Studio de conception 3D BeeFlow · {% now "d/m/Y" %}</footer>
+  </article>
+  <script>if (new URLSearchParams(location.search).has("print")) window.addEventListener("load", () => setTimeout(() => window.print(), 400));</script>
+</body>
+</html>

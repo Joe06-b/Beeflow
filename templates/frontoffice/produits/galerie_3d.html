@@ -1,0 +1,138 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}L'Univers de la Ruche · Galerie 3D des produits | BeeFlow{% endblock %}
+{% block body_class %}bf3d bf3d-galaxy{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produits/css/bf3d_core.css' %}">
+<link rel="stylesheet" href="{% static 'produits/css/produits_3d_gallery.css' %}">
+<link rel="modulepreload" href="{% static 'produits/vendor/three/three.bundle.min.js' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hw" id="hw" data-univers="" aria-label="L'Univers de la Ruche : galerie 3D des produits BeeFlow">
+  <canvas id="hw-canvas" class="hw-canvas" role="img" aria-label="Produits BeeFlow présentés en 3D dans leur univers"></canvas>
+  <div class="hw-vignette" aria-hidden="true"></div>
+
+  {# ---------- En-tête ---------- #}
+  <header class="hw-top">
+    <div class="hw-brand">
+      <nav class="hw-crumb" aria-label="Fil d'Ariane">
+        <a href="{% url 'espace' %}">Mon espace</a><span>›</span><a href="{% url 'produits_front:liste' %}">Gestion des produits</a><span>›</span><b>Galerie 3D des produits</b>
+      </nav>
+      <p class="hw-logo">L'Univers <em>de la Ruche</em></p>
+    </div>
+    <div class="hw-actions">
+      <a class="gx-btn gx-btn-honey" id="ga-export-all" href="{% url 'produits_front:galerie_export_word' %}" title="Exporter en Word les produits affichés, ou votre sélection">{% include "includes/icon.html" with i="download" %} <span id="ga-export-txt">Exporter en Word</span></a>
+    </div>
+  </header>
+
+  {# ---------- Univers courant ---------- #}
+  <div class="hw-univers" id="hw-univers" aria-live="polite">
+    <span class="hw-kicker" id="hw-u-kicker">Univers</span>
+    <h1 class="hw-u-nom" id="hw-u-nom">Tous les trésors de la ruche</h1>
+    <p class="hw-u-texte" id="hw-u-texte">Toute la ruche BeeFlow réunie.</p>
+    <p class="hw-count"><b id="gx-count">{{ fiches|length }}</b> produit{{ fiches|length|pluralize }}</p>
+  </div>
+
+  {# ---------- Produit au premier plan ---------- #}
+  <div class="hw-focus" id="hw-focus" hidden>
+    <span class="hw-focus-cat" id="hw-f-cat"></span>
+    <strong id="hw-f-nom"></strong>
+    <span class="hw-focus-prix" id="hw-f-prix"></span>
+    <button type="button" class="gx-btn gx-btn-honey" id="hw-f-open">{% include "includes/icon.html" with i="eye" %} Découvrir</button>
+  </div>
+  <button type="button" class="hw-arrow hw-prev" id="hw-prev" aria-label="Produit précédent">{% include "includes/icon.html" with i="chevron-left" %}</button>
+  <button type="button" class="hw-arrow hw-next" id="hw-next" aria-label="Produit suivant">{% include "includes/icon.html" with i="chevron-right" %}</button>
+
+  {# ---------- Bandeau des produits + dock ---------- #}
+  <nav class="hw-ticker" id="hw-ticker" aria-label="Produits de l'univers"></nav>
+  <div class="hw-dock">
+    <div class="hw-chips" role="toolbar" aria-label="Choisir un univers">
+      <button type="button" class="gx-chip is-active" data-cat="">Tous <i data-count=""></i></button>
+      {% for value, label in categories %}<button type="button" class="gx-chip" data-cat="{{ value }}">{{ label }} <i data-count="{{ value }}"></i></button>{% endfor %}
+    </div>
+    <label class="hw-search">
+      {% include "includes/icon.html" with i="search" %}
+      <input type="search" id="ga-q" placeholder="Rechercher un produit, une origine, un lot…" aria-label="Rechercher dans la galerie">
+    </label>
+  </div>
+
+  {# ---------- Zoom cinématographique ---------- #}
+  <div class="hw-bars" aria-hidden="true"><i></i><i></i></div>
+  <div class="hw-hero" id="hw-hero" aria-hidden="true"><span id="hw-h-cat"></span><p id="hw-h-nom"></p></div>
+  <aside class="gx-card" id="gx-card" hidden aria-live="polite" aria-labelledby="gp-nom">
+    <button type="button" class="gx-card-close" id="ga-close" title="Revenir au catalogue" aria-label="Fermer la fiche">{% include "includes/icon.html" with i="x" %}</button>
+    <span class="gx-card-cat" id="gp-cat"></span>
+    <h2 id="gp-nom"></h2>
+    <p class="gx-card-origine" id="gp-origine"></p>
+    <div class="gx-card-price"><strong id="gp-prix"></strong><span id="gp-qte"></span></div>
+    <p class="gx-card-desc" id="gp-desc"></p>
+    <dl class="gx-card-facts" id="gp-facts"></dl>
+    <label class="gx-card-select"><input type="checkbox" id="gp-select"> Inclure dans l'export Word</label>
+    <div class="gx-card-actions">
+      <a class="gx-btn gx-btn-honey" id="gp-fiche" target="_blank" rel="noopener">{% include "includes/icon.html" with i="eye" %} Consulter la fiche</a>
+      <a class="gx-btn" id="gp-studio">{% include "includes/icon.html" with i="edit" %} Modifier la conception</a>
+      <a class="gx-btn" id="gp-print" target="_blank" rel="noopener">{% include "includes/icon.html" with i="note" %} Imprimer</a>
+    </div>
+    <div class="gx-card-nav">
+      <button type="button" class="gx-icon" id="gp-prev" title="Produit précédent">{% include "includes/icon.html" with i="chevron-left" %}</button>
+      <span class="gx-card-hint">{% include "includes/icon.html" with i="rotate" %} Faites tourner le pot à 360°</span>
+      <button type="button" class="gx-icon" id="gp-next" title="Produit suivant">{% include "includes/icon.html" with i="chevron-right" %}</button>
+    </div>
+  </aside>
+
+  {# ---------- Rideau de miel : entrée dans le catalogue ---------- #}
+  <div class="hw-curtain" id="hw-curtain">
+    <svg class="hw-drip" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="hw-grad-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hw-s1"/><stop offset=".72" class="hw-s2"/><stop offset="1" class="hw-s3"/></linearGradient></defs>
+      <path id="hw-drip-a" fill="url(#hw-grad-a)"/>
+    </svg>
+    <div class="hw-curtain-text">
+      <span>BeeFlow · Galerie 3D des produits</span>
+      <h2>L'Univers <em>de la Ruche</em></h2>
+      <p>Miel, pollen, propolis, gelée royale et cire</p>
+      <span class="hw-loader" id="ga-loading" role="status"><i></i><i></i><i></i><b>Ouverture de la ruche…</b></span>
+    </div>
+  </div>
+  <button type="button" class="hw-skip" id="hw-skip" hidden>Passer l'introduction</button>
+  <div class="hw-wipe" id="hw-wipe" aria-hidden="true">
+    <svg class="hw-drip" viewBox="0 0 100 140" preserveAspectRatio="none">
+      <defs><linearGradient id="hw-grad-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hw-s1"/><stop offset=".72" class="hw-s2"/><stop offset="1" class="hw-s3"/></linearGradient></defs>
+      <path id="hw-drip-b" fill="url(#hw-grad-b)"/>
+    </svg>
+  </div>
+
+  <div class="gx-empty" id="ga-empty" {% if fiches %}hidden{% endif %}>
+    <span class="x-hex">{% include "includes/icon.html" with i="jar" %}</span>
+    <h3 id="ga-empty-title">{% if fiches %}Aucun produit ne correspond{% else %}Le miel attend ses premiers produits{% endif %}</h3>
+    <p id="ga-empty-text">{% if fiches %}Modifiez la recherche ou choisissez un autre univers.{% else %}Concevez un produit dans le Studio de conception 3D puis validez sa fiche : il apparaîtra ici dans son univers.{% endif %}</p>
+    {% if not fiches %}<a class="gx-btn gx-btn-honey" href="{% url 'produits_front:liste' %}">{% include "includes/icon.html" with i="jar" %} Choisir un produit</a>{% endif %}
+  </div>
+  <ul class="x-sr" id="ga-list" aria-label="Produits exposés">
+    {% for f in fiches %}<li>{{ f }}</li>{% endfor %}
+  </ul>
+</section>
+
+{# Repli sans WebGL : grille des rendus capturés depuis le Studio #}
+<section class="x-shell ga-fallback" id="ga-fallback" hidden>
+  {% for f in fiches %}
+  <article class="x-panel ga-card" data-cat="{{ f.produit.categorie_produit }}">
+    {% if f.rendu %}<img src="{{ f.rendu.url }}" alt="Rendu 3D de {{ f }}" loading="lazy">{% elif f.produit.photo_produit %}<img src="{{ f.produit.photo_produit.url }}" alt="{{ f }}" loading="lazy">{% endif %}
+    <div class="x-panel-pad">
+      <span class="x-kicker">{{ f.produit.get_categorie_produit_display }}</span>
+      <h3>{{ f }}</h3>
+      <p class="x-help">{{ f.produit.prix }} TND · {{ f.produit.quantite|floatformat:"-2" }} {{ f.produit.unite }}</p>
+      <a class="x-btn x-btn-sm" href="{% url 'produits_front:fiche_3d' f.produit.pk %}">Consulter la fiche</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{{ galerie_data|json_script:"galerie-data" }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'produits/js/produits_sons.js' %}" defer></script>
+
+<script type="module" src="{% static 'produits/js/product_gallery.js' %}"></script>
+{% endblock %}

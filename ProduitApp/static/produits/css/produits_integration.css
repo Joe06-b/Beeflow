@@ -1,0 +1,44 @@
+/* Intégration des fonctionnalités avancées dans les pages Produits (palette BeeFlow) */
+
+/* Bandeau « Outils avancés » de la liste des produits */
+.pr-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 22px; }
+.pr-tool {
+    display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 16px 18px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow);
+    color: var(--ink); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.pr-tool:hover { transform: translateY(-2px); border-color: var(--honey); box-shadow: var(--shadow-lg); color: var(--ink); }
+.pr-tool .hex { width: 52px; height: 58px; }
+.pr-tool .hex .ico { width: 24px; height: 24px; }
+.pr-tool strong { display: block; font-family: var(--font-display); font-size: 16.5px; color: var(--propolis); }
+.pr-tool span.pr-tool-txt { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+.pr-tool .pr-tool-go { color: var(--honey-ink); width: 20px; height: 20px; }
+.pr-tool-count { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #FBEFD0; color: var(--honey-ink); font: 700 12px/1.6 var(--font-body); vertical-align: middle; }
+
+/* Carte produit : pastille « Fiche 3D » */
+.pr-card-3d { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--honey); color: var(--propolis); font-size: 12px; font-weight: 700; box-shadow: 0 4px 10px -4px rgba(64, 40, 23, .4); }
+.pr-card-3d.is-draft { background: var(--white); color: var(--brown-2); border: 1px solid var(--line); }
+.pr-card-3d .ico { width: 13px; height: 13px; }
+.pr-card-actions .btn-icon { flex: 0 0 auto; width: 40px; padding-inline: 0; }
+
+/* Détail : panneau « Fiche produit 3D » */
+.pr-3d { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: center; }
+.pr-3d-visual { aspect-ratio: 1; border-radius: var(--r); background: var(--wax); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; color: var(--honey-ink); }
+.pr-3d-visual img { width: 100%; height: 100%; object-fit: cover; }
+.pr-3d-visual .hex { width: 64px; height: 72px; }
+.pr-3d-visual .hex .ico { width: 28px; height: 28px; }
+.pr-3d-body h3 { font-family: var(--font-display); color: var(--propolis); font-size: 19px; margin: 8px 0 4px; }
+.pr-3d-body p { color: var(--muted); font-size: 14px; }
+.pr-3d-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--brown-2); margin: 8px 0 0; }
+.pr-3d-meta b { color: var(--ink); font-weight: 600; }
+.pr-3d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* Détail : encart « Contrôle qualité IA » */
+.pr-qi { display: grid; gap: 10px; padding: 16px; border-radius: var(--r); background: var(--wax); border: 1px dashed #DCCBAE; }
+.pr-qi-head { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--propolis); }
+.pr-qi-head .hex { width: 34px; height: 38px; }
+.pr-qi-head .hex .ico { width: 17px; height: 17px; }
+.pr-qi p { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 980px) { .pr-tools { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pr-3d { grid-template-columns: 1fr; } .pr-3d-visual { max-width: 220px; } }

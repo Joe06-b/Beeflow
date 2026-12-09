@@ -1,0 +1,121 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Studio de conception 3D · Produit #{{ produit.pk }} | BeeFlow{% endblock %}
+{% block body_class %}bf3d bf3d-studio{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produits/css/bf3d_core.css' %}">
+<link rel="stylesheet" href="{% static 'produits/css/produits_3d_studio.css' %}">
+<link rel="modulepreload" href="{% static 'produits/vendor/three/three.bundle.min.js' %}">
+{% endblock %}
+
+{% block content %}
+<div class="x-shell st-shell">
+  {% csrf_token %}
+  <nav class="x-crumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'produits_front:liste' %}">Gestion des produits</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'produits_front:detail' produit.pk %}">Produit #{{ produit.pk }}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Studio de conception 3D</span>
+  </nav>
+
+  <header class="st-top x-panel">
+    <div class="st-top-id">
+      <span class="x-kicker">Studio de conception 3D BeeFlow</span>
+      <h1 class="st-name" id="st-name">{{ fiche.nom_commercial|default:produit }}</h1>
+      <div class="st-meta">
+        <span>Produit #{{ produit.pk }}</span><span aria-hidden="true">·</span>
+        <span id="st-cat">{{ produit.get_categorie_produit_display }}</span>
+        <span class="x-badge {% if fiche.est_validee %}x-badge-good{% elif fiche %}x-badge-warn{% else %}x-badge-dim{% endif %}" id="st-statut">
+          {% if fiche.est_validee %}Validée{% elif fiche %}Brouillon{% else %}Nouvelle fiche{% endif %}
+        </span>
+        <span class="st-dirty" id="st-dirty" hidden>Modifications non enregistrées</span>
+      </div>
+    </div>
+    <div class="st-top-actions">
+      <button type="button" class="x-btn x-btn-gold" id="st-regen" title="Générer une nouvelle proposition à partir des données du produit">
+        {% include "includes/icon.html" with i="rotate" %} Régénérer avec l'IA
+      </button>
+      <button type="button" class="x-btn" id="st-save">{% include "includes/icon.html" with i="download" %} Enregistrer le brouillon</button>
+      <button type="button" class="x-btn x-btn-primary" id="st-validate">{% include "includes/icon.html" with i="check" %} Valider la conception</button>
+    </div>
+  </header>
+
+  <div class="st-grid">
+    <nav class="st-nav x-panel" aria-label="Sections de personnalisation" id="st-nav"></nav>
+
+    <section class="st-stage x-panel" id="st-stage" aria-label="Aperçu 3D du produit">
+      <canvas id="st-canvas" aria-label="Aperçu 3D interactif du conditionnement" role="img"></canvas>
+      <div class="st-hud st-hud-top">
+        <span class="st-live"><i></i> Rendu temps réel</span>
+        <span class="st-hint">Glisser : rotation · Molette : zoom · Clic droit : déplacement</span>
+      </div>
+      <div class="st-hud st-tools" role="toolbar" aria-label="Contrôles de la caméra">
+        <button type="button" class="x-icon-btn is-on" data-tool="rotate" title="Rotation automatique" aria-pressed="true">{% include "includes/icon.html" with i="rotate" %}</button>
+        <button type="button" class="x-icon-btn" data-tool="zoom-in" title="Zoom avant">{% include "includes/icon.html" with i="plus" %}</button>
+        <button type="button" class="x-icon-btn" data-tool="zoom-out" title="Zoom arrière"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" class="x-icon-btn" data-tool="reset" title="Réinitialiser la vue">{% include "includes/icon.html" with i="history" %}</button>
+        <button type="button" class="x-icon-btn" data-tool="light" title="Changer l'éclairage">{% include "includes/icon.html" with i="sun" %}</button>
+        <button type="button" class="x-icon-btn" data-tool="fullscreen" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      {# Abeille assistante : propose, l'utilisateur garde (✓) ou rejette (✕). Aucun champ n'est recouvert. #}
+      <div class="st-bee" id="st-bee">
+        <div class="st-bee-bubble" id="st-assistant" hidden role="dialog" aria-labelledby="st-bee-title">
+          <p class="st-bee-title" id="st-bee-title">Bzzz ! J'ai une proposition</p>
+          <p class="st-bee-text" id="st-bee-text"></p>
+          <ul class="st-bee-list" id="st-suggestions"></ul>
+          <div class="st-bee-actions" id="st-bee-actions">
+            <button type="button" class="st-bee-no" id="st-reject" title="Rejeter la proposition : revenir à la conception précédente">{% include "includes/icon.html" with i="x" %}<span>Rejeter</span></button>
+            <button type="button" class="st-bee-yes" id="st-accept" title="Garder la proposition">{% include "includes/icon.html" with i="check" %}<span>Garder</span></button>
+          </div>
+          <button type="button" class="st-bee-ask" id="st-bee-ask" hidden>{% include "includes/icon.html" with i="rotate" %} Me proposer une conception</button>
+        </div>
+        <button type="button" class="st-bee-btn" id="st-bee-btn" aria-expanded="false" aria-controls="st-assistant" title="L'abeille BeeFlow : propositions de conception">
+          {% include "includes/_bee.html" %}
+          <span class="st-bee-dot" id="st-bee-dot" hidden></span>
+        </button>
+      </div>
+      <div class="st-overlay" id="st-loading"><div class="x-loader"><i></i><span>Initialisation du studio 3D</span></div></div>
+      <div class="st-overlay st-fallback" id="st-fallback" hidden>
+        <div class="x-empty">
+          <span class="x-hex">{% include "includes/icon.html" with i="alert" %}</span>
+          <h3>WebGL n'est pas disponible</h3>
+          <p>Votre navigateur ne peut pas afficher la scène 3D. Vous pouvez tout de même compléter et enregistrer la fiche ; l'aperçu 3D apparaîtra sur un navigateur compatible.</p>
+          {% if produit.photo_produit %}<img src="{{ produit.photo_produit.url }}" alt="Photo du produit" class="st-fallback-img">{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <aside class="st-props x-panel" aria-label="Paramètres de la section">
+      <div class="st-props-head">
+        <span class="x-label" id="st-props-step">Section</span>
+        <h2 id="st-props-title">Packaging</h2>
+        <p id="st-props-desc" class="st-props-desc"></p>
+      </div>
+      <div class="st-props-body" id="st-props"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="x-modal" id="st-modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-modal-title">
+  <div class="x-modal-card x-panel">
+    <h3 id="st-modal-title">Confirmer</h3>
+    <p id="st-modal-text"></p>
+    <div class="x-modal-actions">
+      <button type="button" class="x-btn" data-modal="cancel">Annuler</button>
+      <button type="button" class="x-btn x-btn-primary" data-modal="ok">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+{{ studio_data|json_script:"studio-data" }}
+<noscript><p class="x-shell">Le Studio de conception 3D nécessite JavaScript.</p></noscript>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'produits/js/produits_sons.js' %}" defer></script>
+
+<script type="module" src="{% static 'produits/js/product_studio.js' %}"></script>
+{% endblock %}

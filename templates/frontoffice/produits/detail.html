@@ -1,11 +1,15 @@
 {% extends "layouts/base_frontoffice.html" %}
-{% load static %}
+{% load static produits_3d %}
 
 {% block title %}Produit #{{ produit.pk }} | BeeFlow{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/produits.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/produits.css' %}">
+<link rel="stylesheet" href="{% static 'produits/css/produits_integration.css' %}">
+<link rel="stylesheet" href="{% static 'produits/css/produit_detail.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container page">
+{% fiche_3d_de produit as f3d %}
+<div class="container page pd">
 
   <nav class="breadcrumb" aria-label="Fil d'Ariane">
     <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
@@ -15,18 +19,158 @@
     <span aria-current="page">Produit #{{ produit.pk }}</span>
   </nav>
 
-  <header class="page-head">
-    <div>
-      <h1>{{ produit.get_categorie_produit_display }}{% if produit.origine_florale %} · {{ produit.origine_florale }}{% endif %}</h1>
-      <p>Produit #{{ produit.pk }}, ajouté le {{ produit.created_at|date:"j F Y" }}.</p>
+  {# ================= HERO ================= #}
+  <section class="pd-hero" data-etat="{{ produit.etat }}">
+    <div class="pd-visual" id="pd-visual">
+      <div class="pd-photo" id="pd-photo">
+        {% if produit.photo_produit %}<img src="{{ produit.photo_produit.url }}" alt="{{ produit }}">
+        {% elif f3d.rendu %}<img src="{{ f3d.rendu.url }}" alt="Rendu 3D de {{ f3d }}">
+        {% else %}<span class="pd-photo-empty">{% include "includes/icon.html" with i="jar" %}<small>Aucune photo</small></span>{% endif %}
+      </div>
     </div>
-    <div class="page-actions">
-      <a href="{% url 'produits_front:modifier' produit.pk %}" class="btn btn-ghost">{% include "includes/icon.html" with i="edit" %} Modifier</a>
-      <a href="{% url 'produits_front:supprimer' produit.pk %}" class="btn btn-danger-ghost">{% include "includes/icon.html" with i="trash" %} Supprimer</a>
+
+    <div class="pd-intro">
+      <p class="pd-kicker"><span>Produit #{{ produit.pk }}</span> · ajouté le {{ produit.created_at|date:"j F Y" }}</p>
+      <h1 class="pd-title">{{ produit.get_categorie_produit_display }}{% if produit.origine_florale %} <em>· {{ produit.origine_florale }}</em>{% endif %}</h1>
+      <div class="pd-chips">
+        <span class="pd-chip">{% include "includes/icon.html" with i="jar" %} {{ produit.get_categorie_produit_display }}</span>
+        {% if produit.origine_florale %}<span class="pd-chip">{% include "includes/icon.html" with i="leaf" %} {{ produit.origine_florale }}</span>{% endif %}
+        {% include "frontoffice/produits/_etat.html" with p=produit %}
+        {% if f3d %}<span class="pd-chip pd-chip-dark">{% include "includes/icon.html" with i="box" %} Fiche 3D {% if f3d.est_validee %}validée{% else %}en brouillon{% endif %}</span>{% endif %}
+      </div>
+
+      <div class="pd-price">
+        <span class="pd-price-label">Prix unitaire</span>
+        <strong>{{ produit.prix }} <small>TND</small></strong>
+      </div>
+
+      <div class="pd-actions">
+        <a href="{% url 'produits_front:modifier' produit.pk %}" class="btn btn-honey">{% include "includes/icon.html" with i="edit" %} Modifier</a>
+        <a href="{% url 'produits_front:supprimer' produit.pk %}" class="btn btn-danger-ghost">{% include "includes/icon.html" with i="trash" %} Supprimer</a>
+      </div>
     </div>
-  </header>
+  </section>
 
-  {% include "frontoffice/produits/_detail.html" %}
+  {# ================= CHIFFRES CLÉS ================= #}
+  <section class="pd-stats" aria-label="Chiffres clés">
+    <article class="pd-stat">
+      <span class="pd-stat-ico">{% include "includes/icon.html" with i="box" %}</span>
+      <div><span class="pd-stat-label">Quantité</span>
+        <strong>{{ produit.quantite|floatformat:"-2" }} <small>{{ produit.get_unite_display }}</small></strong></div>
+      <span class="pd-stat-bar" style="--v: {% if produit.quantite > 0 %}1{% else %}0{% endif %}"></span>
+    </article>
+    <article class="pd-stat">
+      <span class="pd-stat-ico">{% include "includes/icon.html" with i="hub" %}</span>
+      <div><span class="pd-stat-label">Volume de stockage</span>
+        <strong>{{ produit.volume_stockage|nombre_court }} <small>m³</small></strong></div>
+      <span class="pd-stat-bar" style="--v: {% if produit.volume_stockage > 0 %}1{% else %}0{% endif %}"></span>
+    </article>
+    <article class="pd-stat">
+      <span class="pd-stat-ico">{% include "includes/icon.html" with i="droplet" %}</span>
+      <div><span class="pd-stat-label">Prix</span>
+        <strong>{{ produit.prix }} <small>TND</small></strong></div>
+      </article>
+    <article class="pd-stat">
+      <span class="pd-stat-ico">{% include "includes/icon.html" with i="hive" %}</span>
+      <div><span class="pd-stat-label">Stock d'affectation</span>
+        <strong class="pd-stat-text">{% if produit.stock %}#{{ produit.stock_id }} – {{ produit.stock.nom_stock }}{% else %}<span class="muted">Non affecté</span>{% endif %}</strong></div>
+      </article>
+  </section>
 
+  <div class="pd-grid">
+    <div class="pd-col">
+      {# ---------- Description ---------- #}
+      <section class="pd-card pd-desc">
+        <div class="pd-card-head"><span class="pd-hex">{% include "includes/icon.html" with i="note" %}</span><h2>Description sensorielle</h2></div>
+        {% if produit.description_sensorielle %}<blockquote>{{ produit.description_sensorielle|linebreaksbr }}</blockquote>
+        {% else %}<p class="muted">Aucune description renseignée. <a href="{% url 'produits_front:modifier' produit.pk %}">Ajouter une description</a></p>{% endif %}
+      </section>
+
+      {# ---------- Caractéristiques ---------- #}
+      <section class="pd-card">
+        <div class="pd-card-head"><span class="pd-hex">{% include "includes/icon.html" with i="jar" %}</span><h2>Caractéristiques</h2></div>
+        <dl class="pd-facts">
+          <div><dt>Catégorie</dt><dd>{{ produit.get_categorie_produit_display }}</dd></div>
+          <div><dt>Origine florale</dt><dd>{{ produit.origine_florale|default:'<span class="muted">—</span>' }}</dd></div>
+          <div><dt>Quantité</dt><dd>{{ produit.quantite|floatformat:"-2" }} {{ produit.get_unite_display }}</dd></div>
+          <div><dt>Volume de stockage</dt><dd>{{ produit.volume_stockage|nombre_court }} m³</dd></div>
+          <div><dt>Prix</dt><dd>{{ produit.prix }} TND</dd></div>
+          <div><dt>État</dt><dd>{% include "frontoffice/produits/_etat.html" with p=produit %}</dd></div>
+          <div><dt>Stock</dt><dd>{% if produit.stock %}#{{ produit.stock_id }} – {{ produit.stock.nom_stock }}{% else %}<span class="muted">—</span>{% endif %}</dd></div>
+          <div><dt>Ajouté le</dt><dd>{{ produit.created_at|date:"d/m/Y H:i" }}</dd></div>
+          <div><dt>Mis à jour le</dt><dd>{{ produit.updated_at|date:"d/m/Y H:i" }}</dd></div>
+        </dl>
+      </section>
+
+      {# ---------- Fiche produit 3D ---------- #}
+      <section class="pd-card pd-3d" aria-label="Fiche produit 3D">
+        <div class="pd-card-head"><span class="pd-hex">{% include "includes/icon.html" with i="box" %}</span><h2>Fiche produit 3D</h2>
+          {% if f3d %}<span class="badge {% if f3d.est_validee %}is-good{% else %}is-warn{% endif %}">{% if f3d.est_validee %}Validée{% else %}Brouillon{% endif %}</span>{% endif %}
+        </div>
+        <div class="pd-3d-body">
+          <div class="pd-3d-visual">
+            {% if f3d.rendu %}<img src="{{ f3d.rendu.url }}" alt="Rendu 3D de {{ f3d }}" loading="lazy">
+            {% else %}<span class="pd-3d-empty">{% include "includes/icon.html" with i="jar" %}</span>{% endif %}
+          </div>
+          <div>
+            {% if f3d %}
+              <span class="pd-small">Studio de conception 3D</span>
+              <h3>{{ f3d.nom_commercial|default:"Fiche sans nom" }}</h3>
+              <div class="pd-3d-meta">
+                {% if f3d.numero_lot %}<span>Lot <b>{{ f3d.numero_lot }}</b></span>{% endif %}
+                {% if f3d.date_peremption %}<span>À consommer avant <b>{{ f3d.date_peremption|date:"d/m/Y" }}</b></span>{% endif %}
+                <span>Mise à jour <b>{{ f3d.updated_at|date:"d/m/Y" }}</b></span>
+              </div>
+              <div class="pd-3d-actions">
+                <a href="{% url 'produits_front:studio_3d' produit.pk %}" class="btn btn-honey btn-sm">{% include "includes/icon.html" with i="edit" %} Ouvrir le Studio 3D</a>
+                <a href="{% url 'produits_front:fiche_3d' produit.pk %}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">{% include "includes/icon.html" with i="note" %} Fiche imprimable</a>
+                {% if f3d.est_validee %}<a href="{% url 'produits_front:galerie_3d' %}" class="btn btn-ghost btn-sm">{% include "includes/icon.html" with i="eye" %} Voir dans la galerie</a>{% endif %}
+              </div>
+            {% else %}
+              <span class="pd-small">Facultatif</span>
+              <h3>Concevez la fiche 3D de ce produit</h3>
+              <p>Packaging, couleurs, étiquette et informations : une proposition est générée à partir des données du produit, puis vous la personnalisez en 3D. Une fois validée, la fiche rejoint la galerie et le catalogue Word.</p>
+              <div class="pd-3d-actions">
+                <a href="{% url 'produits_front:studio_3d' produit.pk %}" class="btn btn-honey btn-sm">{% include "includes/icon.html" with i="jar" %} Générer ma fiche 3D</a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="pd-col pd-side">
+      {# ---------- Code-barres ---------- #}
+      <section class="pd-card pd-barcode">
+        <div class="pd-card-head"><span class="pd-hex">{% include "includes/icon.html" with i="note" %}</span><h2>Traçabilité</h2></div>
+        <div class="pd-barcode-box">
+          <img src="{% url 'produits_front:code_barre_image' produit.pk %}" alt="Code-barres EAN-13 {{ produit.code_barre }}">
+        </div>
+        <p class="pd-barcode-code"><span>EAN-13</span> <b>{{ produit.code_barre|default:"—" }}</b></p>
+        <button type="button" class="pd-copy" data-copy="{{ produit.code_barre|default:'' }}" {% if not produit.code_barre %}disabled{% endif %}>{% include "includes/icon.html" with i="note" %} <span>Copier le code</span></button>
+      </section>
+
+      {# ---------- Contrôle qualité IA ---------- #}
+      <section class="pd-card pd-qi">
+        <span class="pd-hex pd-qi-ico" aria-hidden="true">{% include "includes/icon.html" with i="search" %}</span>
+        <h2>Contrôle qualité IA</h2>
+        <p>Analysez une photo du conditionnement : couvercle, pot et étiquette.</p>
+        <a href="{% url 'produits_front:inspecteur' %}?produit={{ produit.pk }}" class="btn btn-honey btn-sm">{% include "includes/icon.html" with i="search" %} Inspecter une photo</a>
+      </section>
+
+      {# ---------- Chronologie ---------- #}
+      <section class="pd-card">
+        <div class="pd-card-head"><span class="pd-hex">{% include "includes/icon.html" with i="history" %}</span><h2>Historique</h2></div>
+        <ol class="pd-timeline">
+          <li><b>Produit créé</b><span>{{ produit.created_at|date:"d/m/Y à H:i" }}</span></li>
+          {% if f3d %}<li><b>Fiche 3D {% if f3d.est_validee %}validée{% else %}enregistrée{% endif %}</b><span>{{ f3d.updated_at|date:"d/m/Y à H:i" }}</span></li>{% endif %}
+          <li><b>Dernière modification</b><span>{{ produit.updated_at|date:"d/m/Y à H:i" }}</span></li>
+        </ol>
+      </section>
+    </aside>
+  </div>
 </div>
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'produits/js/produits_sons.js' %}" defer></script>
+<script src="{% static 'produits/js/produit_detail.js' %}" defer></script>{% endblock %}
