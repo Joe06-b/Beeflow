@@ -60,12 +60,14 @@ class Ruche(models.Model):
         db_column="user_id",
         verbose_name="ID utilisateur",
     )
-    # L'environnement reste un identifiant optionnel tant que le module de
-    # l'équipe ne fournit pas encore son modèle définitif.
-    idZone = models.PositiveIntegerField(
+    idZone = models.ForeignKey(
+        "environnementapp.Environnement",
         null=True,
         blank=True,
-        verbose_name="idZone",
+        on_delete=models.PROTECT,
+        related_name="ruches",
+        db_column="idZone",
+        verbose_name="Zone environnementale",
     )
 
     class Meta:
@@ -76,6 +78,14 @@ class Ruche(models.Model):
 
     def __str__(self):
         return self.code_ruche
+
+    def __init__(self, *args, **kwargs):
+        # Compatibilite avec les appels historiques Ruche(idZone=<entier>).
+        # Le formulaire et le code moderne manipulent bien l'objet Environnement.
+        valeur_zone = kwargs.get("idZone", models.DEFERRED)
+        if isinstance(valeur_zone, int):
+            kwargs["idZone_id"] = kwargs.pop("idZone")
+        super().__init__(*args, **kwargs)
 
     @property
     def etat_css(self):
@@ -104,7 +114,7 @@ class Ruche(models.Model):
             "nombre_abeilles": self.nombre_abeilles,
             "etat_predit": self.get_etat_predit_display(),
             "user_id": self.user_id if self.user_id is not None else "Non renseigné",
-            "idZone": self.idZone if self.idZone is not None else "Non renseigné",
+            "idZone": self.idZone_id if self.idZone_id is not None else "Non renseigné",
         }
 
     def clean(self):

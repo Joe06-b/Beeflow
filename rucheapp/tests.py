@@ -3,14 +3,88 @@ from io import BytesIO
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.db.models import ProtectedError
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from environnementapp.models import Environnement
 from pypdf import PdfReader
 
 from .capacite import CAPACITES_REFERENCE_PAR_TYPE, calculer_capacite_occupation
 from .forms import PredictionRucheForm, RucheForm
 from .ml.training import FEATURE_COLUMNS
 from .models import ActionHistorique, EtatPredit, HistoriqueRuche, Ruche, TypeRuche
+
+
+class RucheZoneForeignKeyTests(TestCase):
+    def setUp(self):
+        self.zone = Environnement.objects.create(
+            nomZone="Zone test",
+            latitude=36.8,
+            longitude=10.2,
+            surface=12,
+            temperature=24,
+            humidite=55,
+        )
+
+    def donnees_formulaire(self, id_zone):
+        return {
+            "code_ruche": "ZONE-001",
+            "type_ruche": TypeRuche.DADANT,
+            "race_abeilles": "Buckfast",
+            "date_installation": date.today().isoformat(),
+            "presence_reine": "on",
+            "nombre_abeilles": 25_000,
+            "etat_predit": EtatPredit.BON,
+            "user": "",
+            "idZone": id_zone,
+        }
+
+    def test_formulaire_propose_uniquement_les_zones_existantes(self):
+        formulaire = RucheForm()
+
+        self.assertEqual(formulaire.fields["idZone"].widget.input_type, "select")
+        self.assertEqual(list(formulaire.fields["idZone"].queryset), [self.zone])
+        self.assertIn(
+            f"ID {self.zone.pk} — {self.zone.nomZone}",
+            [libelle for _, libelle in formulaire.fields["idZone"].choices],
+        )
+
+    def test_page_ajout_affiche_la_liste_deroulante_des_zones(self):
+        response = self.client.get(reverse("ruches:ajouter"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'select name="idZone"', html=False)
+        self.assertContains(response, f'value="{self.zone.pk}"', html=False)
+        self.assertContains(response, f"ID {self.zone.pk} — {self.zone.nomZone}")
+
+    def test_formulaire_enregistre_la_zone_comme_cle_etrangere(self):
+        formulaire = RucheForm(data=self.donnees_formulaire(str(self.zone.pk)))
+
+        self.assertTrue(formulaire.is_valid(), formulaire.errors)
+        ruche = formulaire.save()
+        self.assertEqual(ruche.idZone, self.zone)
+        self.assertEqual(ruche.idZone_id, self.zone.pk)
+
+    def test_formulaire_refuse_un_identifiant_de_zone_inexistant(self):
+        formulaire = RucheForm(data=self.donnees_formulaire("999999"))
+
+        self.assertFalse(formulaire.is_valid())
+        self.assertIn("idZone", formulaire.errors)
+
+    def test_zone_rattachee_ne_peut_pas_etre_supprimee(self):
+        Ruche.objects.create(
+            code_ruche="ZONE-002",
+            type_ruche=TypeRuche.DADANT,
+            race_abeilles="Buckfast",
+            date_installation=date.today(),
+            presence_reine=True,
+            nombre_abeilles=25_000,
+            etat_predit=EtatPredit.BON,
+            idZone=self.zone,
+        )
+
+        with self.assertRaises(ProtectedError):
+            self.zone.delete()
 
 
 class CapaciteRucheMetierTests(TestCase):

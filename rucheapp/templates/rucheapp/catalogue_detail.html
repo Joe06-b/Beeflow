@@ -63,7 +63,7 @@
         <div><dt>Reine présente</dt><dd class="{% if ruche.presence_reine %}rf-yes{% else %}rf-no{% endif %}">{{ ruche.presence_reine|yesno:"Oui,Non" }}</dd></div>
         <div><dt>État de la colonie</dt><dd>{{ ruche.get_etat_predit_display }}</dd></div>
         <div><dt>Utilisateur</dt><dd>{% if ruche.user %}#{{ ruche.user_id }} — {{ ruche.user }}{% else %}Non renseigné{% endif %}</dd></div>
-        <div><dt>Environnement</dt><dd>{% if ruche.idZone %}Zone #{{ ruche.idZone }}{% else %}Non renseigné{% endif %}</dd></div>
+        <div><dt>Environnement</dt><dd>{% if ruche.idZone %}Zone #{{ ruche.idZone_id }} — {{ ruche.idZone.nomZone }}{% else %}Non renseigné{% endif %}</dd></div>
       </dl>
     </div>
   </article>

@@ -2,6 +2,7 @@ from datetime import date
 
 from django import forms
 from django.contrib.auth import get_user_model
+from environnementapp.models import Environnement
 
 from .models import RaceAbeilles, Ruche, TypeRuche
 
@@ -11,6 +12,11 @@ class UtilisateurRucheChoiceField(forms.ModelChoiceField):
         nom = utilisateur.get_full_name().strip() or utilisateur.username
         role = utilisateur.get_role_display()
         return f"ID {utilisateur.pk} — {nom} — {role}"
+
+
+class ZoneRucheChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, zone):
+        return f"ID {zone.pk} — {zone.nomZone}"
 
 
 class RucheForm(forms.ModelForm):
@@ -30,6 +36,14 @@ class RucheForm(forms.ModelForm):
         empty_label="Aucun utilisateur (optionnel)",
         label="Utilisateur",
         help_text="Sélectionnez un utilisateur existant ou laissez ce choix vide.",
+        widget=forms.Select(attrs={"class": "bf-select"}),
+    )
+    idZone = ZoneRucheChoiceField(
+        queryset=Environnement.objects.order_by("idZone"),
+        required=False,
+        empty_label="Aucune zone (optionnel)",
+        label="IdZone",
+        help_text="Sélectionnez une zone existante du module Environnement.",
         widget=forms.Select(attrs={"class": "bf-select"}),
     )
 
@@ -59,9 +73,6 @@ class RucheForm(forms.ModelForm):
                 attrs={"class": "bf-input", "min": 1, "max": 100_000, "step": 1}
             ),
             "etat_predit": forms.Select(attrs={"class": "bf-select"}),
-            "idZone": forms.NumberInput(
-                attrs={"class": "bf-input", "min": 1, "placeholder": "Optionnel"}
-            ),
         }
         help_texts = {
             "code_ruche": "Code unique : lettres, chiffres et tirets uniquement.",
@@ -74,7 +85,6 @@ class RucheForm(forms.ModelForm):
                 "(entre 1 et 100 000)."
             ),
             "etat_predit": "État courant ou résultat du modèle de prédiction.",
-            "idZone": "Identifiant optionnel de la zone dans le module Environnement.",
         }
         labels = {
             "nombre_abeilles": "Population estimée d'abeilles",
@@ -88,6 +98,7 @@ class RucheForm(forms.ModelForm):
         population.widget.attrs.update({"min": 1, "max": 100_000})
         if "user" in self.fields:
             self.fields["user"].queryset = get_user_model().objects.order_by("id")
+        self.fields["idZone"].queryset = Environnement.objects.order_by("idZone")
         if self.instance and self.instance.pk:
             self.fields["code_ruche"].disabled = True
             self.fields["code_ruche"].help_text = (

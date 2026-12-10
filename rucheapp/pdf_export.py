@@ -198,7 +198,7 @@ def generer_pdf_ruches(ruches, regroupement="type"):
                 "Oui" if ruche.presence_reine else "Non",
                 _format_nombre(ruche.nombre_abeilles), ruche.get_etat_predit_display(),
                 ruche.user_id if ruche.user_id is not None else "-",
-                ruche.idZone if ruche.idZone is not None else "-",
+                ruche.idZone_id if ruche.idZone_id is not None else "-",
             ])
         tableau = Table(lignes, colWidths=largeurs, repeatRows=1, hAlign="LEFT")
         style_tableau = [
