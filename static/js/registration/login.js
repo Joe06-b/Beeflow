@@ -282,6 +282,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    document.querySelectorAll('.eye-toggle[data-target]').forEach(btn => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const icoEye = btn.querySelector('.ico-eye');
+        const icoEyeOff = btn.querySelector('.ico-eye-off');
+        btn.addEventListener('click', () => {
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            if (icoEye) icoEye.style.display = show ? 'none' : 'block';
+            if (icoEyeOff) icoEyeOff.style.display = show ? 'block' : 'none';
+        });
+    });
+
     function setError(fieldId, msg) {
         const field = document.getElementById(fieldId);
         if (!field) return;
