@@ -78,3 +78,53 @@ class Responsable(Utilisateur):
     def save(self, *args, **kwargs):
         self.role = 'responsable'
         super().save(*args, **kwargs)
+
+
+class ActionHistoriqueUtilisateur(models.TextChoices):
+    AJOUT = "ajout", "Ajout"
+    MODIFICATION = "modification", "Modification"
+    SUPPRESSION = "suppression", "Suppression"
+
+
+class HistoriqueUtilisateur(models.Model):
+    utilisateur = models.ForeignKey(
+        Utilisateur,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="historiques",
+    )
+    nom_utilisateur = models.CharField(max_length=150)
+    auteur = models.CharField(max_length=150, default="Système")
+    action = models.CharField(
+        max_length=20,
+        choices=ActionHistoriqueUtilisateur.choices,
+        db_index=True,
+    )
+    changements = models.JSONField(default=dict, blank=True)
+    date_modification = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        db_table = "historique_utilisateur"
+        ordering = ["-date_modification", "-id"]
+        verbose_name = "Historique d'utilisateur"
+        verbose_name_plural = "Historiques des utilisateurs"
+
+    def __str__(self):
+        return f"{self.nom_utilisateur} - {self.get_action_display()}"
+
+    @classmethod
+    def enregistrer(cls, utilisateur, action, auteur=None, changements=None):
+        changements = changements or {}
+        if action == ActionHistoriqueUtilisateur.MODIFICATION and not changements:
+            return None
+        nom_auteur = "Système"
+        if auteur and getattr(auteur, "is_authenticated", False):
+            nom_auteur = auteur.get_full_name() or auteur.username
+        return cls.objects.create(
+            utilisateur=utilisateur if action != ActionHistoriqueUtilisateur.SUPPRESSION else None,
+            nom_utilisateur=utilisateur.username,
+            auteur=nom_auteur,
+            action=action,
+            changements=changements,
+        )

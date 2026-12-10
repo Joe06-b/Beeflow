@@ -6,6 +6,9 @@
         <a href="{% url 'utilisateurs:statistiques' %}" class="{% if onglet == 'stats' %}is-active{% endif %}" {% if onglet == 'stats' %}aria-current="page"{% endif %}>
             {% include "includes/icon.html" with i="chart" %} Statistiques
         </a>
+        <a href="{% url 'utilisateurs:historique' %}" class="{% if onglet == 'historique' %}is-active{% endif %}" {% if onglet == 'historique' %}aria-current="page"{% endif %}>
+            {% include "includes/icon.html" with i="history" %} Historique
+        </a>
     </nav>
     <div class="page-actions">
         <a href="{% url 'utilisateurs:export_csv' %}?{{ params }}" class="btn btn-ghost" title="Exporter la liste au format CSV">

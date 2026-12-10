@@ -1,0 +1,25 @@
+/* ==========================================================================
+   BEEFLOW — MODULE UTILISATEURS (HISTORIQUE DES ACTIONS)
+   ========================================================================== */
+
+.rch-history-panel { padding: 0; overflow: hidden; }
+.rch-history-panel > .panel-head { padding: 18px 22px; border-bottom: 1px solid var(--line-2); }
+.rch-history-list { padding: 4px 22px 22px; }
+.rch-history-item { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line-2); }
+.rch-history-item:last-child { border-bottom: 0; }
+.rch-history-marker { display: grid; place-items: center; width: 38px; height: 42px; color: var(--brown); background: var(--honey-soft); clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%); }
+.rch-history-marker .ico { width: 18px; height: 18px; }
+.rch-history-item.is-modification .rch-history-marker { color: var(--warn); background: var(--warn-bg); }
+.rch-history-item.is-suppression .rch-history-marker { color: var(--bad); background: var(--bad-bg); }
+.rch-history-main header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rch-history-main header > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rch-history-main header strong { color: var(--propolis); font-size: 17px; }
+.rch-history-main time { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.rch-history-tools { justify-content: flex-end; flex-wrap: nowrap !important; }
+.rch-history-tools .icon-btn { width: 34px; height: 34px; flex: 0 0 auto; }
+.rch-history-tools .icon-btn .ico { width: 16px; height: 16px; }
+.rch-history-author { margin: 5px 0 9px; color: var(--muted); font-size: 12.5px; }
+.rch-history-main > p:last-child { margin: 0; color: var(--muted); font-size: 13.5px; }
+.rch-history-action.is-ajout { color: var(--good); background: var(--good-bg); }
+.rch-history-action.is-modification { color: var(--warn); background: var(--warn-bg); }
+.rch-history-action.is-suppression { color: var(--bad); background: var(--bad-bg); }

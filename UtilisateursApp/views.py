@@ -11,7 +11,27 @@ from datetime import timedelta
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .models import Utilisateur, Admin, Apiculteur, Responsable
+from .models import (
+    Utilisateur,
+    Admin,
+    Apiculteur,
+    Responsable,
+    HistoriqueUtilisateur,
+    ActionHistoriqueUtilisateur,
+)
+
+
+def _valeurs_historiques_utilisateur(u):
+    return {
+        "username": ("Nom d'utilisateur", u.username or "—"),
+        "first_name": ("Prénom", u.first_name or "—"),
+        "last_name": ("Nom", u.last_name or "—"),
+        "email": ("E-mail", u.email or "—"),
+        "telephone": ("Téléphone", u.telephone or "—"),
+        "sexe": ("Sexe", u.get_sexe_display() if u.sexe else "—"),
+        "role": ("Rôle", u.get_role_display() if u.role else "—"),
+        "statut": ("Statut", u.get_statut_display() if u.statut else "—"),
+    }
 from .forms import UtilisateurCreationForm, UtilisateurChangeForm, PremiereConnexionForm,BeeFlowAuthenticationForm,ModifierMonCompteForm
 from .face_utils import process_and_encode_face, authenticate_face
 from django.views.decorators.http import require_POST
@@ -362,6 +382,11 @@ class UtilisateurCreateView(CreateView):
     def form_valid(self, form):
         self.object = form.save()
         synchroniser_role(self.object, form.cleaned_data)
+        HistoriqueUtilisateur.enregistrer(
+            self.object,
+            ActionHistoriqueUtilisateur.AJOUT,
+            auteur=self.request.user,
+        )
         if 'enregistrer_et_ajouter' in self.request.POST:
             return redirect('utilisateurs:ajouter')
         return HttpResponseRedirect(self.get_success_url())
@@ -378,8 +403,21 @@ class UtilisateurUpdateView(UpdateView):
 
     @transaction.atomic
     def form_valid(self, form):
+        avant = _valeurs_historiques_utilisateur(self.get_object())
         self.object = form.save()
         synchroniser_role(self.object, form.cleaned_data)
+        apres = _valeurs_historiques_utilisateur(self.object)
+        changements = {
+            champ: {"label": label, "avant": val_avant, "apres": apres[champ][1]}
+            for champ, (label, val_avant) in avant.items()
+            if val_avant != apres[champ][1]
+        }
+        HistoriqueUtilisateur.enregistrer(
+            self.object,
+            ActionHistoriqueUtilisateur.MODIFICATION,
+            auteur=self.request.user,
+            changements=changements,
+        )
         return HttpResponseRedirect(self.get_success_url())
 
 
@@ -390,6 +428,56 @@ class UtilisateurDeleteView(DeleteView):
     context_object_name = 'utilisateur'
     success_url = reverse_lazy('utilisateurs:liste')
     extra_context = {'active_page': 'utilisateurs', 'page_title': 'Supprimer un utilisateur'}
+
+    def form_valid(self, form):
+        HistoriqueUtilisateur.enregistrer(
+            self.get_object(),
+            ActionHistoriqueUtilisateur.SUPPRESSION,
+            auteur=self.request.user,
+        )
+        return super().form_valid(form)
+
+
+# 6. Historique des actions utilisateurs
+class UtilisateurHistoriqueView(ListView):
+    model = HistoriqueUtilisateur
+    template_name = 'backoffice/Utilisateurs/historique.html'
+    context_object_name = 'historiques'
+    paginate_by = 12
+    extra_context = {
+        'active_page': 'utilisateurs',
+        'page_title': 'Historique des utilisateurs',
+        'onglet': 'historique',
+        'actions_historique': ActionHistoriqueUtilisateur.choices,
+    }
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        q = self.request.GET.get('q', '').strip()
+        action = self.request.GET.get('action', '').strip()
+        if q:
+            queryset = queryset.filter(
+                Q(nom_utilisateur__icontains=q) | Q(auteur__icontains=q)
+            )
+        if action:
+            queryset = queryset.filter(action=action)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        params = self.request.GET.copy()
+        params.pop('page', None)
+        context['params'] = params.urlencode()
+        context['nb_resultats'] = self.object_list.count()
+        return context
+
+
+class HistoriqueUtilisateurDeleteView(DeleteView):
+    model = HistoriqueUtilisateur
+    success_url = reverse_lazy('utilisateurs:historique')
+
+    def get(self, request, *args, **kwargs):
+        return redirect('utilisateurs:historique')
 
 
 
