@@ -7,8 +7,66 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from pypdf import PdfReader
 
-from .forms import RucheForm
-from .models import ActionHistorique, EtatPredit, HistoriqueRuche, Ruche
+from .capacite import CAPACITES_REFERENCE_PAR_TYPE, calculer_capacite_occupation
+from .forms import PredictionRucheForm, RucheForm
+from .ml.training import FEATURE_COLUMNS
+from .models import ActionHistorique, EtatPredit, HistoriqueRuche, Ruche, TypeRuche
+
+
+class CapaciteRucheMetierTests(TestCase):
+    def setUp(self):
+        self.ruche = Ruche(
+            code_ruche="CAP-001",
+            type_ruche=TypeRuche.DADANT,
+            race_abeilles="Buckfast",
+            date_installation=date.today(),
+            presence_reine=True,
+            nombre_abeilles=30_000,
+            etat_predit=EtatPredit.BON,
+        )
+
+    def test_tous_les_types_du_formulaire_possedent_un_seuil_operationnel(self):
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.DADANT], 50_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.LANGSTROTH], 50_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.WARRE], 40_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.KENYANE], 30_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.TRADITIONNELLE], 30_000)
+        self.assertEqual(CAPACITES_REFERENCE_PAR_TYPE[TypeRuche.AUTRE], 50_000)
+
+    def test_regles_metier_couvrent_tous_les_seuils(self):
+        cas = (
+            (24_999, "Faiblement occupée", "is-low"),
+            (25_000, "Occupation normale", "is-normal"),
+            (39_999, "Occupation normale", "is-normal"),
+            (40_000, "Presque pleine", "is-warning"),
+            (49_999, "Presque pleine", "is-warning"),
+            (50_000, "Capacité atteinte", "is-danger"),
+            (50_001, "Capacité dépassée", "is-danger"),
+        )
+
+        for population, etat, classe_etat in cas:
+            with self.subTest(population=population):
+                self.ruche.nombre_abeilles = population
+                resultat = calculer_capacite_occupation(self.ruche)
+                self.assertEqual(resultat["etat"], etat)
+                self.assertEqual(resultat["classe_etat"], classe_etat)
+
+    def test_capacite_restante_ne_devient_jamais_negative(self):
+        self.ruche.nombre_abeilles = 75_000
+        resultat = calculer_capacite_occupation(self.ruche)
+
+        self.assertEqual(resultat["capacite_restante"], 0)
+        self.assertEqual(resultat["taux_occupation"], 150.0)
+        self.assertTrue(resultat["avertissement"])
+
+    def test_type_sans_reference_ne_declenche_aucune_division(self):
+        self.ruche.type_ruche = "ModeleInconnu"
+        resultat = calculer_capacite_occupation(self.ruche)
+
+        self.assertFalse(resultat["disponible"])
+        self.assertIsNone(resultat["taux_occupation"])
+        self.assertIsNone(resultat["capacite_restante"])
+        self.assertEqual(resultat["etat"], "Capacité non renseignée")
 
 
 @override_settings(ROOT_URLCONF="rucheapp.test_urls")
@@ -270,6 +328,46 @@ class RucheCrudTests(TestCase):
         self.assertEqual(response.context["stats"]["total"], 1)
         self.assertEqual(response.context["stats"]["nb_bon"], 1)
 
+    def test_page_prediction_affiche_le_quatrieme_onglet_et_les_champs(self):
+        response = self.client.get(reverse("ruches:prediction"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "rucheapp/prediction.html")
+        self.assertContains(response, "Prédiction IA")
+        self.assertContains(response, 'class="rch-ai-class-grid"', html=False)
+        self.assertContains(response, "Situation estimée stable")
+        self.assertContains(response, 'name="type_ruche"', html=False)
+        self.assertContains(response, 'name="race_abeilles"', html=False)
+        self.assertContains(response, 'name="date_installation"', html=False)
+        self.assertContains(response, 'name="presence_reine"', html=False)
+        self.assertContains(response, 'name="nombre_abeilles"', html=False)
+        self.assertNotContains(response, 'name="etat_predit"', html=False)
+        self.assertNotContains(response, "Aide à la décision")
+
+    def test_prediction_utilise_le_pipeline_exporte(self):
+        response = self.client.post(
+            reverse("ruches:prediction"),
+            {
+                "type_ruche": TypeRuche.DADANT,
+                "race_abeilles": "Buckfast",
+                "date_installation": date(2025, 5, 10).isoformat(),
+                "presence_reine": "on",
+                "nombre_abeilles": 35_000,
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(response.context["resultat_prediction"]["etat"], EtatPredit.values)
+        self.assertContains(response, "État prédit")
+        self.assertContains(response, 'class="rch-confidence-ring"', html=False)
+        self.assertContains(response, 'class="rch-probability-track"', count=3, html=False)
+        self.assertContains(response, "Répartition des probabilités")
+        self.assertNotContains(response, "<progress", html=False)
+
+    def test_etat_predit_n_est_pas_une_variable_d_entree(self):
+        self.assertNotIn("etat_predit", FEATURE_COLUMNS)
+        self.assertNotIn("etat_ruche", FEATURE_COLUMNS)
+
     def test_formulaire_utilise_des_listes_de_choix(self):
         response = self.client.get(reverse("ruches:ajouter"))
         self.assertContains(response, '<select name="type_ruche"', html=False)
@@ -381,6 +479,7 @@ class RucheCrudTests(TestCase):
     def test_frontoffice_detail_est_une_page_complete(self):
         response = self.client.get(reverse("ruches_front:detail", args=[self.ruche.pk]))
         self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "rucheapp/catalogue_detail.html")
         self.assertContains(response, "Détail de la colonie")
         self.assertContains(response, "R-001")
         self.assertContains(response, "45000")
@@ -433,6 +532,45 @@ class RucheFormTests(TestCase):
         )
         self.assertFalse(form.is_valid())
         self.assertIn("code_ruche", form.errors)
+
+    def test_population_estimee_est_limitee_a_une_plage_apicole_coherente(self):
+        for population in (0, 100_001):
+            with self.subTest(population=population):
+                form = RucheForm(
+                    data={
+                        "code_ruche": f"R-{population}",
+                        "type_ruche": TypeRuche.DADANT,
+                        "race_abeilles": "Buckfast",
+                        "date_installation": date.today().isoformat(),
+                        "presence_reine": "on",
+                        "nombre_abeilles": population,
+                        "etat_predit": EtatPredit.BON,
+                    }
+                )
+                self.assertFalse(form.is_valid())
+                self.assertIn("nombre_abeilles", form.errors)
+
+    def test_population_estimee_explique_qu_il_ne_s_agit_pas_des_cadres(self):
+        form = RucheForm()
+
+        self.assertEqual(form.fields["nombre_abeilles"].label, "Population estimée d'abeilles")
+        self.assertIn("pas le nombre de cadres", form.fields["nombre_abeilles"].help_text)
+        self.assertEqual(form.fields["nombre_abeilles"].widget.attrs["min"], 1)
+        self.assertEqual(form.fields["nombre_abeilles"].widget.attrs["max"], 100_000)
+
+    def test_formulaire_prediction_refuse_une_date_future(self):
+        form = PredictionRucheForm(
+            data={
+                "type_ruche": TypeRuche.DADANT,
+                "race_abeilles": "Buckfast",
+                "date_installation": (date.today() + timedelta(days=1)).isoformat(),
+                "presence_reine": "on",
+                "nombre_abeilles": 30_000,
+            }
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("date_installation", form.errors)
 
 
 @override_settings(ROOT_URLCONF="BeeFlow.urls")
@@ -525,6 +663,75 @@ class RucheFrontCreateTests(TestCase):
         self.assertNotContains(response, "<span>Supprimer</span>", html=False)
         self.assertContains(response, '<span class="sr-only">Modifier</span>', html=False)
         self.assertContains(response, '<span class="sr-only">Supprimer</span>', html=False)
+
+    def test_detail_propose_la_page_independante_de_capacite(self):
+        ruche = self.creer_ruche()
+        url_capacite = reverse("ruches_front:capacite", args=[ruche.pk])
+
+        detail = self.client.get(reverse("ruches_front:detail", args=[ruche.pk]))
+        self.assertContains(detail, url_capacite)
+        self.assertContains(detail, "Capacité")
+
+        page_capacite = self.client.get(url_capacite)
+        self.assertEqual(page_capacite.status_code, 200)
+        self.assertTemplateUsed(page_capacite, "ruches/capacite.html")
+        self.assertContains(page_capacite, "Suivi de l'occupation")
+        self.assertContains(page_capacite, "Population actuelle")
+        self.assertContains(page_capacite, "32000")
+        self.assertContains(page_capacite, "50000")
+        self.assertContains(page_capacite, "18000")
+        self.assertContains(page_capacite, "64")
+        self.assertContains(page_capacite, "Seuil de population estimé")
+        self.assertContains(page_capacite, "Marge avant le seuil")
+        self.assertNotContains(page_capacite, "places estimées")
+        self.assertContains(page_capacite, "Occupation normale")
+        self.assertContains(page_capacite, "Retour aux détails")
+        self.assertContains(
+            page_capacite,
+            reverse("ruches_front:detail", args=[ruche.pk]),
+        )
+
+    @patch("rucheapp.views.generer_fiche_intelligente")
+    def test_detail_genere_une_fiche_intelligente_avec_groq(self, generer):
+        ruche = self.creer_ruche()
+        generer.return_value = (
+            "Portrait de la ruche\nColonie Dadant stable.\n\n"
+            "Points d'attention\nSurveiller la population.\n\n"
+            "Recommandations\nEffectuer une observation régulière."
+        )
+        url_fiche = reverse("ruches_front:fiche_intelligente", args=[ruche.pk])
+
+        detail = self.client.get(reverse("ruches_front:detail", args=[ruche.pk]))
+        self.assertContains(detail, url_fiche)
+        self.assertContains(detail, "Fiche IA")
+        self.assertContains(detail, "rucheapp/css/catalogue_detail.css")
+
+        fiche_vide = self.client.get(url_fiche)
+        self.assertEqual(fiche_vide.status_code, 200)
+        self.assertTemplateUsed(fiche_vide, "rucheapp/fiche_intelligente.html")
+        self.assertContains(fiche_vide, "Fiche prête à être générée")
+        generer.assert_not_called()
+
+        fiche_generee = self.client.post(url_fiche)
+        self.assertEqual(fiche_generee.status_code, 200)
+        self.assertTemplateUsed(fiche_generee, "rucheapp/fiche_intelligente.html")
+        self.assertContains(fiche_generee, "Portrait de la ruche")
+        self.assertContains(fiche_generee, "Générée avec LangChain et ChatGroq")
+        self.assertContains(fiche_generee, 'class="rfi-section ', count=3, html=False)
+        generer.assert_called_once_with(ruche)
+
+    def test_page_capacite_fonctionne_aussi_pour_le_type_autre(self):
+        ruche = self.creer_ruche()
+        ruche.type_ruche = TypeRuche.AUTRE
+        ruche.save(update_fields=["type_ruche"])
+
+        response = self.client.get(reverse("ruches_front:capacite", args=[ruche.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "50000")
+        self.assertContains(response, "18000")
+        self.assertEqual(response.context["capacite"]["taux_occupation"], 64.0)
+        self.assertNotContains(response, "Capacité non renseignée")
 
     def test_modification_front_met_a_jour_le_tableau_du_dashboard(self):
         ruche = self.creer_ruche()

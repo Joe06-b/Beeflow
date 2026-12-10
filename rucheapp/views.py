@@ -10,10 +10,17 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views import View
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
+from django.views.generic import CreateView, DeleteView, DetailView, FormView, ListView, TemplateView, UpdateView
 from UtilisateursApp.mixins import ApiculteurRequisMixin
 
-from .forms import RucheForm, RucheFrontForm
+from .capacite import calculer_capacite_occupation
+from .fiche_intelligente import (
+    FicheIntelligenteErreur,
+    generer_fiche_intelligente,
+    structurer_fiche_intelligente,
+)
+from .forms import PredictionRucheForm, RucheForm, RucheFrontForm
+from .ml.inference import ModelePredictionIndisponible, predire_etat_ruche
 from .models import ActionHistorique, EtatPredit, HistoriqueRuche, RaceAbeilles, Ruche, TypeRuche
 from .pdf_export import generer_pdf_ruches
 
@@ -206,6 +213,21 @@ class RucheStatistiquesView(GestionRuchesContextMixin, TemplateView):
         return context
 
 
+class RuchePredictionView(GestionRuchesContextMixin, FormView):
+    template_name = "rucheapp/prediction.html"
+    form_class = PredictionRucheForm
+    page_title = "Prédiction IA des ruches"
+
+    def form_valid(self, form):
+        try:
+            resultat = predire_etat_ruche(**form.cleaned_data)
+        except ModelePredictionIndisponible as erreur:
+            form.add_error(None, str(erreur))
+            return self.form_invalid(form)
+        context = self.get_context_data(form=form, resultat_prediction=resultat)
+        return self.render_to_response(context)
+
+
 class RucheHistoriqueView(GestionRuchesContextMixin, ListView):
     model = HistoriqueRuche
     template_name = "ruches/historique.html"
@@ -290,8 +312,37 @@ class RucheFrontListView(RechercheTriRucheMixin, ListView):
 
 class RucheFrontDetailView(DetailView):
     model = Ruche
-    template_name = "ruches/catalogue_detail.html"
+    template_name = "rucheapp/catalogue_detail.html"
     context_object_name = "ruche"
+
+
+class RucheCapaciteView(ApiculteurRequisMixin, DetailView):
+    model = Ruche
+    template_name = "ruches/capacite.html"
+    context_object_name = "ruche"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["capacite"] = calculer_capacite_occupation(self.object)
+        return context
+
+
+class RucheFicheIntelligenteView(ApiculteurRequisMixin, DetailView):
+    model = Ruche
+    template_name = "rucheapp/fiche_intelligente.html"
+    context_object_name = "ruche"
+    http_method_names = ["get", "post"]
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        context = self.get_context_data(object=self.object)
+        try:
+            description = generer_fiche_intelligente(self.object)
+            context["description_ia"] = description
+            context["sections_ia"] = structurer_fiche_intelligente(description)
+        except FicheIntelligenteErreur as erreur:
+            context["erreur_ia"] = str(erreur)
+        return self.render_to_response(context)
 
 
 class RucheFrontCreateView(ApiculteurRequisMixin, CreateView):

@@ -1,0 +1,111 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Fiche intelligente de {{ ruche.code_ruche }} | BeeFlow{% endblock %}
+{% block body_class %}page-ruches-front{% endblock %}
+{% block body_attrs %}data-honeycomb="soft"{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/ruches_front.css' %}">
+  <link rel="stylesheet" href="{% static 'rucheapp/css/fiche_intelligente.css' %}?v=20261203-2">
+{% endblock %}
+
+{% block content %}
+<main class="rf-page rfi-page">
+  <nav class="breadcrumb rf-breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:liste' %}">Gestion des ruches</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'ruches_front:detail' ruche.pk %}">{{ ruche.code_ruche }}</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Fiche IA</span>
+  </nav>
+
+  <header class="rfi-hero">
+    <div class="rfi-hero-main">
+      <span class="rfi-hero-icon">{% include "includes/icon.html" with i="flask" %}</span>
+      <div>
+        <span class="rfi-eyebrow">Intelligence apicole</span>
+        <h1>Fiche descriptive de {{ ruche.code_ruche }}</h1>
+        <p>Une lecture personnalisée construite à partir des informations disponibles sur la colonie.</p>
+        <div class="rfi-tags">
+          <span>{% include "includes/icon.html" with i="hive" %} {{ ruche.type_label }}</span>
+          <span>{% include "includes/icon.html" with i="users" %} {{ ruche.race_label }}</span>
+          <span class="{{ ruche.etat_css }}">{{ ruche.get_etat_predit_display }}</span>
+        </div>
+      </div>
+    </div>
+    <a class="rfi-back" href="{% url 'ruches_front:detail' ruche.pk %}">
+      {% include "includes/icon.html" with i="arrow-left" %} Retour aux détails
+    </a>
+  </header>
+
+  <div class="rfi-layout">
+    <aside class="rfi-profile">
+      <div class="rfi-profile-photo rf-photo-{{ ruche.type_ruche|slugify }}">
+        <img src="{% get_static_prefix %}img/ruches/{{ ruche.type_ruche|slugify }}.png" alt="Ruche {{ ruche.type_label }}">
+        <span class="rf-state {{ ruche.etat_css }}"><i></i>{{ ruche.get_etat_predit_display }}</span>
+      </div>
+      <div class="rfi-profile-content">
+        <span class="rfi-eyebrow">Données analysées</span>
+        <h2>{{ ruche.code_ruche }}</h2>
+        <dl class="rfi-facts">
+          <div><span>{% include "includes/icon.html" with i="hive" %}</span><dt>Type</dt><dd>{{ ruche.type_label }}</dd></div>
+          <div><span>{% include "includes/icon.html" with i="users" %}</span><dt>Population</dt><dd>{{ ruche.nombre_abeilles }} abeilles</dd></div>
+          <div><span>{% include "includes/icon.html" with i="calendar" %}</span><dt>Installation</dt><dd>{{ ruche.date_installation|date:"d/m/Y" }}</dd></div>
+          <div><span>{% include "includes/icon.html" with i="check" %}</span><dt>Reine</dt><dd>{{ ruche.presence_reine|yesno:"Présente,Absente" }}</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <article class="rfi-sheet">
+      {% if erreur_ia %}
+        <div class="rfi-error" role="alert">
+          <span>{% include "includes/icon.html" with i="alert" %}</span>
+          <div><small>Service IA</small><h2>La fiche n'a pas pu être générée</h2><p>{{ erreur_ia }}</p></div>
+        </div>
+      {% elif description_ia %}
+        <header class="rfi-sheet-head">
+          <div>
+            <span class="rfi-sheet-icon">{% include "includes/icon.html" with i="note" %}</span>
+            <div><small>Générée avec LangChain et ChatGroq</small><h2>Analyse personnalisée</h2></div>
+          </div>
+          <span class="rfi-generated-badge">{% include "includes/icon.html" with i="check" %} Fiche générée</span>
+        </header>
+
+        <div class="rfi-sections">
+          {% for section in sections_ia %}
+            <section class="rfi-section {{ section.classe }}">
+              <header><span>{% include "includes/icon.html" with i=section.icone %}</span><h3>{{ section.titre }}</h3></header>
+              <div>{{ section.contenu|linebreaks }}</div>
+            </section>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="rfi-empty">
+          <span class="rfi-empty-icon">{% include "includes/icon.html" with i="flask" %}</span>
+          <span class="rfi-eyebrow">Assistant IA apicole</span>
+          <h2>Fiche prête à être générée</h2>
+          <p>L'intelligence artificielle utilisera uniquement les caractéristiques affichées de cette ruche pour créer une description claire et personnalisée.</p>
+          <div class="rfi-empty-points">
+            <span>{% include "includes/icon.html" with i="check" %} Portrait de la colonie</span>
+            <span>{% include "includes/icon.html" with i="eye" %} Points d'attention</span>
+            <span>{% include "includes/icon.html" with i="leaf" %} Recommandations</span>
+          </div>
+        </div>
+      {% endif %}
+
+      <footer class="rfi-actions">
+        <div>{% include "includes/icon.html" with i="alert" %}<p><strong>Aide descriptive</strong><span>Cette fiche ne remplace pas une inspection sanitaire.</span></p></div>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-honey">
+            {% include "includes/icon.html" with i="flask" %}
+            {% if description_ia %}Régénérer la fiche{% else %}Générer la fiche IA{% endif %}
+          </button>
+        </form>
+      </footer>
+    </article>
+  </div>
+</main>
+{% endblock %}

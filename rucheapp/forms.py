@@ -1,3 +1,5 @@
+from datetime import date
+
 from django import forms
 from django.contrib.auth import get_user_model
 
@@ -54,7 +56,7 @@ class RucheForm(forms.ModelForm):
             ),
             "presence_reine": forms.CheckboxInput(attrs={"class": "rch-checkbox"}),
             "nombre_abeilles": forms.NumberInput(
-                attrs={"class": "bf-input", "min": 1, "max": 2_000_000, "step": 1}
+                attrs={"class": "bf-input", "min": 1, "max": 100_000, "step": 1}
             ),
             "etat_predit": forms.Select(attrs={"class": "bf-select"}),
             "idZone": forms.NumberInput(
@@ -67,13 +69,23 @@ class RucheForm(forms.ModelForm):
             "race_abeilles": "Sélectionnez la race principale de la colonie.",
             "date_installation": "La date ne peut pas être postérieure à aujourd'hui.",
             "presence_reine": "Décochez cette case si aucune reine n'est présente.",
-            "nombre_abeilles": "Valeur comprise entre 1 et 2 000 000.",
+            "nombre_abeilles": (
+                "Estimez le nombre total d'abeilles, pas le nombre de cadres "
+                "(entre 1 et 100 000)."
+            ),
             "etat_predit": "État courant ou résultat du modèle de prédiction.",
             "idZone": "Identifiant optionnel de la zone dans le module Environnement.",
+        }
+        labels = {
+            "nombre_abeilles": "Population estimée d'abeilles",
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        population = self.fields["nombre_abeilles"]
+        population.min_value = 1
+        population.max_value = 100_000
+        population.widget.attrs.update({"min": 1, "max": 100_000})
         if "user" in self.fields:
             self.fields["user"].queryset = get_user_model().objects.order_by("id")
         if self.instance and self.instance.pk:
@@ -110,3 +122,45 @@ class RucheFrontForm(RucheForm):
 
     class Meta(RucheForm.Meta):
         fields = [champ for champ in RucheForm.Meta.fields if champ != "user"]
+
+
+class PredictionRucheForm(forms.Form):
+    type_ruche = forms.ChoiceField(
+        choices=TypeRuche.choices,
+        label="Type de ruche",
+        widget=forms.Select(attrs={"class": "bf-select"}),
+    )
+    race_abeilles = forms.ChoiceField(
+        choices=RaceAbeilles.choices,
+        label="Race des abeilles",
+        widget=forms.Select(attrs={"class": "bf-select"}),
+    )
+    date_installation = forms.DateField(
+        label="Date d'installation",
+        widget=forms.DateInput(attrs={"class": "bf-input", "type": "date"}),
+        help_text="Cette date permet de calculer automatiquement l'ancienneté de la ruche.",
+    )
+    presence_reine = forms.BooleanField(
+        required=False,
+        initial=True,
+        label="Présence de la reine",
+        widget=forms.CheckboxInput(attrs={"class": "rch-checkbox"}),
+    )
+    nombre_abeilles = forms.IntegerField(
+        min_value=1,
+        max_value=100_000,
+        label="Population estimée d'abeilles",
+        widget=forms.NumberInput(
+            attrs={"class": "bf-input", "min": 1, "max": 100_000, "step": 1}
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["date_installation"].widget.attrs["max"] = date.today().isoformat()
+
+    def clean_date_installation(self):
+        valeur = self.cleaned_data["date_installation"]
+        if valeur > date.today():
+            raise forms.ValidationError("La date d'installation ne peut pas être dans le futur.")
+        return valeur

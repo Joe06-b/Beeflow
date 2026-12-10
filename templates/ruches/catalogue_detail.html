@@ -4,7 +4,7 @@
 {% block title %}{{ ruche.code_ruche }} | BeeFlow{% endblock %}
 {% block body_class %}page-ruches-front{% endblock %}
 {% block body_attrs %}data-honeycomb="soft"{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ruches_front.css' %}?v=20261126-2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ruches_front.css' %}?v=20261202-1">{% endblock %}
 
 {% block content %}
 <main class="rf-page rf-detail-page">
@@ -25,6 +25,17 @@
         <span class="rf-state {{ ruche.etat_css }}"><i></i>{{ ruche.get_etat_predit_display }}</span>
         {% if user.is_authenticated and user.role == "apiculteur" %}
           <div class="rf-detail-actions">
+            <a class="rf-detail-action-icon is-capacity" href="{% url 'ruches_front:capacite' ruche.pk %}" title="Gérer la capacité de {{ ruche.code_ruche }}" aria-label="Gérer la capacité de la ruche {{ ruche.code_ruche }}">
+              <svg class="rf-gauge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 16.5a8 8 0 1 1 15.2 0"/><path d="m12 14 3.2-4.1"/><circle cx="12" cy="14" r="1.25"/></svg>
+              <span>Capacité</span>
+            </a>
+            <form method="post" action="{% url 'ruches_front:fiche_intelligente' ruche.pk %}" class="rf-detail-ai-form">
+              {% csrf_token %}
+              <button class="rf-detail-action-icon is-ai" type="submit" title="Générer la fiche intelligente de {{ ruche.code_ruche }}" aria-label="Générer la fiche intelligente de la ruche {{ ruche.code_ruche }}">
+                {% include "includes/icon.html" with i="flask" %}
+                <span>Fiche IA</span>
+              </button>
+            </form>
             <a class="rf-detail-action-icon is-edit" href="{% url 'ruches_front:modifier' ruche.pk %}" title="Modifier {{ ruche.code_ruche }}" aria-label="Modifier la ruche {{ ruche.code_ruche }}">{% include "includes/icon.html" with i="edit" %}<span class="sr-only">Modifier</span></a>
             <a class="rf-detail-action-icon is-delete" href="{% url 'ruches_front:supprimer' ruche.pk %}" title="Supprimer {{ ruche.code_ruche }}" aria-label="Supprimer la ruche {{ ruche.code_ruche }}">{% include "includes/icon.html" with i="trash" %}<span class="sr-only">Supprimer</span></a>
           </div>
