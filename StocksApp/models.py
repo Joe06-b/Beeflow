@@ -4,11 +4,12 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 # ---------------------------------------------------------------------------
 # Association « Stocker » avec le module Produits : Stock 1 — 0..* Produit
 # C'est le modèle Produit (ProduitApp) qui porte la clé étrangère :
-#     stock = models.ForeignKey("StocksApp.Stock", on_delete=models.PROTECT, related_name="produits")
+#     stock = models.ForeignKey("StocksApp.Stock", on_delete=models.SET_NULL, null=True, related_name="produits")
 # La place occupée par un produit = son volume de stockage, en m³.
 # Les noms ci-dessous doivent correspondre au modèle Produit de ProduitApp.
 # ---------------------------------------------------------------------------
@@ -210,25 +211,87 @@ class Stock(models.Model):
         else:
             self.taux_remplissage = Decimal("0")
 
-        q = self.quantite_actuelle
+        self.statut = self.statut_pour_volume(self.quantite_actuelle)
+
+    def statut_pour_volume(self, q):
+        """Statut qu'aurait ce stock s'il contenait le volume q (m³)."""
         if q <= 0:
-            self.statut = self.Statut.VIDE
-        elif q >= self.capacite_max:
-            self.statut = self.Statut.PLEIN
-        elif q <= self.seuil_alerte_min:
-            self.statut = self.Statut.ALERTE_BASSE
-        elif q >= self.seuil_alerte_max:
-            self.statut = self.Statut.ALERTE_HAUTE
-        else:
-            self.statut = self.Statut.NORMAL
+            return self.Statut.VIDE
+        if q >= self.capacite_max:
+            return self.Statut.PLEIN
+        if q <= self.seuil_alerte_min:
+            return self.Statut.ALERTE_BASSE
+        if q >= self.seuil_alerte_max:
+            return self.Statut.ALERTE_HAUTE
+        return self.Statut.NORMAL
 
     def save(self, *args, **kwargs):
-        # La quantité actuelle est toujours recalculée à partir des produits affectés
-        if self.pk:
+        creation = self.pk is None
+        ancien = None
+        if not creation:
+            ancien = Stock.objects.filter(pk=self.pk).values("quantite_actuelle", "capacite_max").first()
+            # La quantité actuelle est toujours recalculée à partir des produits affectés
             self.quantite_actuelle = self.calculer_quantite()
         self.calculer_indicateurs()
         super().save(*args, **kwargs)
+        self._enregistrer_historique(creation, ancien)
+
+    def _enregistrer_historique(self, creation, ancien):
+        """Ajoute une ligne d'historique si le stock vient d'être créé ou si son volume / sa capacité a changé."""
+        if creation or ancien is None:
+            evenement = HistoriqueStock.Evenement.CREATION
+        else:
+            ancien_volume = Decimal(str(ancien["quantite_actuelle"]))
+            nouveau_volume = Decimal(str(self.quantite_actuelle)).quantize(Decimal("0.00001"))
+            if nouveau_volume > ancien_volume:
+                evenement = HistoriqueStock.Evenement.ENTREE
+            elif nouveau_volume < ancien_volume:
+                evenement = HistoriqueStock.Evenement.SORTIE
+            elif Decimal(str(ancien["capacite_max"])) != Decimal(str(self.capacite_max)):
+                evenement = HistoriqueStock.Evenement.MODIFICATION
+            else:
+                return   # rien n'a changé : pas de nouvelle ligne
+        HistoriqueStock.objects.create(
+            stock=self,
+            volume=self.quantite_actuelle,
+            capacite=self.capacite_max,
+            taux_remplissage=self.taux_remplissage,
+            statut=self.statut,
+            evenement=evenement,
+        )
 
     def recalculer(self):
         """Appelé automatiquement (signals.py) quand un produit du stock change."""
         self.save()
+
+
+class HistoriqueStock(models.Model):
+    """
+    Photographie d'un stock à un instant donné (volume, capacité, taux, statut).
+    Une ligne est ajoutée automatiquement à chaque changement de volume ou de capacité.
+    Sert aux statistiques d'évolution, à la prévision du remplissage et aux seuils intelligents.
+    """
+
+    class Evenement(models.TextChoices):
+        CREATION = "CREATION", "Création du stock"
+        ENTREE = "ENTREE", "Entrée de produit"
+        SORTIE = "SORTIE", "Sortie de produit"
+        MODIFICATION = "MODIFICATION", "Modification de la capacité"
+        DEMO = "DEMO", "Donnée de démonstration"
+
+    stock = models.ForeignKey(Stock, on_delete=models.CASCADE, related_name="historique")
+    date = models.DateTimeField("Date", default=timezone.now, db_index=True)
+    volume = models.DecimalField("Volume occupé (m³)", max_digits=12, decimal_places=5)
+    capacite = models.DecimalField("Capacité (m³)", max_digits=10, decimal_places=3)
+    taux_remplissage = models.DecimalField("Taux de remplissage (%)", max_digits=5, decimal_places=2)
+    statut = models.CharField("Statut", max_length=20, choices=Stock.Statut.choices)
+    evenement = models.CharField("Événement", max_length=20, choices=Evenement.choices)
+
+    class Meta:
+        verbose_name = "Historique de stock"
+        verbose_name_plural = "Historique des stocks"
+        ordering = ["stock", "date", "id"]
+        indexes = [models.Index(fields=["stock", "date"])]
+
+    def __str__(self):
+        return f"{self.stock.nom_stock} — {self.date:%d/%m/%Y %H:%M} — {formater(self.volume)} {UNITE}"

@@ -47,3 +47,60 @@
 .st-taux { font-size: 2rem; font-weight: 800; line-height: 1; }
 .st-jauge-lg { width: 100%; height: 12px; }
 .st-block { width: 100%; justify-content: center; }
+
+/* Back office : page Statistiques */
+.st-kpis-2rows { row-gap: 1rem; }
+.st-chart { position: relative; height: 320px; }
+.st-chart-court { height: 260px; }
+.st-details { margin-top: 1rem; }
+.st-details summary { cursor: pointer; color: #7A6A5B; font-weight: 600; }
+.st-details .table-scroll { margin-top: .75rem; max-height: 260px; overflow: auto; }
+/* ===== Étape 4 : prévision IA ===== */
+.st-badge-ia { display: inline-block; margin-left: .4rem; padding: .05rem .45rem; border-radius: 6px; font-size: .7rem; font-weight: 700; letter-spacing: .04em; background: #2B1D0E; color: #E8A317; vertical-align: middle; }
+.st-prev-alerte { margin-bottom: 1rem; }
+.st-prev-resume { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1rem; }
+.st-prev-resume > div { display: flex; flex-direction: column; gap: .15rem; padding: .7rem .9rem; border-radius: 12px; background: #FFF8EC; }
+.st-tendance-hausse { color: #B5651D; }
+.st-tendance-baisse { color: #2F5E8A; }
+.st-tendance-stable { color: #2F5E38; }
+.st-echeances { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.st-echeances li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .55rem .2rem; border-bottom: 1px solid #F0E4D0; }
+.st-prev-note { margin-top: .75rem; }
+.st-echeances-bo { margin-top: 1.5rem; }
+@media (max-width: 640px) { .st-prev-resume { grid-template-columns: 1fr; } }
+/* ===== Étape 5 : seuils intelligents ===== */
+.st-seuils-ia { margin-top: .75rem; display: grid; gap: .75rem; justify-items: start; }
+.st-seuils-resultat { width: 100%; padding: .8rem 1rem; border-radius: 12px; background: #FFF8EC; border-left: 3px solid #E8A317; font-size: .9rem; }
+.st-seuils-resultat ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+.st-seuils-resultat.is-erreur { background: #F6E0DC; border-left-color: #B23A3A; }
+/* ===== Étape 6 : chatbot Abeille ===== */
+.ab-widget { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 900; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: .75rem; }
+.ab-bulle { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.1rem; border: 0; border-radius: 999px; background: #2B1D0E; color: #FFF8EC; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgba(43, 29, 14, .25); }
+.ab-bulle:hover { background: #3D2A15; }
+.ab-bulle .st-badge-ia { margin-left: 0; background: #E8A317; color: #2B1D0E; }
+.ab-fenetre { width: min(380px, calc(100vw - 2rem)); height: min(540px, calc(100vh - 7rem)); display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: 0 16px 40px rgba(43, 29, 14, .22); overflow: hidden; }
+.ab-fenetre[hidden] { display: none; }
+.ab-tete { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; background: #FFF8EC; border-bottom: 1px solid #F0E4D0; }
+.ab-tete > div:first-child { display: flex; flex-direction: column; }
+.ab-actions { display: flex; gap: .25rem; }
+.ab-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.ab-msg { max-width: 85%; padding: .6rem .85rem; border-radius: 14px; font-size: .92rem; line-height: 1.45; }
+.ab-msg-bot { align-self: flex-start; background: #FFF3D6; color: #2B1D0E; border-bottom-left-radius: 4px; }
+.ab-msg-moi { align-self: flex-end; background: #2B1D0E; color: #FFF8EC; border-bottom-right-radius: 4px; }
+.ab-attente { opacity: .7; font-style: italic; }
+.ab-note { display: block; margin-top: .35rem; font-size: .72rem; opacity: .7; }
+.ab-suggestions { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .6rem; }
+.ab-suggestions[hidden] { display: none; }
+.ab-chip { padding: .35rem .7rem; border: 1px solid #EADBC4; border-radius: 999px; background: #fff; font-size: .8rem; cursor: pointer; }
+.ab-chip:hover { border-color: #E8A317; background: #FFF8EC; }
+.ab-saisie { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid #F0E4D0; }
+.ab-saisie .bf-input { flex: 1; min-width: 0; }
+/* ===== Étape 10 : Abeille à la voix ===== */
+.ab-micro { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 42px; border: 1px solid #EADBC4; border-radius: 12px; background: #fff; color: #2B1D0E; cursor: pointer; }
+.ab-micro:hover { border-color: #E8A317; background: #FFF8EC; }
+.ab-micro.is-ecoute { background: #B23A3A; border-color: #B23A3A; color: #fff; animation: ab-pulse 1.2s ease-in-out infinite; }
+@keyframes ab-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(178, 58, 58, .45); } 50% { box-shadow: 0 0 0 8px rgba(178, 58, 58, 0); } }
+.ab-voix .ab-onde { opacity: .25; }
+.ab-voix.is-actif { color: #E8A317; }
+.ab-voix.is-actif .ab-onde { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ab-micro.is-ecoute { animation: none; } }

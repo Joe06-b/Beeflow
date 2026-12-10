@@ -1,0 +1,169 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static stocks_extras %}
+
+{% block title %}Statistiques des stocks | BeeFlow administration{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/stocks.css' %}">{% endblock %}
+
+{% block content %}
+{% include "backoffice/stocks/_onglets.html" with onglet="stats" %}
+
+<section class="kpis kpis-3 st-kpis-2rows" aria-label="Indicateurs">
+  <div class="kpi">
+    <span class="hex hex-honey">{% include "includes/icon.html" with i="box" %}</span>
+    <div><div class="kpi-value">{{ stats.total }}</div><div class="kpi-label">Stocks enregistrés</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="jar" %}</span>
+    <div><div class="kpi-value">{{ stats.nb_produits }}</div><div class="kpi-label">Produits stockés</div></div>
+  </div>
+  <div class="kpi {% if stats.nb_alertes %}is-warn{% endif %}">
+    <span class="hex">{% include "includes/icon.html" with i="alert" %}</span>
+    <div><div class="kpi-value">{{ stats.nb_alertes }}</div><div class="kpi-label">Stocks en alerte</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="chart" %}</span>
+    <div><div class="kpi-value">{{ stats.taux_global }}<small>%</small></div><div class="kpi-label">Remplissage global</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="box" %}</span>
+    <div><div class="kpi-value">{{ stats.volume_occupe|qte }}<small> m³</small></div><div class="kpi-label">Volume occupé sur {{ stats.capacite_totale|qte }} m³</div></div>
+  </div>
+  <div class="kpi">
+    <span class="hex">{% include "includes/icon.html" with i="check" %}</span>
+    <div><div class="kpi-value">{{ stats.volume_libre|qte }}<small> m³</small></div><div class="kpi-label">Espace encore libre</div></div>
+  </div>
+</section>
+
+{% if stats.total %}
+<section class="panel">
+  <div class="panel-head"><h2>{% include "includes/icon.html" with i="chart" %} Évolution du volume stocké (6 derniers mois)</h2></div>
+  <div class="st-chart"><canvas id="chart-evolution" role="img" aria-label="Volume total occupé et capacité totale, semaine par semaine"></canvas></div>
+  <details class="st-details">
+    <summary>Voir les données du graphique</summary>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Date</th><th>Volume occupé (m³)</th><th>Capacité totale (m³)</th></tr></thead>
+        <tbody>
+          {% for date, occupe, capacite in evolution_lignes %}
+          <tr><td>{{ date }}</td><td class="num">{{ occupe|qte }}</td><td class="num">{{ capacite|qte }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% include "includes/icon.html" with i="alert" %} Répartition par statut</h2></div>
+    <div class="st-chart st-chart-court"><canvas id="chart-statut" role="img" aria-label="Nombre de stocks par statut"></canvas></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{% include "includes/icon.html" with i="jar" %} Volume par type de produit</h2></div>
+    <div class="st-chart st-chart-court"><canvas id="chart-type" role="img" aria-label="Volume occupé et capacité par type de produit"></canvas></div>
+  </section>
+</div>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% include "includes/icon.html" with i="box" %} Taux de remplissage par stock</h2></div>
+    <div class="st-chart st-chart-court"><canvas id="chart-stocks" role="img" aria-label="Taux de remplissage de chaque stock"></canvas></div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-card-head"><h2>{% include "includes/icon.html" with i="alert" %} Stocks à surveiller</h2></div>
+    {% if a_surveiller %}
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Stock</th><th>Volume / capacité</th><th>Statut</th><th><span class="sr-only">Ouvrir</span></th></tr></thead>
+        <tbody>
+          {% for s in a_surveiller %}
+          <tr>
+            <td><strong>{{ s.nom_stock }}</strong><br><span class="muted small">{{ s.get_type_stock_display }}</span></td>
+            <td class="num">{{ s.quantite_actuelle|qte }} / {{ s.capacite_max|qte }} m³</td>
+            <td><span class="st-statut st-statut-{{ s.niveau_alerte }}">{{ s.get_statut_display }}</span></td>
+            <td><div class="actions"><a href="{% url 'stocks_bo:modifier' s.pk %}" class="icon-btn" title="Modifier" aria-label="Modifier le stock {{ s.nom_stock }}">{% include "includes/icon.html" with i="edit" %}</a></div></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="st-info">{% include "includes/icon.html" with i="check" %} Tous les stocks sont dans un état normal.</p>
+    {% endif %}
+  </section>
+</div>
+<section class="table-card st-echeances-bo">
+  <div class="table-card-head">
+    <h2>{% include "includes/icon.html" with i="chart" %} Prochaines échéances <span class="st-badge-ia">IA</span></h2>
+    <span>Prévision par régression linéaire sur 60 jours</span>
+  </div>
+  {% if echeances %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>Stock</th><th>Échéance</th><th>Date estimée</th><th>Dans</th><th>Confiance</th></tr></thead>
+      <tbody>
+        {% for e in echeances %}
+        <tr>
+          <td><strong>{{ e.stock.nom_stock }}</strong><br><span class="muted small">{{ e.stock.get_type_stock_display }}</span></td>
+          <td>{{ e.libelle }}</td>
+          <td>{{ e.date|date:"d/m/Y" }}</td>
+          <td><span class="st-statut {% if e.jours <= 30 %}st-statut-warn{% else %}st-statut-good{% endif %}">{{ e.jours }} jour{{ e.jours|pluralize }}</span></td>
+          <td>{{ e.confiance|capfirst }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="st-info">{% include "includes/icon.html" with i="check" %} Aucune échéance prévue dans les 6 prochains mois.</p>
+  {% endif %}
+</section>
+<section class="table-card st-echeances-bo">
+  <div class="table-card-head">
+    <h2>{% include "includes/icon.html" with i="alert" %} Mouvements inhabituels détectés <span class="st-badge-ia">IA</span></h2>
+    <span>Isolation Forest sur 6 mois d'historique</span>
+  </div>
+  {% if anomalies %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>Date</th><th>Stock</th><th>Anomalie</th><th>Variation</th><th>Gravité</th></tr></thead>
+      <tbody>
+        {% for a in anomalies %}
+        <tr>
+          <td>{{ a.date|date:"d/m/Y" }}</td>
+          <td><strong>{{ a.stock.nom_stock }}</strong><br><span class="muted small">{{ a.stock.get_type_stock_display }}</span></td>
+          <td>{{ a.libelle }}<br><span class="muted small">{{ a.explication|capfirst }}</span></td>
+          <td class="num">{{ a.variation|floatformat:4 }} m³<br><span class="muted small">{{ a.part_capacite }} % de la capacité</span></td>
+          <td>
+            {% if a.gravite == "élevée" %}
+              <span class="st-statut st-statut-bad">Élevée</span>
+            {% else %}
+              <span class="st-statut st-statut-warn">Moyenne</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="st-info">{% include "includes/icon.html" with i="check" %} Aucun mouvement inhabituel détecté.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="panel empty">
+  <span class="hex">{% include "includes/icon.html" with i="chart" %}</span>
+  <h3>Pas encore de statistiques</h3>
+  <p>Les graphiques apparaîtront dès le premier stock enregistré.</p>
+  <a href="{% url 'stocks_bo:ajouter' %}" class="btn btn-honey">{% include "includes/icon.html" with i="plus" %} Ajouter un stock</a>
+</section>
+{% endif %}
+
+{{ graphiques|json_script:"donnees-graphiques" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/stocks_stats.js' %}"></script>
+{% endblock %}
