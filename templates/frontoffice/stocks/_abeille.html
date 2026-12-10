@@ -1,0 +1,45 @@
+{% load static %}
+{# Chatbot « Abeille » : bulle flottante, uniquement dans les pages Stock du front office. #}
+<div class="ab-widget" id="abeille" data-url="{% url 'stocks:abeille' %}">
+  <button type="button" class="ab-bulle" id="ab-ouvrir" aria-expanded="false" aria-controls="ab-fenetre">
+    {% include "includes/icon.html" with i="hive" %}
+    <span>Abeille</span>
+    <span class="st-badge-ia">IA</span>
+  </button>
+
+  <section class="ab-fenetre" id="ab-fenetre" hidden aria-label="Assistante Abeille">
+    <header class="ab-tete">
+      <div>
+        <strong>Abeille</strong>
+        <span class="muted small">Assistante des stocks (lecture seule)</span>
+      </div>
+      <div class="ab-actions">
+        <button type="button" class="icon-btn ab-voix" id="ab-lecture" title="Lire les réponses à voix haute" aria-label="Lire les réponses à voix haute" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="ab-onde" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="ab-onde" d="M19 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="ab-effacer" title="Nouvelle conversation" aria-label="Nouvelle conversation">{% include "includes/icon.html" with i="rotate" %}</button>
+        <button type="button" class="icon-btn" id="ab-fermer" title="Fermer" aria-label="Fermer">{% include "includes/icon.html" with i="x" %}</button>
+      </div>
+    </header>
+
+    <div class="ab-messages" id="ab-messages" aria-live="polite">
+      <div class="ab-msg ab-msg-bot">Bonjour ! Je suis Abeille. Posez-moi une question sur vos stocks : alertes, place libre, prévisions…</div>
+    </div>
+
+    <div class="ab-suggestions" id="ab-suggestions">
+      <button type="button" class="ab-chip">Quels stocks sont en alerte ?</button>
+      <button type="button" class="ab-chip">Où reste-t-il de la place ?</button>
+      <button type="button" class="ab-chip">Quel stock sera vide en premier ?</button>
+    </div>
+
+    <form class="ab-saisie" id="ab-form">
+      {% csrf_token %}
+      <button type="button" class="ab-micro" id="ab-micro" title="Poser la question à voix haute" aria-label="Poser la question à voix haute" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>
+      </button>
+      <input type="text" id="ab-question" class="bf-input" maxlength="500" placeholder="Votre question…" autocomplete="off" aria-label="Votre question">
+      <button type="submit" class="btn btn-honey" id="ab-envoyer">Envoyer</button>
+    </form>
+  </section>
+</div>
+<script src="{% static 'js/stocks_abeille.js' %}" defer></script>

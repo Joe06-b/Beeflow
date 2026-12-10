@@ -10,4 +10,6 @@ urlpatterns = [
     path("<int:pk>/", views.detail_stock, name="detail"),
     path("<int:pk>/modifier/", views.modifier_stock, name="modifier"),
     path("<int:pk>/supprimer/", views.supprimer_stock, name="supprimer"),
+    path("suggerer-seuils/", views.suggerer_seuils_api, name="suggerer_seuils"),
+    path("abeille/", views.abeille_api, name="abeille"),
 ]

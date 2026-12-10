@@ -81,3 +81,5 @@ class Produit(models.Model):
             code = f"{base}{cle}"
             if not Produit.objects.filter(code_barre=code).exists():
                 return code
+    
+

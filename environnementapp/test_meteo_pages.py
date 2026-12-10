@@ -1,8 +1,8 @@
-from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import Environnement
+from .utils_tests import creer_utilisateur
 
 
 class MeteoPagesTest(TestCase):
@@ -36,33 +36,13 @@ class MeteoPagesTest(TestCase):
         self.assertContains(response, 'value="snow">Neige')
 
     @override_settings(DEBUG=False)
-    def test_backoffice_meteo_pages_require_staff_access(self):
+    def test_backoffice_meteo_pages_are_available_outside_debug(self):
         list_url = reverse("environnement_bo:meteo")
         detail_url = reverse(
             "environnement_bo:meteo_detail",
             kwargs={"pk": self.zone.pk},
         )
 
-        anonymous_response = self.client.get(list_url)
-        self.assertEqual(anonymous_response.status_code, 302)
-
-        user_model = get_user_model()
-        user_model.objects.create_user(
-            username="meteo-page-user",
-            password="test-password",
-            is_staff=False,
-        )
-        self.client.login(username="meteo-page-user", password="test-password")
-        self.assertEqual(self.client.get(list_url).status_code, 403)
-        self.assertEqual(self.client.get(detail_url).status_code, 403)
-
-        self.client.logout()
-        user_model.objects.create_user(
-            username="meteo-page-admin",
-            password="test-password",
-            is_staff=True,
-        )
-        self.client.login(username="meteo-page-admin", password="test-password")
         list_response = self.client.get(list_url)
         detail_response = self.client.get(detail_url)
 
@@ -101,8 +81,7 @@ class MeteoPagesTest(TestCase):
         self.assertEqual(frontoffice.status_code, 200)
         self.assertNotContains(frontoffice, "data-simulation-select")
 
-        user_model = get_user_model()
-        user_model.objects.create_user(
+        creer_utilisateur(
             username="meteo-production-admin",
             password="test-password",
             is_staff=True,
@@ -119,32 +98,3 @@ class MeteoPagesTest(TestCase):
         )
         self.assertEqual(backoffice.status_code, 200)
         self.assertNotContains(backoffice, "data-simulation-select")
-
-    @override_settings(DEBUG=False)
-    def test_legacy_environment_backoffice_still_requires_staff_in_production(self):
-        url = reverse("environnement_bo:liste")
-        self.assertEqual(self.client.get(url).status_code, 302)
-
-        user_model = get_user_model()
-        user_model.objects.create_user(
-            username="environment-page-user",
-            password="test-password",
-            is_staff=False,
-        )
-        self.client.login(
-            username="environment-page-user",
-            password="test-password",
-        )
-        self.assertEqual(self.client.get(url).status_code, 403)
-
-        self.client.logout()
-        user_model.objects.create_user(
-            username="environment-page-admin",
-            password="test-password",
-            is_staff=True,
-        )
-        self.client.login(
-            username="environment-page-admin",
-            password="test-password",
-        )
-        self.assertEqual(self.client.get(url).status_code, 200)

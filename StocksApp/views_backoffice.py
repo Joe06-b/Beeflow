@@ -4,13 +4,19 @@ Toutes protégées par @admin_requis (voir decorators.py).
 """
 from django.contrib import messages
 from django.core.paginator import Paginator
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .decorators import admin_requis
 from .forms import RechercheStockForm, StockForm
 from .models import Stock
-from .services import calculer_statistiques, filtrer_stocks
+from .pdf_export import generer_pdf_stocks, indicateurs
+from .ia.prevision import prochaines_echeances
+from .ia.resume import resume_ia
+from .ia.anomalies import anomalies_recentes
+from .services import calculer_statistiques, donnees_graphiques, filtrer_stocks
 
 TEMPLATE_DIR = "backoffice/stocks/"
 PAR_PAGE = 10
@@ -127,3 +133,55 @@ def bo_supprimer_selection(request):
     # 1re étape : page de confirmation
     return render(request, TEMPLATE_DIR + "confirmer_suppression.html",
                   _contexte("Supprimer des stocks", stocks=stocks, multiple=True))
+
+
+# ---------------------------------------------------------------------------
+# calculerStatistiques() : tableau de bord du back office
+# ---------------------------------------------------------------------------
+@admin_requis
+def bo_statistiques(request):
+    stats = calculer_statistiques()
+    graphiques = donnees_graphiques(stats)
+    evolution = graphiques["evolution"]
+    a_surveiller = Stock.objects.exclude(statut=Stock.Statut.NORMAL).order_by("-taux_remplissage", "nom_stock")
+    return render(request, TEMPLATE_DIR + "statistiques.html", _contexte(
+        "Statistiques des stocks",
+        stats=stats,
+        graphiques=graphiques,
+        evolution_lignes=list(zip(evolution["labels"], evolution["occupe"], evolution["capacite"])),
+        a_surveiller=a_surveiller,
+        echeances=prochaines_echeances(Stock.objects.all()),
+        anomalies=anomalies_recentes(Stock.objects.all()),
+    ))
+
+
+# ---------------------------------------------------------------------------
+# exporterPDF : rapport PDF (respecte la recherche, les filtres et le tri)
+# ---------------------------------------------------------------------------
+def _texte_filtres(form, donnees):
+    morceaux = []
+    if donnees.get("q"):
+        morceaux.append(f"recherche « {donnees['q']} »")
+    for champ, nom in (("type_stock", "type"), ("statut", "statut")):
+        valeur = donnees.get(champ)
+        if valeur:
+            libelle = dict(form.fields[champ].choices).get(valeur, valeur)
+            morceaux.append(f"{nom} : {libelle}")
+    return ", ".join(morceaux) or "Aucun filtre (tous les stocks)"
+
+
+@admin_requis
+def bo_export_pdf(request):
+    form, donnees = _filtres(request)
+    stocks = list(filtrer_stocks(donnees))
+    filtres = _texte_filtres(form, donnees)
+    pdf = generer_pdf_stocks(
+        stocks,
+        filtres=filtres,
+        auteur=request.user.get_full_name() or request.user.username,
+        resume=resume_ia(stocks, indicateurs(stocks), filtres),   # None -> résumé automatique
+    )
+    reponse = HttpResponse(pdf, content_type="application/pdf")
+    nom = f"stocks_beeflow_{timezone.localdate():%Y-%m-%d}.pdf"
+    reponse["Content-Disposition"] = f'inline; filename="{nom}"'
+    return reponse

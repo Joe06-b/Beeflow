@@ -1,4 +1,5 @@
 {# Champs du formulaire Stock. Utilisé en front office ET en back office. #}
+{% load static stocks_extras %}
 {% if form.non_field_errors %}
 <div class="notice is-bad">{% include "includes/icon.html" with i="alert" %}<div>{{ form.non_field_errors }}</div></div>
 {% endif %}
@@ -14,11 +15,12 @@
 </fieldset>
 
 <fieldset class="st-fieldset">
-  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="chart" %}</span> Capacité et quantité</legend>
-  <div class="form-row">
-    {% include "frontoffice/stocks/_champ.html" with field=form.capacite_max %}
-    {% include "frontoffice/stocks/_champ.html" with field=form.quantite_actuelle %}
-  </div>
+  <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="chart" %}</span> Capacité (m³)</legend>
+  {% include "frontoffice/stocks/_champ.html" with field=form.capacite_max %}
+  <p class="st-info">
+    {% include "includes/icon.html" with i="check" class="ico-sm" %}
+    <span>La <strong>quantité actuelle</strong> n'est pas saisie : c'est la somme des volumes des produits affectés à ce stock{% if stock %} (actuellement <strong>{{ stock.quantite_actuelle|qte }} m³</strong> pour {{ stock.nb_produits }} produit{{ stock.nb_produits|pluralize }}){% endif %}.</span>
+  </p>
 </fieldset>
 
 <fieldset class="st-fieldset">
@@ -27,7 +29,18 @@
     {% include "frontoffice/stocks/_champ.html" with field=form.seuil_alerte_min %}
     {% include "frontoffice/stocks/_champ.html" with field=form.seuil_alerte_max %}
   </div>
+
+  {# ---- Seuils intelligents (IA) ---- #}
+  <div class="st-seuils-ia">
+    <button type="button" class="btn btn-ghost" id="btn-suggerer-seuils"
+            data-url="{% url 'stocks:suggerer_seuils' %}"
+            data-stock="{% if stock %}{{ stock.pk }}{% endif %}">
+      {% include "includes/icon.html" with i="chart" %} Suggérer les seuils <span class="st-badge-ia">IA</span>
+    </button>
+    <div id="resultat-seuils" class="st-seuils-resultat" hidden></div>
+  </div>
 </fieldset>
+<script src="{% static 'js/stocks_seuils.js' %}" defer></script>
 
 <fieldset class="st-fieldset">
   <legend><span class="hex hex-sm">{% include "includes/icon.html" with i="users" %}</span> Responsables</legend>

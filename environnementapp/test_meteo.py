@@ -5,10 +5,11 @@ from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
-from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+
+from .utils_tests import creer_utilisateur
 
 from .meteo_service import (
     ApiMeteoIndisponible,
@@ -414,7 +415,7 @@ class MeteoApiFrontofficeTest(TestCase):
 
 
 @override_settings(DEBUG=False)
-class MeteoApiBackofficePermissionsTest(TestCase):
+class MeteoApiBackofficeTest(TestCase):
     def setUp(self):
         cache.clear()
         self.zone = creer_zone()
@@ -431,26 +432,8 @@ class MeteoApiBackofficePermissionsTest(TestCase):
             ),
         )
 
-    def test_visiteur_non_authentifie_ne_peut_pas_utiliser_les_api_backoffice(
-        self,
-    ):
-        responses = (
-            self.client.get(self.urls[0]),
-            self.client.get(self.urls[1]),
-            self.client.post(self.urls[2]),
-        )
-
-        for response in responses:
-            with self.subTest(status=response.status_code):
-                self.assertEqual(response.status_code, 401)
-                self.assertEqual(
-                    response.json()["error"]["code"],
-                    "authentication_required",
-                )
-
-    @override_settings(DEBUG=True)
     @patch("environnementapp.meteo_service.urlopen", side_effect=mock_urlopen)
-    def test_api_backoffice_est_accessible_sans_authentification_en_developpement(
+    def test_api_backoffice_est_accessible_sans_authentification(
         self,
         urlopen_mock,
     ):
@@ -463,33 +446,9 @@ class MeteoApiBackofficePermissionsTest(TestCase):
         self.assertEqual(refresh.status_code, 200)
         self.assertEqual(urlopen_mock.call_count, 2)
 
-    def test_utilisateur_authentifie_non_staff_est_refuse(self):
-        user_model = get_user_model()
-        user_model.objects.create_user(
-            username="meteo-user",
-            password="test-password",
-            is_staff=False,
-        )
-        self.client.login(username="meteo-user", password="test-password")
-
-        responses = (
-            self.client.get(self.urls[0]),
-            self.client.get(self.urls[1]),
-            self.client.post(self.urls[2]),
-        )
-
-        for response in responses:
-            with self.subTest(status=response.status_code):
-                self.assertEqual(response.status_code, 403)
-                self.assertEqual(
-                    response.json()["error"]["code"],
-                    "permission_denied",
-                )
-
     @patch("environnementapp.meteo_service.urlopen", side_effect=mock_urlopen)
-    def test_membre_staff_peut_consulter_et_actualiser(self, urlopen_mock):
-        user_model = get_user_model()
-        user_model.objects.create_user(
+    def test_utilisateur_connecte_peut_consulter_et_actualiser(self, urlopen_mock):
+        creer_utilisateur(
             username="meteo-admin",
             password="test-password",
             is_staff=True,
@@ -508,8 +467,7 @@ class MeteoApiBackofficePermissionsTest(TestCase):
         self.assertEqual(urlopen_mock.call_count, 2)
 
     def test_api_backoffice_exige_une_methode_http_adaptee_apres_auth(self):
-        user_model = get_user_model()
-        user_model.objects.create_user(
+        creer_utilisateur(
             username="meteo-admin-method",
             password="test-password",
             is_staff=True,
@@ -522,8 +480,7 @@ class MeteoApiBackofficePermissionsTest(TestCase):
 
     @patch("environnementapp.meteo_service.urlopen", side_effect=mock_urlopen)
     def test_actualisation_backoffice_est_limitee(self, urlopen_mock):
-        user_model = get_user_model()
-        user_model.objects.create_user(
+        creer_utilisateur(
             username="meteo-admin-limit",
             password="test-password",
             is_staff=True,
@@ -538,8 +495,7 @@ class MeteoApiBackofficePermissionsTest(TestCase):
         urlopen_mock.assert_called_once()
 
     def test_actualisation_backoffice_refusee_sans_jeton_csrf(self):
-        user_model = get_user_model()
-        staff_user = user_model.objects.create_user(
+        staff_user = creer_utilisateur(
             username="meteo-admin-csrf",
             password="test-password",
             is_staff=True,

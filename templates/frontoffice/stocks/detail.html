@@ -1,5 +1,5 @@
 {% extends "layouts/base_frontoffice.html" %}
-{% load static %}
+{% load static stocks_extras %}
 
 {% block title %}{{ stock.nom_stock }} | BeeFlow{% endblock %}
 {% block extra_css %}
@@ -21,7 +21,7 @@
   <header class="page-head">
     <div>
       <h1>{{ stock.nom_stock }}</h1>
-      <p>{{ stock.get_type_stock_display }} · {{ stock.emplacement }}</p>
+      <p>{{ stock.get_type_stock_display }} · {{ stock.emplacement }} · capacité {{ stock.capacite_max|qte }} m³</p>
     </div>
     <div class="page-actions">
       <a href="{% url 'stocks:modifier' stock.pk %}" class="btn btn-ghost">{% include "includes/icon.html" with i="edit" %} Modifier</a>
@@ -34,10 +34,10 @@
     {% include "includes/icon.html" with i="alert" %}
     <div>
       <strong>Ce stock demande votre attention</strong>
-      {% if stock.statut == "VIDE" %}Le stock est vide.
-      {% elif stock.statut == "ALERTE_BASSE" %}La quantité est descendue au seuil minimum ({{ stock.seuil_alerte_min|floatformat:"-2" }}).
-      {% elif stock.statut == "ALERTE_HAUTE" %}La quantité a atteint le seuil maximum ({{ stock.seuil_alerte_max|floatformat:"-2" }}).
-      {% elif stock.statut == "PLEIN" %}Le stock a atteint sa capacité maximale.{% endif %}
+      {% if stock.statut == "VIDE" %}Le stock est vide : aucun produit n'y est rangé.
+      {% elif stock.statut == "ALERTE_BASSE" %}Le volume occupé est descendu au seuil minimum ({{ stock.seuil_alerte_min|qte }} m³).
+      {% elif stock.statut == "ALERTE_HAUTE" %}Le volume occupé a atteint le seuil maximum ({{ stock.seuil_alerte_max|qte }} m³).
+      {% elif stock.statut == "PLEIN" %}Le stock a atteint sa capacité maximale : il ne peut plus accueillir de produit.{% endif %}
     </div>
   </div>
   {% endif %}
@@ -54,12 +54,150 @@
             <span class="st-vue3d-aide">{% include "includes/icon.html" with i="rotate" class="ico-sm" %} Glissez pour faire tourner</span>
           </div>
           <ul class="st-legende st-cell-{{ stock.niveau_alerte }}">
-            <li><span class="st-repere st-repere-cap"></span><span>Capacité maximale</span><strong>{{ stock.capacite_max|floatformat:"-2" }}</strong></li>
-            <li><span class="st-repere st-repere-max"></span><span>Seuil maximum</span><strong>{{ stock.seuil_alerte_max|floatformat:"-2" }}</strong></li>
-            <li><span class="st-repere st-repere-miel"></span><span>Quantité actuelle</span><strong>{{ stock.quantite_actuelle|floatformat:"-2" }}</strong></li>
-            <li><span class="st-repere st-repere-min"></span><span>Seuil minimum</span><strong>{{ stock.seuil_alerte_min|floatformat:"-2" }}</strong></li>
+            <li><span class="st-repere st-repere-cap"></span><span>Capacité maximale</span><strong>{{ stock.capacite_max|qte }} m³</strong></li>
+            <li><span class="st-repere st-repere-max"></span><span>Seuil maximum</span><strong>{{ stock.seuil_alerte_max|qte }} m³</strong></li>
+            <li><span class="st-repere st-repere-miel"></span><span>Volume occupé</span><strong>{{ stock.quantite_actuelle|qte }} m³</strong></li>
+            <li><span class="st-repere st-repere-min"></span><span>Seuil minimum</span><strong>{{ stock.seuil_alerte_min|qte }} m³</strong></li>
           </ul>
         </div>
+      </section>
+
+      {# ---- Prévision IA : tendance + dates estimées (régression linéaire) ---- #}
+      <section class="panel" id="prevision">
+        <div class="panel-head">
+          <h2>{% include "includes/icon.html" with i="chart" %} Prévision du remplissage <span class="st-badge-ia">IA</span></h2>
+        </div>
+
+        {% if prevision.disponible %}
+
+          {% if prevision.alerte %}
+            <div class="notice is-warn st-prev-alerte">
+              {% include "includes/icon.html" with i="alert" %}
+              <div><strong>Alerte anticipée</strong> {{ prevision.alerte }}</div>
+            </div>
+          {% endif %}
+
+          <div class="st-prev-resume">
+            <div>
+              <span class="muted small">Tendance</span>
+              <strong class="st-tendance st-tendance-{{ prevision.tendance }}">{{ prevision.tendance_libelle }}</strong>
+            </div>
+            <div>
+              <span class="muted small">Vitesse</span>
+              <strong>{{ prevision.vitesse_texte }}</strong>
+            </div>
+            <div>
+              <span class="muted small">Confiance</span>
+              <strong>{{ prevision.confiance|capfirst }}</strong>
+              <span class="muted small">R² = {{ prevision.r2_pct }} %</span>
+            </div>
+          </div>
+
+          <div class="st-chart st-chart-court">
+            <canvas id="chart-prevision" role="img" aria-label="Historique et prévision du volume"></canvas>
+          </div>
+
+          {% if prevision.echeances %}
+            <ul class="st-echeances">
+              {% for e in prevision.echeances %}
+                <li>
+                  <span>{{ e.libelle }} ({{ e.cible|qte }} m³)</span>
+                  {% if e.deja_atteint %}
+                    <strong class="st-statut st-statut-bad">Déjà atteint</strong>
+                  {% elif e.jours is None %}
+                    <strong class="st-statut st-statut-good">Pas avant 6 mois</strong>
+                  {% elif e.jours <= 30 %}
+                    <strong class="st-statut st-statut-warn">Dans {{ e.jours }} jour{{ e.jours|pluralize }} · {{ e.date|date:"d/m/Y" }}</strong>
+                  {% else %}
+                    <strong class="st-statut st-statut-good">Dans {{ e.jours }} jours · {{ e.date|date:"d/m/Y" }}</strong>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="st-info">{% include "includes/icon.html" with i="check" %} Le volume est stable : aucune échéance prévue.</p>
+          {% endif %}
+
+          <p class="muted small st-prev-note">
+            Calcul : régression linéaire sur les {{ prevision.nb_points }} dernières mesures (60 jours). Estimation indicative.
+          </p>
+
+        {% else %}
+          <p class="st-info">{% include "includes/icon.html" with i="info" %} {{ prevision.raison }}</p>
+        {% endif %}
+      </section>
+
+            {# ---- Détection d'anomalies IA (Isolation Forest, non supervisé) ---- #}
+      <section class="panel" id="anomalies">
+        <div class="panel-head">
+          <h2>{% include "includes/icon.html" with i="alert" %} Mouvements inhabituels <span class="st-badge-ia">IA</span></h2>
+        </div>
+
+        {% if anomalies.disponible %}
+          <div class="st-chart st-chart-court">
+            <canvas id="chart-anomalies" role="img" aria-label="Historique du volume avec les mouvements inhabituels"></canvas>
+          </div>
+
+          {% if anomalies.anomalies %}
+            <ul class="st-echeances">
+              {% for a in anomalies.anomalies %}
+                <li>
+                  <span>
+                    <strong>{{ a.date|date:"d/m/Y" }}</strong> · {{ a.libelle }}
+                    ({{ a.variation|floatformat:4 }} m³, {{ a.part_capacite }} % de la capacité)
+                    <br><span class="muted small">{{ a.explication|capfirst }}</span>
+                  </span>
+                  {% if a.gravite == "élevée" %}
+                    <strong class="st-statut st-statut-bad">Gravité élevée</strong>
+                  {% else %}
+                    <strong class="st-statut st-statut-warn">Gravité moyenne</strong>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="st-info">{% include "includes/icon.html" with i="check" %} Aucun mouvement inhabituel sur les 6 derniers mois.</p>
+          {% endif %}
+
+          <p class="muted small st-prev-note">
+            Modèle non supervisé (Isolation Forest) entraîné sur les {{ anomalies.nb_mouvements }} mouvements de ce stock, avec contrôle par score robuste.
+          </p>
+        {% else %}
+          <p class="st-info">{% include "includes/icon.html" with i="info" %} {{ anomalies.raison }}</p>
+        {% endif %}
+      </section>
+
+      {# ---- Association « Stocker » : les produits rangés dans ce stock ---- #}
+      <section class="table-card">
+        <div class="table-card-head">
+          <h2>{% include "includes/icon.html" with i="jar" %} Produits stockés</h2>
+          <span>{{ lignes_produits|length }} produit{{ lignes_produits|length|pluralize }}</span>
+        </div>
+        {% if lignes_produits %}
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th>Produit</th><th>Quantité</th><th>Volume occupé</th><th>Part de la capacité</th><th><span class="sr-only">Ouvrir</span></th></tr></thead>
+            <tbody>
+              {% for l in lignes_produits %}
+              <tr>
+                <td><strong>{{ l.produit }}</strong></td>
+                <td class="num">{{ l.produit.quantite|qte }} {{ l.produit.unite }}</td>
+                <td class="num">{{ l.volume|qte }} m³</td>
+                <td class="num">{{ l.part }} %</td>
+                <td><div class="actions"><a href="{% url 'produits_front:detail' l.produit.pk %}" class="icon-btn" title="Voir le produit" aria-label="Voir le produit {{ l.produit }}">{% include "includes/icon.html" with i="arrow-right" %}</a></div></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty">
+          <span class="hex">{% include "includes/icon.html" with i="jar" %}</span>
+          <h3>Aucun produit dans ce stock</h3>
+          <p>Affectez un produit à « {{ stock.nom_stock }} » depuis le module Produits (champ « Stock d'affectation »).
+             Il reste {{ stock.espace_libre|qte }} m³ de place.</p>
+        </div>
+        {% endif %}
       </section>
 
       <section class="panel">
@@ -81,17 +219,31 @@
         <span class="muted small">Remplissage</span>
         <div class="st-taux">{{ stock.taux_remplissage|floatformat:0 }} %</div>
         <div class="st-jauge st-jauge-lg st-jauge-{{ stock.niveau_alerte }}"><i style="width: {% widthratio stock.quantite_actuelle stock.capacite_max 100 %}%"></i></div>
+        <div class="muted small">{{ stock.quantite_actuelle|qte }} / {{ stock.capacite_max|qte }} m³</div>
+      </div>
+      <div class="st-summary-row">
+        <span class="muted small">Espace libre</span>
+        <strong>{{ stock.espace_libre|qte }} m³</strong>
       </div>
       <div>
         <span class="muted small">Responsables</span>
         <div>{% for u in stock.responsables.all %}{{ u.username }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">Aucun responsable</span>{% endfor %}</div>
       </div>
       <div class="muted small">Créé le {{ stock.date_creation|date:"d/m/Y" }} · modifié le {{ stock.date_modification|date:"d/m/Y à H:i" }}</div>
-      <a href="{% url 'stocks:modifier' stock.pk %}" class="btn btn-honey st-block">{% include "includes/icon.html" with i="edit" %} Mettre à jour la quantité</a>
+      <a href="{% url 'produits_front:ajouter' %}" class="btn btn-honey st-block">{% include "includes/icon.html" with i="plus" %} Ajouter un produit</a>
+      <a href="{% url 'stocks:modifier' stock.pk %}" class="btn btn-ghost st-block">{% include "includes/icon.html" with i="edit" %} Modifier le stock</a>
     </aside>
   </div>
 
 </div>
+{% include "frontoffice/stocks/_abeille.html" %}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/stocks_3d.js' %}"></script>{% endblock %}
+{% block extra_js %}
+{{ courbe_prevision|json_script:"donnees-prevision" }}
+{{ courbe_anomalies|json_script:"donnees-anomalies" }}
+<script src="{% static 'js/stocks_3d.js' %}"></script>
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/stocks_prevision.js' %}"></script>
+<script src="{% static 'js/stocks_anomalies.js' %}"></script>
+{% endblock %}
