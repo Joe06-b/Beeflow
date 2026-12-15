@@ -1,0 +1,148 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Sécurité & Connexions suspectes | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_list.css' %}">
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_securite.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="welcome">
+    <h1>Gestion des utilisateurs</h1>
+    <p>Surveillance des connexions, détection d'anomalies ATO et vérifications Face ID.</p>
+</section>
+
+{% include "backoffice/Utilisateurs/_onglets.html" with onglet="securite" %}
+
+<div class="sec-kpis">
+    <article class="sec-kpi">
+        <div class="sec-kpi-label">Total analysées</div>
+        <div class="sec-kpi-val">{{ stats_securite.total }}</div>
+    </article>
+    <article class="sec-kpi is-warn">
+        <div class="sec-kpi-label">Connexions suspectes</div>
+        <div class="sec-kpi-val">{{ stats_securite.suspects }}</div>
+    </article>
+    <article class="sec-kpi is-good">
+        <div class="sec-kpi-label">Validées par Face ID</div>
+        <div class="sec-kpi-val">{{ stats_securite.valides }}</div>
+    </article>
+    <article class="sec-kpi is-bad">
+        <div class="sec-kpi-label">Refusées / Expirées</div>
+        <div class="sec-kpi-val">{{ stats_securite.refuses }}</div>
+    </article>
+</div>
+
+<form method="get" action="{% url 'utilisateurs:securite' %}" class="toolbar sec-toolbar" role="search">
+    <div class="search">
+        {% include "includes/icon.html" with i="search" %}
+        <input class="bf-input" type="search" name="q" value="{{ request.GET.q }}" placeholder="Utilisateur, navigateur ou OS…">
+    </div>
+    <select class="bf-select" name="statut" onchange="this.form.submit()">
+        <option value="">Tous les états</option>
+        {% for val, lib in statuts_securite %}
+        <option value="{{ val }}"{% if request.GET.statut == val %} selected{% endif %}>{{ lib }}</option>
+        {% endfor %}
+    </select>
+    <select class="bf-select" name="risque" onchange="this.form.submit()" aria-label="Filtrer par niveau de risque">
+        <option value="">Tous les risques</option>
+        <option value="normal"{% if request.GET.risque == 'normal' %} selected{% endif %}>Normal</option>
+        <option value="eleve"{% if request.GET.risque == 'eleve' %} selected{% endif %}>Risque élevé</option>
+        <option value="indisponible"{% if request.GET.risque == 'indisponible' %} selected{% endif %}>Indisponible</option>
+    </select>
+    <select class="bf-select" name="periode" onchange="this.form.submit()" aria-label="Filtrer par période">
+        <option value="">Toutes les périodes</option>
+        <option value="1h"{% if request.GET.periode == '1h' %} selected{% endif %}>Dernière heure</option>
+        <option value="24h"{% if request.GET.periode == '24h' %} selected{% endif %}>Dernières 24 heures</option>
+        <option value="7j"{% if request.GET.periode == '7j' %} selected{% endif %}>7 derniers jours</option>
+        <option value="30j"{% if request.GET.periode == '30j' %} selected{% endif %}>30 derniers jours</option>
+    </select>
+    <div class="toolbar-actions">
+        <button type="submit" class="btn btn-dark">{% include "includes/icon.html" with i="filter" %} Filtrer</button>
+        <a href="{% url 'utilisateurs:securite' %}" class="icon-btn" title="Effacer">{% include "includes/icon.html" with i="x" %}</a>
+    </div>
+</form>
+
+<section class="sec-panel">
+    <div class="sec-panel-head">
+        <h2>{% include "includes/icon.html" with i="lock" %} Journal des connexions</h2>
+        <span class="muted small">{{ page_obj.paginator.count }} événement{{ page_obj.paginator.count|pluralize }}</span>
+    </div>
+
+    {% if evenements %}
+    <div class="table-wrap">
+        <table class="bf-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Utilisateur</th>
+                    <th>État</th>
+                    <th>Niveau de risque</th>
+                    <th>Appareil</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ev in evenements %}
+                <tr>
+                    <td>{{ ev.date_evenement|date:"d/m/Y H:i" }}</td>
+                    <td><strong>{{ ev.nom_utilisateur }}</strong></td>
+                    <td>
+                        <span class="sec-badge {% if ev.statut == 'normal' or ev.statut == 'validee_faceid' or ev.statut == 'autorisee_admin' %}is-good{% elif ev.statut == 'en_attente_faceid' %}is-warn{% else %}is-bad{% endif %}">
+                            {{ ev.get_statut_display }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if ev.score is None %}
+                            <span class="sec-badge is-warn">Indisponible</span>
+                        {% elif ev.seuil is not None and ev.score >= ev.seuil %}
+                            <span class="sec-badge is-bad">Risque élevé</span>
+                        {% else %}
+                            <span class="sec-badge is-good">Normal</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ ev.appareil|default:"—" }} · {{ ev.navigateur|default:"—" }} ({{ ev.os|default:"—" }})</td>
+                    <td style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        <a href="{% url 'utilisateurs:securite_detail' ev.pk %}" class="btn btn-ghost btn-sm">Détails</a>
+                        {% if ev.statut == 'en_attente_faceid' %}
+                        <form method="post" action="{% url 'utilisateurs:securite_autoriser' ev.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-honey btn-sm">Autoriser</button>
+                        </form>
+                        {% endif %}
+                        <form method="post" action="{% url 'utilisateurs:securite_bloquer_appareil' ev.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            {% if ev.is_device_blocked %}
+                            <button type="submit" class="btn btn-ghost btn-sm">Réactiver</button>
+                            {% else %}
+                            <button type="submit" class="btn btn-danger btn-sm">Bloquer</button>
+                            {% endif %}
+                        </form>
+                        <form method="post" action="{% url 'utilisateurs:securite_supprimer' ev.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="icon-btn danger" title="Supprimer cette tentative" aria-label="Supprimer cette tentative">{% include "includes/icon.html" with i="trash" %}</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <span class="hex">{% include "includes/icon.html" with i="lock" %}</span>
+        <h3>Aucun événement de sécurité</h3>
+        <p>Les connexions analysées par le modèle ATO apparaîtront ici.</p>
+    </div>
+    {% endif %}
+
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Pagination">
+        {% if page_obj.has_previous %}<a href="?{% if params %}{{ params }}&{% endif %}page={{ page_obj.previous_page_number }}">{% include "includes/icon.html" with i="chevron-left" %}</a>{% endif %}
+        <span class="is-current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?{% if params %}{{ params }}&{% endif %}page={{ page_obj.next_page_number }}">{% include "includes/icon.html" with i="chevron-right" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

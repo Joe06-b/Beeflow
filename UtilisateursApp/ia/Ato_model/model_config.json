@@ -1,0 +1,25 @@
+{
+  "model_version": "v2_per_login_attempt",
+  "features": [
+    "is_first_login",
+    "prev_login_count_log",
+    "ip_changed",
+    "is_new_ip",
+    "country_changed",
+    "is_new_country",
+    "asn_changed",
+    "is_new_asn",
+    "is_new_device",
+    "is_new_browser",
+    "is_new_os",
+    "hour_deviation",
+    "time_since_last_login_log",
+    "prev_failed_flag",
+    "prev_failure_rate",
+    "logins_last_1h_log",
+    "logins_last_24h_log"
+  ],
+  "threshold_f1_max": 0.216630756855011,
+  "threshold_top_1pct_faceid": 0.13353973627090454,
+  "recommended_beeflow_threshold": 0.13353973627090454
+}

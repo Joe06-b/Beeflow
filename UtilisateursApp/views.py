@@ -5,7 +5,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.urls import reverse_lazy, reverse
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, F
 from django.utils import timezone
 from datetime import timedelta
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
@@ -18,6 +18,9 @@ from .models import (
     Responsable,
     HistoriqueUtilisateur,
     ActionHistoriqueUtilisateur,
+    EvenementSecurite,
+    StatutEvenementSecurite,
+    AppareilBloque,
 )
 
 
@@ -34,6 +37,8 @@ def _valeurs_historiques_utilisateur(u):
     }
 from .forms import UtilisateurCreationForm, UtilisateurChangeForm, PremiereConnexionForm,BeeFlowAuthenticationForm,ModifierMonCompteForm
 from .face_utils import process_and_encode_face, authenticate_face
+from .ia.detector import evaluate_login
+from .ia.history import record_login_success, record_login_failure, hash_ip
 from django.views.decorators.http import require_POST
 from django.contrib.auth.views import LoginView as DjangoLoginView
 from .mixins import AdminRequisMixin
@@ -480,6 +485,129 @@ class HistoriqueUtilisateurDeleteView(DeleteView):
         return redirect('utilisateurs:historique')
 
 
+# 7. Dashboard & détail BeeFlow Security (connexions suspectes)
+class SecuriteDashboardView(ListView):
+    model = EvenementSecurite
+    template_name = 'backoffice/Utilisateurs/securite.html'
+    context_object_name = 'evenements'
+    paginate_by = 15
+    extra_context = {
+        'active_page': 'utilisateurs',
+        'page_title': 'Sécurité & Connexions suspectes',
+        'onglet': 'securite',
+        'statuts_securite': StatutEvenementSecurite.choices,
+    }
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        q = self.request.GET.get('q', '').strip()
+        statut = self.request.GET.get('statut', '').strip()
+        periode = self.request.GET.get('periode', '').strip()
+        risque = self.request.GET.get('risque', '').strip()
+        if q:
+            queryset = queryset.filter(
+                Q(nom_utilisateur__icontains=q)
+                | Q(navigateur__icontains=q)
+                | Q(os__icontains=q)
+            )
+        if statut:
+            queryset = queryset.filter(statut=statut)
+        if periode == '1h':
+            queryset = queryset.filter(date_evenement__gte=timezone.now() - timedelta(hours=1))
+        elif periode == '24h':
+            queryset = queryset.filter(date_evenement__gte=timezone.now() - timedelta(hours=24))
+        elif periode == '7j':
+            queryset = queryset.filter(date_evenement__gte=timezone.now() - timedelta(days=7))
+        elif periode == '30j':
+            queryset = queryset.filter(date_evenement__gte=timezone.now() - timedelta(days=30))
+        if risque == 'eleve':
+            queryset = queryset.filter(score__isnull=False, seuil__isnull=False, score__gte=F('seuil'))
+        elif risque == 'normal':
+            queryset = queryset.filter(score__isnull=False, seuil__isnull=False, score__lt=F('seuil'))
+        elif risque == 'indisponible':
+            queryset = queryset.filter(score__isnull=True)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        all_events = EvenementSecurite.objects.all()
+        total = all_events.count()
+        suspects = all_events.exclude(statut=StatutEvenementSecurite.NORMAL).count()
+        valides = all_events.filter(statut=StatutEvenementSecurite.VALIDEE_FACEID).count()
+        refuses = all_events.filter(
+            statut__in=[
+                StatutEvenementSecurite.REFUSEE_FACEID,
+                StatutEvenementSecurite.REFUSEE_SANS_FACEID,
+                StatutEvenementSecurite.EXPIREE,
+            ]
+        ).count()
+        context['stats_securite'] = {
+            'total': total,
+            'suspects': suspects,
+            'valides': valides,
+            'refuses': refuses,
+            'normaux': all_events.filter(statut=StatutEvenementSecurite.NORMAL).count(),
+        }
+        params = self.request.GET.copy()
+        params.pop('page', None)
+        context['params'] = params.urlencode()
+        blocked_set = set(
+            AppareilBloque.objects.values_list('ip_hash', 'navigateur', 'os', 'appareil')
+        )
+        for ev in context['evenements']:
+            ev.is_device_blocked = (ev.ip_hash, ev.navigateur, ev.os, ev.appareil) in blocked_set
+        return context
+
+
+@require_POST
+def securite_autoriser_view(request, pk):
+    ev = get_object_or_404(EvenementSecurite, pk=pk)
+    if ev.statut == StatutEvenementSecurite.EN_ATTENTE_FACEID:
+        ev.statut = StatutEvenementSecurite.AUTORISEE_ADMIN
+        ev.save(update_fields=['statut'])
+        messages.success(request, f"Connexion de {ev.nom_utilisateur} autorisée sans Face ID.")
+    return redirect('utilisateurs:securite')
+
+
+@require_POST
+def securite_basculer_blocage_appareil_view(request, pk):
+    ev = get_object_or_404(EvenementSecurite, pk=pk)
+    appareil, created = AppareilBloque.objects.get_or_create(
+        ip_hash=ev.ip_hash,
+        navigateur=ev.navigateur,
+        os=ev.os,
+        appareil=ev.appareil,
+    )
+    if created:
+        if ev.statut == StatutEvenementSecurite.EN_ATTENTE_FACEID:
+            ev.statut = StatutEvenementSecurite.APPAREIL_BLOQUE
+            ev.save(update_fields=['statut'])
+        messages.warning(request, f"Appareil de {ev.nom_utilisateur} bloqué.")
+    else:
+        appareil.delete()
+        messages.success(request, f"Appareil de {ev.nom_utilisateur} réactivé.")
+    return redirect('utilisateurs:securite')
+
+
+@require_POST
+def securite_supprimer_view(request, pk):
+    ev = get_object_or_404(EvenementSecurite, pk=pk)
+    ev.delete()
+    messages.success(request, "Tentative de connexion supprimée.")
+    return redirect('utilisateurs:securite')
+
+
+class SecuriteDetailView(DetailView):
+    model = EvenementSecurite
+    template_name = 'backoffice/Utilisateurs/securite_detail.html'
+    context_object_name = 'evenement'
+    extra_context = {
+        'active_page': 'utilisateurs',
+        'page_title': 'Détail de la connexion',
+        'onglet': 'securite',
+    }
+
+
 
 @login_required
 def dispatch_apres_connexion(request):
@@ -508,16 +636,22 @@ def premiere_connexion_view(request):
             form.save()
 
             face_data = form.cleaned_data.get('face_data')
+            success, msg, payload = process_and_encode_face(face_data)
 
-            if face_data:
-                success, msg, payload = process_and_encode_face(face_data)
+            if not success:
+                messages.error(request, msg)
+                return render(
+                    request,
+                    'registration/premiere_connexion.html',
+                    {
+                        'form': form,
+                        'utilisateur': user,
+                        'page_title': 'Première connexion'
+                    }
+                )
 
-                if success:
-                    user.face_encoding = payload
-                    user.face_configured = True
-                else:
-                    messages.warning(request, msg)
-
+            user.face_encoding = payload
+            user.face_configured = True
             user.premiere_connexion = False
             user.save()
 
@@ -559,12 +693,48 @@ def login_face_api(request):
             'error': 'Aucune image reçue.'
         }, status=400)
 
-    users_with_face = Utilisateur.objects.filter(
-        statut='actif',
-        is_active=True,
-        face_configured=True,
-        premiere_connexion=False
-    )
+    pending_user_id = request.session.get('ato_pending_user_id')
+    is_ato_challenge = pending_user_id is not None
+
+    if is_ato_challenge:
+        expires_at = request.session.get('ato_pending_expires_at', 0)
+        attempts = int(request.session.get('ato_pending_attempts', 0))
+        if timezone.now().timestamp() > expires_at:
+            event_id = request.session.get('ato_pending_event_id')
+            if event_id:
+                EvenementSecurite.objects.filter(pk=event_id).update(statut=StatutEvenementSecurite.EXPIREE)
+            for k in list(request.session.keys()):
+                if k.startswith('ato_pending_'):
+                    request.session.pop(k, None)
+            return JsonResponse({
+                'success': False,
+                'error': 'Le délai de vérification Face ID a expiré. Veuillez vous reconnecter.'
+            }, status=403)
+        if attempts >= 5:
+            event_id = request.session.get('ato_pending_event_id')
+            if event_id:
+                EvenementSecurite.objects.filter(pk=event_id).update(statut=StatutEvenementSecurite.REFUSEE_FACEID)
+            for k in list(request.session.keys()):
+                if k.startswith('ato_pending_'):
+                    request.session.pop(k, None)
+            return JsonResponse({
+                'success': False,
+                'error': 'Trop de tentatives Face ID échouées. Veuillez vous reconnecter.'
+            }, status=429)
+
+        users_with_face = Utilisateur.objects.filter(
+            pk=pending_user_id,
+            statut='actif',
+            is_active=True,
+            face_configured=True,
+        )
+    else:
+        users_with_face = Utilisateur.objects.filter(
+            statut='actif',
+            is_active=True,
+            face_configured=True,
+            premiere_connexion=False
+        )
 
     matched_user, score, message = authenticate_face(
         image_base64,
@@ -573,17 +743,39 @@ def login_face_api(request):
     )
 
     if matched_user is None:
+        if is_ato_challenge:
+            request.session['ato_pending_attempts'] = int(request.session.get('ato_pending_attempts', 0)) + 1
+            pending_u = Utilisateur.objects.filter(pk=pending_user_id).first()
+            if pending_u:
+                record_login_failure(pending_u.username)
+            event_id = request.session.get('ato_pending_event_id')
+            if event_id:
+                EvenementSecurite.objects.filter(pk=event_id).update(statut=StatutEvenementSecurite.REFUSEE_FACEID)
         return JsonResponse({
             'success': False,
             'error': message
         })
 
+    remember_ato = request.session.get('ato_pending_remember', False)
+    pending_ctx = request.session.get('ato_pending_context')
+    pending_event_id = request.session.get('ato_pending_event_id')
+    if is_ato_challenge:
+        for k in list(request.session.keys()):
+            if k.startswith('ato_pending_'):
+                request.session.pop(k, None)
+        if pending_ctx:
+            record_login_success(matched_user, pending_ctx)
+        if pending_event_id:
+            EvenementSecurite.objects.filter(pk=pending_event_id).update(statut=StatutEvenementSecurite.VALIDEE_FACEID)
+
     auth_login(request, matched_user)
+    if is_ato_challenge:
+        request.session.set_expiry(86400 if remember_ato else 0)
 
     redirect_url = (
-        reverse('dashboard')
-        if matched_user.role == 'admin'
-        else reverse('espace')
+        reverse('premiere_connexion')
+        if matched_user.premiere_connexion
+        else (reverse('dashboard') if matched_user.role == 'admin' else reverse('espace'))
     )
 
     return JsonResponse({
@@ -596,11 +788,136 @@ def login_face_api(request):
 class BeeFlowLoginView(DjangoLoginView):
     template_name = 'registration/login.html'
     authentication_form = BeeFlowAuthenticationForm
+
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             return redirect('dispatch_connexion')
+        pending_id = request.session.get('ato_pending_user_id')
+        event_id = request.session.get('ato_pending_event_id')
+        if pending_id and event_id:
+            ev = EvenementSecurite.objects.filter(pk=event_id).first()
+            if ev and ev.statut == StatutEvenementSecurite.AUTORISEE_ADMIN:
+                user = Utilisateur.objects.filter(pk=pending_id, statut='actif', is_active=True).first()
+                remember_ato = request.session.get('ato_pending_remember', False)
+                pending_ctx = request.session.get('ato_pending_context')
+                for k in list(request.session.keys()):
+                    if k.startswith('ato_pending_'):
+                        request.session.pop(k, None)
+                if user:
+                    if pending_ctx:
+                        record_login_success(user, pending_ctx)
+                    auth_login(request, user)
+                    request.session.set_expiry(86400 if remember_ato else 0)
+                    return redirect('dispatch_connexion')
         return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        pending_id = self.request.session.get('ato_pending_user_id')
+        expires_at = self.request.session.get('ato_pending_expires_at', 0)
+        ato_active = bool(pending_id and timezone.now().timestamp() <= expires_at)
+        if pending_id and not ato_active:
+            for k in list(self.request.session.keys()):
+                if k.startswith('ato_pending_'):
+                    self.request.session.pop(k, None)
+        context['ato_challenge'] = ato_active
+        return context
+
     def form_valid(self, form):
+        user = form.get_user()
+        ato_result = evaluate_login(user, self.request)
+        ctx = ato_result["context"]
+        ip_h = hash_ip(ctx.get("ip", ""))
+
+        if AppareilBloque.objects.filter(
+            ip_hash=ip_h,
+            navigateur=ctx.get("browser", ""),
+            os=ctx.get("os", ""),
+            appareil=ctx.get("device", ""),
+        ).exists():
+            EvenementSecurite.objects.create(
+                utilisateur=user,
+                nom_utilisateur=user.username,
+                statut=StatutEvenementSecurite.APPAREIL_BLOQUE,
+                score=ato_result["score"],
+                seuil=ato_result["threshold"],
+                ip_hash=ip_h,
+                navigateur=ctx.get("browser", ""),
+                os=ctx.get("os", ""),
+                appareil=ctx.get("device", ""),
+                pays=ctx.get("pays_display", ""),
+                emplacement=ctx.get("emplacement_display", ""),
+                details_features=ato_result.get("features", {}),
+            )
+            messages.error(
+                self.request,
+                "Cet appareil est bloqué par l'administrateur."
+            )
+            return redirect('login')
+
+        if ato_result["is_suspicious"]:
+            if user.face_configured:
+                ev = EvenementSecurite.objects.create(
+                    utilisateur=user,
+                    nom_utilisateur=user.username,
+                    statut=StatutEvenementSecurite.EN_ATTENTE_FACEID,
+                    score=ato_result["score"],
+                    seuil=ato_result["threshold"],
+                    ip_hash=hash_ip(ctx.get("ip", "")),
+                    navigateur=ctx.get("browser", ""),
+                    os=ctx.get("os", ""),
+                    appareil=ctx.get("device", ""),
+                    pays=ctx.get("pays_display", ""),
+                    emplacement=ctx.get("emplacement_display", ""),
+                    details_features=ato_result.get("features", {}),
+                )
+                self.request.session['ato_pending_user_id'] = user.pk
+                self.request.session['ato_pending_event_id'] = ev.pk
+                self.request.session['ato_pending_remember'] = bool(self.request.POST.get('remember'))
+                self.request.session['ato_pending_expires_at'] = timezone.now().timestamp() + 300
+                self.request.session['ato_pending_attempts'] = 0
+                self.request.session['ato_pending_context'] = ctx
+                messages.error(
+                    self.request,
+                    "Connexion inhabituelle détectée. Veuillez confirmer votre identité via Face ID."
+                )
+                return redirect('login')
+            elif not user.premiere_connexion:
+                EvenementSecurite.objects.create(
+                    utilisateur=user,
+                    nom_utilisateur=user.username,
+                    statut=StatutEvenementSecurite.REFUSEE_SANS_FACEID,
+                    score=ato_result["score"],
+                    seuil=ato_result["threshold"],
+                    ip_hash=hash_ip(ctx.get("ip", "")),
+                    navigateur=ctx.get("browser", ""),
+                    os=ctx.get("os", ""),
+                    appareil=ctx.get("device", ""),
+                    pays=ctx.get("pays_display", ""),
+                    emplacement=ctx.get("emplacement_display", ""),
+                    details_features=ato_result.get("features", {}),
+                )
+                messages.error(
+                    self.request,
+                    "Connexion suspecte détectée et Face ID non configuré. Contactez l'administrateur."
+                )
+                return redirect('login')
+
+        EvenementSecurite.objects.create(
+            utilisateur=user,
+            nom_utilisateur=user.username,
+            statut=StatutEvenementSecurite.NORMAL,
+            score=ato_result["score"],
+            seuil=ato_result["threshold"],
+            ip_hash=hash_ip(ctx.get("ip", "")),
+            navigateur=ctx.get("browser", ""),
+            os=ctx.get("os", ""),
+            appareil=ctx.get("device", ""),
+            pays=ctx.get("pays_display", ""),
+            emplacement=ctx.get("emplacement_display", ""),
+            details_features=ato_result.get("features", {}),
+        )
+        record_login_success(user, ctx)
         if self.request.POST.get('remember'):
             self.request.session.set_expiry(86400)  # 24 heures
         else:
@@ -608,6 +925,8 @@ class BeeFlowLoginView(DjangoLoginView):
         return super().form_valid(form)
 
     def form_invalid(self, form):
+        username = self.request.POST.get('username', '').strip()
+        record_login_failure(username)
         messages.error(
             self.request,
             "Nom d'utilisateur ou mot de passe incorrect."
