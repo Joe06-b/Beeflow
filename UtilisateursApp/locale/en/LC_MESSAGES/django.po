@@ -455,3 +455,396 @@ msgstr "Admin"
 
 msgid "Responsable"
 msgstr "Manager"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+
+msgid "Bienvenue sur BeeFlow"
+msgstr "Welcome to BeeFlow"
+
+
+msgid "Voici l'état de votre rucher aujourd'hui."
+msgstr "Here is the state of your apiary today."
+
+
+msgid "Ruches enregistrées"
+msgstr "Registered hives"
+
+
+msgid "Contrôles à surveiller"
+msgstr "Checks to monitor"
+
+
+msgid "Production annuelle"
+msgstr "Annual production"
+
+
+msgid "Articles en stock"
+msgstr "Items in stock"
+
+
+msgid "Évolution de la production"
+msgstr "Production trend"
+
+
+msgid "Janvier"
+msgstr "January"
+
+
+msgid "Février"
+msgstr "February"
+
+
+msgid "Mars"
+msgstr "March"
+
+
+msgid "Avril"
+msgstr "April"
+
+
+msgid "Mai"
+msgstr "May"
+
+
+msgid "Juin"
+msgstr "June"
+
+
+msgid "Jan"
+msgstr "Jan"
+
+
+msgid "Fév"
+msgstr "Feb"
+
+
+msgid "Mar"
+msgstr "Mar"
+
+
+msgid "Avr"
+msgstr "Apr"
+
+
+msgid "Alertes récentes"
+msgstr "Recent alerts"
+
+
+msgid "Ruche R-02 : contrôle sanitaire en retard."
+msgstr "Hive R-02: health check overdue."
+
+
+msgid "Stock de traitement bientôt épuisé."
+msgstr "Treatment stock running low."
+
+
+msgid "Conditions environnementales favorables."
+msgstr "Favorable environmental conditions."
+
+
+msgid "Voir le suivi sanitaire"
+msgstr "View health monitoring"
+
+
+msgid "Dernières ruches enregistrées"
+msgstr "Latest registered hives"
+
+
+msgid "Code ruche"
+msgstr "Hive code"
+
+
+msgid "Population"
+msgstr "Population"
+
+
+msgid "Zone Nord"
+msgstr "Northern zone"
+
+
+msgid "Bon"
+msgstr "Good"
+
+
+msgid "Zone Sud"
+msgstr "Southern zone"
+
+
+msgid "À surveiller"
+msgstr "Needs monitoring"
+
+
+msgid "Zone Est"
+msgstr "Eastern zone"
+
+
+msgid "Menu principal"
+msgstr "Main menu"
+
+
+msgid "Modules"
+msgstr "Modules"
+
+
+msgid "Gestion des ruches"
+msgstr "Hive management"
+
+
+msgid "Environnement"
+msgstr "Environment"
+
+
+msgid "Suivi sanitaire"
+msgstr "Health monitoring"
+
+
+msgid "Production"
+msgstr "Production"
+
+
+msgid "Gestion du stock"
+msgstr "Stock management"
+
+
+msgid "Session"
+msgstr "Session"
+
+
+msgid "Se déconnecter"
+msgstr "Sign out"
+
+
+msgid "Ouvrir le menu"
+msgstr "Open menu"
+
+
+msgid "Modifier mon compte"
+msgstr "Edit my account"
+
+
+msgid "Supprimer mon compte"
+msgstr "Delete my account"
+
+
+msgid "Supprimer mon compte ?"
+msgstr "Delete my account?"
+
+
+msgid "Le compte <strong>%(nom)s</strong> sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration."
+msgstr "The <strong>%(nom)s</strong> account will be permanently deleted. You will be signed out and will no longer be able to access the administration."
+
+
+msgid "Confirmez avec votre mot de passe"
+msgstr "Confirm with your password"
+
+
+msgid "Mot de passe"
+msgstr "Password"
+
+
+msgid "Gérez vos informations personnelles."
+msgstr "Manage your personal information."
+
+
+msgid "Sélectionnez le sexe"
+msgstr "Select gender"
+
+
+msgid "Mot de passe actuel"
+msgstr "Current password"
+
+
+msgid "Obligatoire pour enregistrer"
+msgstr "Required to save"
+
+
+msgid "Nouveau mot de passe"
+msgstr "New password"
+
+
+msgid "Laisser vide pour le garder"
+msgstr "Leave blank to keep unchanged"
+
+
+msgid "Confirmer le mot de passe"
+msgstr "Confirm password"
+
+
+msgid "Retaper le nouveau mot de passe"
+msgstr "Re-enter new password"
+
+
+msgid "Fermer"
+msgstr "Close"
+
+
+msgid "administration"
+msgstr "admin console"
+
+
+msgid "Version 2.0"
+msgstr "Version 2.0"
+
+msgid "Le nom d'utilisateur est obligatoire."
+msgstr "Username is required."
+
+
+msgid "L'adresse e-mail n'est pas valide."
+msgstr "The email address is invalid."
+
+
+msgid "Le numéro de téléphone est obligatoire."
+msgstr "Phone number is required."
+
+
+msgid "Numéro de téléphone invalide (8 à 12 chiffres)."
+msgstr "Invalid phone number (8 to 12 digits)."
+
+
+msgid "La date de naissance est obligatoire."
+msgstr "Date of birth is required."
+
+
+msgid "Veuillez sélectionner le sexe."
+msgstr "Please select a gender."
+
+
+msgid "Saisissez votre mot de passe actuel pour enregistrer."
+msgstr "Enter your current password to save."
+
+
+msgid "Le nouveau mot de passe doit contenir au moins 8 caractères."
+msgstr "The new password must contain at least 8 characters."
+
+
+msgid "Les deux nouveaux mots de passe ne sont pas identiques."
+msgstr "The two new passwords do not match."
+
+msgid "Le compte"
+msgstr "The account"
+
+
+msgid "sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration."
+msgstr "will be permanently deleted. You will be signed out and will no longer be able to access the administration."
+
+msgid "Indicateurs clés"
+msgstr "Key metrics"
+
+msgid "Effectif par rôle"
+msgstr "Users by role"
+
+msgid "Effectif par statut"
+msgstr "Users by status"
+
+msgid "Nouvelles inscriptions par mois"
+msgstr "New registrations per month"
+
+msgid "Aucun utilisateur récent"
+msgstr "No recent users"
+
+msgid "Les indicateurs et graphiques apparaîtront dès qu'un premier utilisateur sera inscrit."
+msgstr "Metrics and charts will appear after the first user registers."
+
+msgid "Responsables"
+msgstr "Managers"
+
+msgid "Administrateurs"
+msgstr "Administrators"
+
+msgid "Actifs"
+msgstr "Active"
+
+msgid "Inactifs"
+msgstr "Inactive"
+
+msgid "Suspendus"
+msgstr "Suspended"
+
+msgid "Hommes"
+msgstr "Men"
+
+msgid "Femmes"
+msgstr "Women"
+
+msgid "Non spécifié"
+msgstr "Unspecified"
+
+msgid "Utilisateurs"
+msgstr "Users"
+
+msgid "Comptes"
+msgstr "Accounts"
+
+msgid "Inscriptions"
+msgstr "Registrations"
+
+msgid "Débutant"
+msgstr "Beginner"
+
+msgid "Intermédiaire"
+msgstr "Intermediate"
+
+msgid "Expérimenté"
+msgstr "Experienced"
+
+msgid "Juil"
+msgstr "Jul"
+
+msgid "Août"
+msgstr "Aug"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Oct"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Déc"
+msgstr "Dec"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Voir les champs modifiés"
+msgstr "View changed fields"
+
+msgid "Le compte utilisateur a été ajouté à la gestion."
+msgstr "The user account was added to management."
+
+msgid "Le compte utilisateur a été supprimé de la gestion."
+msgstr "The user account was removed from management."
+
+msgid "Aucun historique"
+msgstr "No history"
+
+msgid "Les futures créations, modifications et suppressions apparaîtront ici."
+msgstr "Future creations, updates, and deletions will appear here."
+
+msgid "Supprimer cette entrée"
+msgstr "Delete this entry"
+
+msgid "Supprimer l’entrée de l’historique"
+msgstr "Delete this history entry"
+
+msgid "Pagination de l’historique"
+msgstr "History pagination"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Système"
+msgstr "System"
+
+msgid "Supprimer un utilisateur"
+msgstr "Delete a user"
+
+msgid "Fil d’Ariane"
+msgstr "Breadcrumb"
+
+msgid "Cette action est définitive et irréversible. L'accès au compte sera immédiatement révoqué et toutes les informations associées seront supprimées."
+msgstr "This action is final and irreversible. Account access will be revoked immediately and all associated information will be deleted."

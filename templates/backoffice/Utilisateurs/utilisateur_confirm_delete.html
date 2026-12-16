@@ -1,7 +1,7 @@
 {% extends "layouts/base_backoffice.html" %}
 {% load static i18n %}
 
-{% block title %}BeeFlow | Supprimer un utilisateur — {{ utilisateur.username }}{% endblock %}
+{% block title %}BeeFlow | {% translate "Supprimer un utilisateur" %} — {{ utilisateur.username }}{% endblock %}
 
 {% block extra_css %}
 {% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
@@ -16,9 +16,9 @@
 </section>
 
 <!-- Fil d'Ariane -->
-<nav class="breadcrumb user-bo-crumb" aria-label="Fil d'Ariane">
+<nav class="breadcrumb user-bo-crumb" aria-label="{% translate 'Fil d’Ariane' %}">
     <a href="{% url 'utilisateurs:liste' %}">
-        {% include "includes/icon.html" with i="arrow-left" %} Gestion des utilisateurs
+        {% include "includes/icon.html" with i="arrow-left" %} {% translate "Gestion des utilisateurs" %}
     </a>
 </nav>
 
@@ -31,7 +31,7 @@
 
     <h1>{% translate "Supprimer cet utilisateur ?" %}</h1>
     <p class="muted">
-        Cette action est définitive et irréversible. L'accès au compte sera immédiatement révoqué et toutes les informations associées seront supprimées.
+        {% translate "Cette action est définitive et irréversible. L'accès au compte sera immédiatement révoqué et toutes les informations associées seront supprimées." %}
     </p>
 
     <div class="user-confirm-summary">

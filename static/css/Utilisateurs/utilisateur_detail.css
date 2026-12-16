@@ -319,3 +319,9 @@ html[data-ss-theme="dark"] .user-fact-item .badge.is-warn,
 html[data-ss-theme="dark"] .user-fact-item .badge.is-warn span {
     color: #F7D57F !important;
 }
+
+html[data-ss-theme="dark"] .user-fact-item .badge.lvl-actif {
+    background: #1C3322 !important;
+    color: #B5F0C5 !important;
+    border: 1px solid #386344;
+}

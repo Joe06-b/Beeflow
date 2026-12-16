@@ -40,37 +40,43 @@
         <div class="rch-history-marker">{% include "includes/icon.html" with i="history" %}</div>
         <div class="rch-history-main">
           <header>
-            <div><strong>{{ entree.nom_utilisateur }}</strong><span class="badge rch-history-action is-{{ entree.action }}">{{ entree.get_action_display }}</span></div>
+            <div><strong>{{ entree.nom_utilisateur }}</strong><span class="badge rch-history-action is-{{ entree.action }}">{% translate entree.get_action_display %}</span></div>
             <div class="rch-history-tools">
-              <time datetime="{{ entree.date_modification|date:'c' }}">{{ entree.date_modification|date:"d/m/Y à H:i" }}</time>
+              <time datetime="{{ entree.date_modification|date:'c' }}">{{ entree.date_modification|date:"d/m/Y H:i" }}</time>
               <form method="post" action="{% url 'utilisateurs:supprimer_historique' entree.pk %}" style="display:inline;">
                 {% csrf_token %}
-                <button type="submit" class="icon-btn danger" title="Supprimer cette entrée" aria-label="Supprimer l'entrée d'historique de {{ entree.nom_utilisateur }}">{% include "includes/icon.html" with i="trash" %}</button>
+                <button type="submit" class="icon-btn danger" title="{% translate 'Supprimer cette entrée' %}" aria-label="{% translate 'Supprimer l’entrée de l’historique' %} {{ entree.nom_utilisateur }}">{% include "includes/icon.html" with i="trash" %}</button>
               </form>
             </div>
           </header>
-          <p class="rch-history-author">Par {{ entree.auteur }}</p>
+          <p class="rch-history-author">{% translate "Par" %} {% if entree.auteur == "Système" %}{% translate "Système" %}{% else %}{{ entree.auteur }}{% endif %}</p>
           {% if entree.action == "modification" and entree.changements %}
           <details>
-            <summary>Voir les champs modifiés ({{ entree.changements|length }})</summary>
+            <summary>{% translate "Voir les champs modifiés" %} ({{ entree.changements|length }})</summary>
             <dl class="rch-history-changes">
               {% for champ, changement in entree.changements.items %}
-              <div><dt>{{ changement.label }}</dt><dd><del>{{ changement.avant|default:"—" }}</del><span aria-hidden="true">→</span><ins>{{ changement.apres|default:"—" }}</ins></dd></div>
+              <div><dt>{% translate changement.label %}</dt><dd>
+                {% with avant=changement.avant|default:"—" apres=changement.apres|default:"—" %}
+                <del>{% if champ == "role" or champ == "statut" or champ == "sexe" %}{% translate avant %}{% else %}{{ avant }}{% endif %}</del>
+                <span aria-hidden="true">→</span>
+                <ins>{% if champ == "role" or champ == "statut" or champ == "sexe" %}{% translate apres %}{% else %}{{ apres }}{% endif %}</ins>
+                {% endwith %}
+              </dd></div>
               {% endfor %}
             </dl>
           </details>
-          {% elif entree.action == "ajout" %}<p>Le compte utilisateur a été ajouté à la gestion.</p>
-          {% else %}<p>Le compte utilisateur a été supprimé de la gestion.</p>{% endif %}
+          {% elif entree.action == "ajout" %}<p>{% translate "Le compte utilisateur a été ajouté à la gestion." %}</p>
+          {% else %}<p>{% translate "Le compte utilisateur a été supprimé de la gestion." %}</p>{% endif %}
         </div>
       </article>
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty"><span class="hex">{% include "includes/icon.html" with i="history" %}</span><h3>Aucun historique</h3><p>Les futures créations, modifications et suppressions apparaîtront ici.</p></div>
+    <div class="empty"><span class="hex">{% include "includes/icon.html" with i="history" %}</span><h3>{% translate "Aucun historique" %}</h3><p>{% translate "Les futures créations, modifications et suppressions apparaîtront ici." %}</p></div>
   {% endif %}
 
   {% if page_obj.has_other_pages %}
-  <nav class="pagination" aria-label="Pagination de l'historique">
+  <nav class="pagination" aria-label="{% translate 'Pagination de l’historique' %}">
     {% if page_obj.has_previous %}<a href="?{% if params %}{{ params }}&{% endif %}page={{ page_obj.previous_page_number }}">{% include "includes/icon.html" with i="chevron-left" %}</a>{% endif %}
     <span class="is-current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
     {% if page_obj.has_next %}<a href="?{% if params %}{{ params }}&{% endif %}page={{ page_obj.next_page_number }}">{% include "includes/icon.html" with i="chevron-right" %}</a>{% endif %}

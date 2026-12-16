@@ -455,3 +455,396 @@ msgstr "مدير"
 
 msgid "Responsable"
 msgstr "مسؤول"
+
+msgid "Tableau de bord"
+msgstr "لوحة التحكم"
+
+
+msgid "Bienvenue sur BeeFlow"
+msgstr "مرحبًا بك في BeeFlow"
+
+
+msgid "Voici l'état de votre rucher aujourd'hui."
+msgstr "إليك حالة منحلك اليوم."
+
+
+msgid "Ruches enregistrées"
+msgstr "خلايا مسجلة"
+
+
+msgid "Contrôles à surveiller"
+msgstr "فحوصات تتطلب المتابعة"
+
+
+msgid "Production annuelle"
+msgstr "الإنتاج السنوي"
+
+
+msgid "Articles en stock"
+msgstr "عناصر في المخزون"
+
+
+msgid "Évolution de la production"
+msgstr "تطور الإنتاج"
+
+
+msgid "Janvier"
+msgstr "يناير"
+
+
+msgid "Février"
+msgstr "فبراير"
+
+
+msgid "Mars"
+msgstr "مارس"
+
+
+msgid "Avril"
+msgstr "أبريل"
+
+
+msgid "Mai"
+msgstr "مايو"
+
+
+msgid "Juin"
+msgstr "يونيو"
+
+
+msgid "Jan"
+msgstr "يناير"
+
+
+msgid "Fév"
+msgstr "فبراير"
+
+
+msgid "Mar"
+msgstr "مارس"
+
+
+msgid "Avr"
+msgstr "أبريل"
+
+
+msgid "Alertes récentes"
+msgstr "التنبيهات الأخيرة"
+
+
+msgid "Ruche R-02 : contrôle sanitaire en retard."
+msgstr "الخلية R-02: تأخر موعد الفحص الصحي."
+
+
+msgid "Stock de traitement bientôt épuisé."
+msgstr "مخزون العلاج على وشك النفاد."
+
+
+msgid "Conditions environnementales favorables."
+msgstr "الظروف البيئية ملائمة."
+
+
+msgid "Voir le suivi sanitaire"
+msgstr "عرض المتابعة الصحية"
+
+
+msgid "Dernières ruches enregistrées"
+msgstr "أحدث الخلايا المسجلة"
+
+
+msgid "Code ruche"
+msgstr "رمز الخلية"
+
+
+msgid "Population"
+msgstr "عدد النحل"
+
+
+msgid "Zone Nord"
+msgstr "المنطقة الشمالية"
+
+
+msgid "Bon"
+msgstr "جيد"
+
+
+msgid "Zone Sud"
+msgstr "المنطقة الجنوبية"
+
+
+msgid "À surveiller"
+msgstr "تتطلب المتابعة"
+
+
+msgid "Zone Est"
+msgstr "المنطقة الشرقية"
+
+
+msgid "Menu principal"
+msgstr "القائمة الرئيسية"
+
+
+msgid "Modules"
+msgstr "الوحدات"
+
+
+msgid "Gestion des ruches"
+msgstr "إدارة الخلايا"
+
+
+msgid "Environnement"
+msgstr "البيئة"
+
+
+msgid "Suivi sanitaire"
+msgstr "المتابعة الصحية"
+
+
+msgid "Production"
+msgstr "الإنتاج"
+
+
+msgid "Gestion du stock"
+msgstr "إدارة المخزون"
+
+
+msgid "Session"
+msgstr "الجلسة"
+
+
+msgid "Se déconnecter"
+msgstr "تسجيل الخروج"
+
+
+msgid "Ouvrir le menu"
+msgstr "فتح القائمة"
+
+
+msgid "Modifier mon compte"
+msgstr "تعديل حسابي"
+
+
+msgid "Supprimer mon compte"
+msgstr "حذف حسابي"
+
+
+msgid "Supprimer mon compte ?"
+msgstr "هل تريد حذف حسابك؟"
+
+
+msgid "Le compte <strong>%(nom)s</strong> sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration."
+msgstr "سيتم حذف حساب <strong>%(nom)s</strong> نهائيًا. سيتم تسجيل خروجك ولن تتمكن من الوصول إلى الإدارة بعد ذلك."
+
+
+msgid "Confirmez avec votre mot de passe"
+msgstr "أكّد باستخدام كلمة المرور"
+
+
+msgid "Mot de passe"
+msgstr "كلمة المرور"
+
+
+msgid "Gérez vos informations personnelles."
+msgstr "أدِر معلوماتك الشخصية."
+
+
+msgid "Sélectionnez le sexe"
+msgstr "اختر الجنس"
+
+
+msgid "Mot de passe actuel"
+msgstr "كلمة المرور الحالية"
+
+
+msgid "Obligatoire pour enregistrer"
+msgstr "مطلوب للحفظ"
+
+
+msgid "Nouveau mot de passe"
+msgstr "كلمة المرور الجديدة"
+
+
+msgid "Laisser vide pour le garder"
+msgstr "اتركه فارغًا للإبقاء عليه"
+
+
+msgid "Confirmer le mot de passe"
+msgstr "تأكيد كلمة المرور"
+
+
+msgid "Retaper le nouveau mot de passe"
+msgstr "أعد إدخال كلمة المرور الجديدة"
+
+
+msgid "Fermer"
+msgstr "إغلاق"
+
+
+msgid "administration"
+msgstr "الإدارة"
+
+
+msgid "Version 2.0"
+msgstr "الإصدار 2.0"
+
+msgid "Le nom d'utilisateur est obligatoire."
+msgstr "اسم المستخدم مطلوب."
+
+
+msgid "L'adresse e-mail n'est pas valide."
+msgstr "عنوان البريد الإلكتروني غير صالح."
+
+
+msgid "Le numéro de téléphone est obligatoire."
+msgstr "رقم الهاتف مطلوب."
+
+
+msgid "Numéro de téléphone invalide (8 à 12 chiffres)."
+msgstr "رقم الهاتف غير صالح (من 8 إلى 12 رقمًا)."
+
+
+msgid "La date de naissance est obligatoire."
+msgstr "تاريخ الميلاد مطلوب."
+
+
+msgid "Veuillez sélectionner le sexe."
+msgstr "يرجى اختيار الجنس."
+
+
+msgid "Saisissez votre mot de passe actuel pour enregistrer."
+msgstr "أدخل كلمة المرور الحالية للحفظ."
+
+
+msgid "Le nouveau mot de passe doit contenir au moins 8 caractères."
+msgstr "يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل."
+
+
+msgid "Les deux nouveaux mots de passe ne sont pas identiques."
+msgstr "كلمتا المرور الجديدتان غير متطابقتين."
+
+msgid "Le compte"
+msgstr "الحساب"
+
+
+msgid "sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration."
+msgstr "سيتم حذفه نهائيًا. سيتم تسجيل خروجك ولن تتمكن من الوصول إلى الإدارة بعد ذلك."
+
+msgid "Indicateurs clés"
+msgstr "المؤشرات الرئيسية"
+
+msgid "Effectif par rôle"
+msgstr "عدد المستخدمين حسب الدور"
+
+msgid "Effectif par statut"
+msgstr "عدد المستخدمين حسب الحالة"
+
+msgid "Nouvelles inscriptions par mois"
+msgstr "التسجيلات الجديدة حسب الشهر"
+
+msgid "Aucun utilisateur récent"
+msgstr "لا يوجد مستخدمون حديثًا"
+
+msgid "Les indicateurs et graphiques apparaîtront dès qu'un premier utilisateur sera inscrit."
+msgstr "ستظهر المؤشرات والرسوم البيانية بعد تسجيل أول مستخدم."
+
+msgid "Responsables"
+msgstr "المسؤولون"
+
+msgid "Administrateurs"
+msgstr "المديرون"
+
+msgid "Actifs"
+msgstr "النشطون"
+
+msgid "Inactifs"
+msgstr "غير النشطين"
+
+msgid "Suspendus"
+msgstr "الموقوفون"
+
+msgid "Hommes"
+msgstr "الرجال"
+
+msgid "Femmes"
+msgstr "النساء"
+
+msgid "Non spécifié"
+msgstr "غير محدد"
+
+msgid "Utilisateurs"
+msgstr "المستخدمون"
+
+msgid "Comptes"
+msgstr "الحسابات"
+
+msgid "Inscriptions"
+msgstr "التسجيلات"
+
+msgid "Débutant"
+msgstr "مبتدئ"
+
+msgid "Intermédiaire"
+msgstr "متوسط"
+
+msgid "Expérimenté"
+msgstr "ذو خبرة"
+
+msgid "Juil"
+msgstr "يوليو"
+
+msgid "Août"
+msgstr "أغسطس"
+
+msgid "Sep"
+msgstr "سبتمبر"
+
+msgid "Oct"
+msgstr "أكتوبر"
+
+msgid "Nov"
+msgstr "نوفمبر"
+
+msgid "Déc"
+msgstr "ديسمبر"
+
+msgid "Par"
+msgstr "بواسطة"
+
+msgid "Voir les champs modifiés"
+msgstr "عرض الحقول المعدلة"
+
+msgid "Le compte utilisateur a été ajouté à la gestion."
+msgstr "تمت إضافة حساب المستخدم إلى الإدارة."
+
+msgid "Le compte utilisateur a été supprimé de la gestion."
+msgstr "تمت إزالة حساب المستخدم من الإدارة."
+
+msgid "Aucun historique"
+msgstr "لا يوجد سجل"
+
+msgid "Les futures créations, modifications et suppressions apparaîtront ici."
+msgstr "ستظهر هنا عمليات الإنشاء والتعديل والحذف المستقبلية."
+
+msgid "Supprimer cette entrée"
+msgstr "حذف هذا السجل"
+
+msgid "Supprimer l’entrée de l’historique"
+msgstr "حذف سجل المستخدم"
+
+msgid "Pagination de l’historique"
+msgstr "ترقيم صفحات السجل"
+
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+msgid "Système"
+msgstr "النظام"
+
+msgid "Supprimer un utilisateur"
+msgstr "حذف مستخدم"
+
+msgid "Fil d’Ariane"
+msgstr "مسار التنقل"
+
+msgid "Cette action est définitive et irréversible. L'accès au compte sera immédiatement révoqué et toutes les informations associées seront supprimées."
+msgstr "هذا الإجراء نهائي ولا رجعة فيه. سيتم إلغاء الوصول إلى الحساب فورًا وحذف جميع المعلومات المرتبطة به."

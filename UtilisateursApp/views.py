@@ -7,6 +7,7 @@ from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from django.db import transaction
 from django.db.models import Count, Q, F
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from datetime import timedelta
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
@@ -289,7 +290,7 @@ class UtilisateurStatistiquesView(TemplateView):
         # Évolution mensuelle sur les 6 derniers mois
         evolution_labels = []
         evolution_data = []
-        mois_fr = ["", "Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
+        noms_mois = ["", _("Jan"), _("Fév"), _("Mar"), _("Avr"), _("Mai"), _("Juin"), _("Juil"), _("Août"), _("Sep"), _("Oct"), _("Nov"), _("Déc")]
         for i in range(5, -1, -1):
             annee = now.year
             mois = now.month - i
@@ -303,7 +304,7 @@ class UtilisateurStatistiquesView(TemplateView):
                 fin_mois = timezone.datetime(annee, mois + 1, 1, tzinfo=timezone.get_current_timezone())
 
             nb = Utilisateur.objects.filter(created_at__gte=debut_mois, created_at__lt=fin_mois).count()
-            evolution_labels.append(f"{mois_fr[mois]} {annee}")
+            evolution_labels.append(f"{noms_mois[mois]} {annee}")
             evolution_data.append(nb)
 
         # Spécialités d'apiculteurs
@@ -316,9 +317,9 @@ class UtilisateurStatistiquesView(TemplateView):
             if r.niveau_experience in exp_dict:
                 exp_dict[r.niveau_experience] += 1
         niveaux_exp = [
-            {'nom': 'Débutant', 'nb': exp_dict['debutant']},
-            {'nom': 'Intermédiaire', 'nb': exp_dict['intermediaire']},
-            {'nom': 'Expérimenté', 'nb': exp_dict['experimente']},
+            {'nom': _('Débutant'), 'nb': exp_dict['debutant']},
+            {'nom': _('Intermédiaire'), 'nb': exp_dict['intermediaire']},
+            {'nom': _('Expérimenté'), 'nb': exp_dict['experimente']},
         ]
 
         derniers = Utilisateur.objects.order_by('-created_at')[:6]
@@ -344,15 +345,15 @@ class UtilisateurStatistiquesView(TemplateView):
 
         graphiques = {
             'roles': {
-                'labels': ['Apiculteurs', 'Responsables', 'Administrateurs'],
+                'labels': [_('Apiculteurs'), _('Responsables'), _('Administrateurs')],
                 'data': [nb_apiculteurs, nb_responsables, nb_admins],
             },
             'statuts': {
-                'labels': ['Actifs', 'Inactifs', 'Suspendus'],
+                'labels': [_('Actifs'), _('Inactifs'), _('Suspendus')],
                 'data': [nb_actifs, nb_inactifs, nb_suspendus],
             },
             'sexes': {
-                'labels': ['Hommes', 'Femmes', 'Non spécifié'],
+                'labels': [_('Hommes'), _('Femmes'), _('Non spécifié')],
                 'data': [nb_hommes, nb_femmes, nb_non_specifie],
             },
             'evolution': {

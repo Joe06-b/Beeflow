@@ -230,6 +230,31 @@
     border: 1px solid #DDD0F3;
 }
 
+/* Lisibilité des rôles en arabe, particulièrement en thème sombre. */
+html[dir="rtl"] .role-badge {
+    padding: 5px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+html[data-ss-theme="dark"] .role-badge.role-admin {
+    background: #33260E;
+    color: #FFDA83;
+    border-color: #856625;
+}
+
+html[data-ss-theme="dark"] .role-badge.role-apiculteur {
+    background: #153325;
+    color: #B5F0C5;
+    border-color: #386344;
+}
+
+html[data-ss-theme="dark"] .role-badge.role-responsable {
+    background: #2D2145;
+    color: #D7C2FF;
+    border-color: #614A88;
+}
+
 /* ---------- Actions ---------- */
 .actions {
     display: flex;
