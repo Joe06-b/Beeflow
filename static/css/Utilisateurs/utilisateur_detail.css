@@ -274,3 +274,48 @@
 .btn-ghost:hover {
     background: var(--wax);
 }
+
+html[data-ss-theme="dark"] .user-detail-item,
+html[data-ss-theme="dark"] .detail-item,
+html[data-ss-theme="dark"] .user-info-box {
+    background: #261C14 !important;
+    border-color: #3A2C1E !important;
+    color: #F5EFE6 !important;
+}
+
+html[data-ss-theme="dark"] .user-detail-item dd,
+html[data-ss-theme="dark"] .detail-item dd {
+    color: #F5EFE6 !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item {
+    background: #261C14 !important;
+    border-color: #3A2C1E !important;
+    color: #F5EFE6 !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item .fact-value,
+html[data-ss-theme="dark"] .user-fact-item span {
+    color: #F5EFE6 !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item .badge,
+html[data-ss-theme="dark"] .user-fact-item .role-badge,
+html[data-ss-theme="dark"] .user-fact-item .badge span {
+    color: #2B1B0F !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item .badge.is-good,
+html[data-ss-theme="dark"] .user-fact-item .badge.is-good span {
+    color: #A3D9AC !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item .badge.is-bad,
+html[data-ss-theme="dark"] .user-fact-item .badge.is-bad span {
+    color: #F8B4AC !important;
+}
+
+html[data-ss-theme="dark"] .user-fact-item .badge.is-warn,
+html[data-ss-theme="dark"] .user-fact-item .badge.is-warn span {
+    color: #F7D57F !important;
+}

@@ -1,35 +1,36 @@
 {% extends "layouts/base_backoffice.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Sécurité & Connexions suspectes | BeeFlow administration{% endblock %}
+{% block title %}{% translate "Sécurité & Connexions suspectes" %} | BeeFlow{% endblock %}
 {% block extra_css %}
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
 <link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_list.css' %}">
 <link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_securite.css' %}">
 {% endblock %}
 
 {% block content %}
 <section class="welcome">
-    <h1>Gestion des utilisateurs</h1>
-    <p>Surveillance des connexions, détection d'anomalies ATO et vérifications Face ID.</p>
+    <h1>{% translate "Gestion des utilisateurs" %}</h1>
+    <p>{% translate "Surveillance des connexions, détection d'anomalies ATO et vérifications Face ID." %}</p>
 </section>
 
 {% include "backoffice/Utilisateurs/_onglets.html" with onglet="securite" %}
 
 <div class="sec-kpis">
     <article class="sec-kpi">
-        <div class="sec-kpi-label">Total analysées</div>
+        <div class="sec-kpi-label">{% translate "Total analysées" %}</div>
         <div class="sec-kpi-val">{{ stats_securite.total }}</div>
     </article>
     <article class="sec-kpi is-warn">
-        <div class="sec-kpi-label">Connexions suspectes</div>
+        <div class="sec-kpi-label">{% translate "Connexions suspectes" %}</div>
         <div class="sec-kpi-val">{{ stats_securite.suspects }}</div>
     </article>
     <article class="sec-kpi is-good">
-        <div class="sec-kpi-label">Validées par Face ID</div>
+        <div class="sec-kpi-label">{% translate "Validées par Face ID" %}</div>
         <div class="sec-kpi-val">{{ stats_securite.valides }}</div>
     </article>
     <article class="sec-kpi is-bad">
-        <div class="sec-kpi-label">Refusées / Expirées</div>
+        <div class="sec-kpi-label">{% translate "Refusées / Expirées" %}</div>
         <div class="sec-kpi-val">{{ stats_securite.refuses }}</div>
     </article>
 </div>
@@ -37,37 +38,37 @@
 <form method="get" action="{% url 'utilisateurs:securite' %}" class="toolbar sec-toolbar" role="search">
     <div class="search">
         {% include "includes/icon.html" with i="search" %}
-        <input class="bf-input" type="search" name="q" value="{{ request.GET.q }}" placeholder="Utilisateur, navigateur ou OS…">
+        <input class="bf-input" type="search" name="q" value="{{ request.GET.q }}" placeholder="{% translate 'Utilisateur, navigateur ou OS…' %}">
     </div>
     <select class="bf-select" name="statut" onchange="this.form.submit()">
-        <option value="">Tous les états</option>
+        <option value="">{% translate "Tous les états" %}</option>
         {% for val, lib in statuts_securite %}
-        <option value="{{ val }}"{% if request.GET.statut == val %} selected{% endif %}>{{ lib }}</option>
+        <option value="{{ val }}"{% if request.GET.statut == val %} selected{% endif %}>{% translate lib %}</option>
         {% endfor %}
     </select>
-    <select class="bf-select" name="risque" onchange="this.form.submit()" aria-label="Filtrer par niveau de risque">
-        <option value="">Tous les risques</option>
-        <option value="normal"{% if request.GET.risque == 'normal' %} selected{% endif %}>Normal</option>
-        <option value="eleve"{% if request.GET.risque == 'eleve' %} selected{% endif %}>Risque élevé</option>
-        <option value="indisponible"{% if request.GET.risque == 'indisponible' %} selected{% endif %}>Indisponible</option>
+    <select class="bf-select" name="risque" onchange="this.form.submit()" aria-label="{% translate 'Filtrer par niveau de risque' %}">
+        <option value="">{% translate "Tous les risques" %}</option>
+        <option value="normal"{% if request.GET.risque == 'normal' %} selected{% endif %}>{% translate "Normal" %}</option>
+        <option value="eleve"{% if request.GET.risque == 'eleve' %} selected{% endif %}>{% translate "Risque élevé" %}</option>
+        <option value="indisponible"{% if request.GET.risque == 'indisponible' %} selected{% endif %}>{% translate "Indisponible" %}</option>
     </select>
-    <select class="bf-select" name="periode" onchange="this.form.submit()" aria-label="Filtrer par période">
-        <option value="">Toutes les périodes</option>
-        <option value="1h"{% if request.GET.periode == '1h' %} selected{% endif %}>Dernière heure</option>
-        <option value="24h"{% if request.GET.periode == '24h' %} selected{% endif %}>Dernières 24 heures</option>
-        <option value="7j"{% if request.GET.periode == '7j' %} selected{% endif %}>7 derniers jours</option>
-        <option value="30j"{% if request.GET.periode == '30j' %} selected{% endif %}>30 derniers jours</option>
+    <select class="bf-select" name="periode" onchange="this.form.submit()" aria-label="{% translate 'Filtrer par période' %}">
+        <option value="">{% translate "Toutes les périodes" %}</option>
+        <option value="1h"{% if request.GET.periode == '1h' %} selected{% endif %}>{% translate "Dernière heure" %}</option>
+        <option value="24h"{% if request.GET.periode == '24h' %} selected{% endif %}>{% translate "Dernières 24 heures" %}</option>
+        <option value="7j"{% if request.GET.periode == '7j' %} selected{% endif %}>{% translate "7 derniers jours" %}</option>
+        <option value="30j"{% if request.GET.periode == '30j' %} selected{% endif %}>{% translate "30 derniers jours" %}</option>
     </select>
     <div class="toolbar-actions">
-        <button type="submit" class="btn btn-dark">{% include "includes/icon.html" with i="filter" %} Filtrer</button>
-        <a href="{% url 'utilisateurs:securite' %}" class="icon-btn" title="Effacer">{% include "includes/icon.html" with i="x" %}</a>
+        <button type="submit" class="btn btn-dark">{% include "includes/icon.html" with i="filter" %} {% translate "Filtrer" %}</button>
+        <a href="{% url 'utilisateurs:securite' %}" class="icon-btn" title="{% translate 'Effacer' %}">{% include "includes/icon.html" with i="x" %}</a>
     </div>
 </form>
 
 <section class="sec-panel">
     <div class="sec-panel-head">
-        <h2>{% include "includes/icon.html" with i="lock" %} Journal des connexions</h2>
-        <span class="muted small">{{ page_obj.paginator.count }} événement{{ page_obj.paginator.count|pluralize }}</span>
+        <h2>{% include "includes/icon.html" with i="lock" %} {% translate "Journal des connexions" %}</h2>
+        <span class="muted small">{{ page_obj.paginator.count }} {% translate "événement(s)" %}</span>
     </div>
 
     {% if evenements %}
@@ -75,12 +76,12 @@
         <table class="bf-table">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Utilisateur</th>
-                    <th>État</th>
-                    <th>Niveau de risque</th>
-                    <th>Appareil</th>
-                    <th>Actions</th>
+                    <th>{% translate "Date" %}</th>
+                    <th>{% translate "Utilisateur" %}</th>
+                    <th>{% translate "État" %}</th>
+                    <th>{% translate "Niveau de risque" %}</th>
+                    <th>{% translate "Appareil" %}</th>
+                    <th>{% translate "Actions" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -95,28 +96,28 @@
                     </td>
                     <td>
                         {% if ev.score is None %}
-                            <span class="sec-badge is-warn">Indisponible</span>
+                            <span class="sec-badge is-warn">{% translate "Indisponible" %}</span>
                         {% elif ev.seuil is not None and ev.score >= ev.seuil %}
-                            <span class="sec-badge is-bad">Risque élevé</span>
+                            <span class="sec-badge is-bad">{% translate "Risque élevé" %}</span>
                         {% else %}
-                            <span class="sec-badge is-good">Normal</span>
+                            <span class="sec-badge is-good">{% translate "Normal" %}</span>
                         {% endif %}
                     </td>
                     <td>{{ ev.appareil|default:"—" }} · {{ ev.navigateur|default:"—" }} ({{ ev.os|default:"—" }})</td>
                     <td style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                        <a href="{% url 'utilisateurs:securite_detail' ev.pk %}" class="btn btn-ghost btn-sm">Détails</a>
+                        <a href="{% url 'utilisateurs:securite_detail' ev.pk %}" class="btn btn-ghost btn-sm">{% translate "Détails" %}</a>
                         {% if ev.statut == 'en_attente_faceid' %}
                         <form method="post" action="{% url 'utilisateurs:securite_autoriser' ev.pk %}" style="display:inline;">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-honey btn-sm">Autoriser</button>
+                            <button type="submit" class="btn btn-honey btn-sm">{% translate "Autoriser" %}</button>
                         </form>
                         {% endif %}
                         <form method="post" action="{% url 'utilisateurs:securite_bloquer_appareil' ev.pk %}" style="display:inline;">
                             {% csrf_token %}
                             {% if ev.is_device_blocked %}
-                            <button type="submit" class="btn btn-ghost btn-sm">Réactiver</button>
+                            <button type="submit" class="btn btn-ghost btn-sm">{% translate "Réactiver" %}</button>
                             {% else %}
-                            <button type="submit" class="btn btn-danger btn-sm">Bloquer</button>
+                            <button type="submit" class="btn btn-danger btn-sm">{% translate "Bloquer" %}</button>
                             {% endif %}
                         </form>
                         <form method="post" action="{% url 'utilisateurs:securite_supprimer' ev.pk %}" style="display:inline;">
@@ -145,4 +146,5 @@
     </nav>
     {% endif %}
 </section>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}

@@ -1,6 +1,7 @@
 
 from django.urls import path
 from . import views
+from SuiviSanitaireApp.preferences import traduire_urls
 
 app_name = 'utilisateurs'
 
@@ -22,3 +23,5 @@ urlpatterns = [
     path('modifier-mon-compte/',views.ModifierMonCompteView.as_view(),name='modifier_mon_compte'),
     path('supprimer-mon-compte/',views.SupprimerMonCompteView.as_view(),name='supprimer_mon_compte'),
 ]
+
+urlpatterns = traduire_urls(urlpatterns)

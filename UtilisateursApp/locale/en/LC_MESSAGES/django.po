@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Sections du module utilisateurs"
+msgstr "Users module sections"
+
+msgid "Gestion des utilisateurs"
+msgstr "User management"
+
+msgid "Statistiques"
+msgstr "Statistics"
+
+msgid "Historique"
+msgstr "History"
+
+msgid "Sécurité"
+msgstr "Security"
+
+msgid "Exporter la liste au format CSV"
+msgstr "Export list as CSV"
+
+msgid "Exporter en CSV"
+msgstr "Export CSV"
+
+msgid "Ajouter un utilisateur"
+msgstr "Add user"
+
+msgid "Sécurité & Connexions suspectes"
+msgstr "Security & Suspicious Logins"
+
+msgid "Surveillance des connexions, détection d'anomalies ATO et vérifications Face ID."
+msgstr "Login monitoring, ATO anomaly detection and Face ID checks."
+
+msgid "Total analysées"
+msgstr "Total analyzed"
+
+msgid "Connexions suspectes"
+msgstr "Suspicious logins"
+
+msgid "Validées par Face ID"
+msgstr "Verified by Face ID"
+
+msgid "Refusées / Expirées"
+msgstr "Denied / Expired"
+
+msgid "Journal des connexions"
+msgstr "Login log"
+
+msgid "événement(s)"
+msgstr "event(s)"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Utilisateur"
+msgstr "User"
+
+msgid "État"
+msgstr "Status"
+
+msgid "Niveau de risque"
+msgstr "Risk level"
+
+msgid "Appareil"
+msgstr "Device"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Indisponible"
+msgstr "Unavailable"
+
+msgid "Risque élevé"
+msgstr "High risk"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Détails"
+msgstr "Details"
+
+msgid "Autoriser"
+msgstr "Allow"
+
+msgid "Réactiver"
+msgstr "Reactivate"
+
+msgid "Bloquer"
+msgstr "Block"
+
+msgid "Utilisateur, navigateur ou OS…"
+msgstr "User, browser or OS…"
+
+msgid "Tous les états"
+msgstr "All statuses"
+
+msgid "Filtrer par niveau de risque"
+msgstr "Filter by risk level"
+
+msgid "Tous les risques"
+msgstr "All risks"
+
+msgid "Filtrer par période"
+msgstr "Filter by period"
+
+msgid "Toutes les périodes"
+msgstr "All periods"
+
+msgid "Dernière heure"
+msgstr "Last hour"
+
+msgid "Dernières 24 heures"
+msgstr "Last 24 hours"
+
+msgid "7 derniers jours"
+msgstr "Last 7 days"
+
+msgid "30 derniers jours"
+msgstr "Last 30 days"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Effacer"
+msgstr "Clear"
+
+msgid "Connexion normale"
+msgstr "Normal login"
+
+msgid "En attente Face ID"
+msgstr "Pending Face ID"
+
+msgid "Validée par Face ID"
+msgstr "Verified by Face ID"
+
+msgid "Autorisée par l'administrateur"
+msgstr "Authorized by admin"
+
+msgid "Refusée (Face ID échoué)"
+msgstr "Denied (Face ID failed)"
+
+msgid "Refusée (Face ID non configuré)"
+msgstr "Denied (Face ID not configured)"
+
+msgid "Appareil bloqué"
+msgstr "Device blocked"
+
+msgid "Expirée"
+msgstr "Expired"
+
+msgid "Détail de la connexion"
+msgstr "Login details"
+
+msgid "Informations complètes de l'événement de sécurité"
+msgstr "Full details of security event"
+
+msgid "Retour à la sécurité"
+msgstr "Back to security"
+
+msgid "Historique des utilisateurs"
+msgstr "User history"
+
+msgid "Liste des utilisateurs"
+msgstr "User list"
+
+msgid "Consultez, filtrez et gérez les utilisateurs de BeeFlow."
+msgstr "View, filter and manage BeeFlow users."
+
+msgid "Statistiques des utilisateurs"
+msgstr "User statistics"
+
+msgid "Tableau de bord statistique : effectifs, répartition des rôles, statuts et dynamique des inscriptions."
+msgstr "Statistics dashboard: headcount, role distribution, statuses and registration trends."
+
+msgid "Utilisateurs enregistrés"
+msgstr "Registered users"
+
+msgid "Rechercher (nom, e-mail...)"
+msgstr "Search (name, email...)"
+
+msgid "Tous les rôles"
+msgstr "All roles"
+
+msgid "Administrateur"
+msgstr "Administrator"
+
+msgid "Apiculteur"
+msgstr "Beekeeper"
+
+msgid "Responsable prod. & stock"
+msgstr "Prod. & stock manager"
+
+msgid "Tous les sexes"
+msgstr "All genders"
+
+msgid "Homme"
+msgstr "Male"
+
+msgid "Femme"
+msgstr "Female"
+
+msgid "Tous les statuts"
+msgstr "All statuses"
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Inactif"
+msgstr "Inactive"
+
+msgid "Suspendu"
+msgstr "Suspended"
+
+msgid "Consultez l'historique des créations, modifications et suppressions de comptes."
+msgstr "View the history of account creations, modifications and deletions."
+
+msgid "Toutes les actions"
+msgstr "All actions"
+
+msgid "Modifications enregistrées"
+msgstr "Recorded changes"
+
+msgid "entrée(s)"
+msgstr "entry(ies)"
+
+msgid "Ajout"
+msgstr "Added"
+
+msgid "Modification"
+msgstr "Modified"
+
+msgid "Suppression"
+msgstr "Deleted"
+
+msgid "Comptes actifs"
+msgstr "Active accounts"
+
+msgid "Comptes inactifs / suspendus"
+msgstr "Inactive / suspended accounts"
+
+msgid "Apiculteurs"
+msgstr "Beekeepers"
+
+msgid "Nouveaux (30 derniers jours)"
+msgstr "New (last 30 days)"
+
+msgid "Répartition par rôle apicole"
+msgstr "Distribution by beekeeping role"
+
+msgid "Répartition par statut de compte"
+msgstr "Distribution by account status"
+
+msgid "Dynamique des inscriptions (6 derniers mois)"
+msgstr "Registration trends (last 6 months)"
+
+msgid "Expérience des responsables"
+msgstr "Managers experience"
+
+msgid "Spécialités d'apiculteurs"
+msgstr "Beekeeper specialties"
+
+msgid "Dernières inscriptions"
+msgstr "Latest registrations"
+
+msgid "Pas encore de données statistiques"
+msgstr "No statistical data yet"
+
+msgid "Nom d'utilisateur"
+msgstr "Username"
+
+msgid "Nom complet"
+msgstr "Full name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Téléphone"
+msgstr "Phone"
+
+msgid "Sexe"
+msgstr "Gender"
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Date de création"
+msgstr "Created at"
+
+msgid "Date et heure"
+msgstr "Date and time"
+
+msgid "Empreinte IP (hash)"
+msgstr "IP hash"
+
+msgid "Navigateur"
+msgstr "Browser"
+
+msgid "Système d'exploitation"
+msgstr "Operating system"
+
+msgid "Pays"
+msgstr "Country"
+
+msgid "Emplacement"
+msgstr "Location"
+
+msgid "Enregistrer les modifications"
+msgstr "Save changes"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Confirmation de la suppression d'un utilisateur de BeeFlow."
+msgstr "Confirm deleting a BeeFlow user."
+
+msgid "Supprimer cet utilisateur ?"
+msgstr "Delete this user?"
+
+msgid "Adresse e-mail"
+msgstr "Email address"
+
+msgid "Attention : cette suppression est définitive."
+msgstr "Warning: this deletion is permanent."
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
+
+msgid "Consultez la fiche complète, les rôles et les paramètres de cet utilisateur."
+msgstr "View full profile, roles and settings for this user."
+
+msgid "Retour à la liste des utilisateurs"
+msgstr "Back to user list"
+
+msgid "Avant d'enregistrer"
+msgstr "Before saving"
+
+msgid "respectée"
+msgstr "valid"
+
+msgid "à compléter"
+msgstr "to complete"
+
+msgid "à corriger"
+msgstr "to fix"
+
+msgid "Confirmer les modifications ?"
+msgstr "Confirm changes?"
+
+msgid "Confirmer"
+msgstr "Confirm"
+
+msgid "Modifier un utilisateur"
+msgstr "Edit user"
+
+msgid "Le nom d'utilisateur, l'e-mail et le téléphone sont valides."
+msgstr "Username, email and phone number are valid."
+
+msgid "Le prénom et le nom sont correctement renseignés."
+msgstr "First name and last name are properly filled in."
+
+msgid "Le rôle, le statut et le sexe sont sélectionnés."
+msgstr "Role, status and gender are selected."
+
+msgid "La date de naissance est renseignée et réaliste."
+msgstr "Date of birth is filled in and realistic."
+
+msgid "Les informations liées au rôle sont complètes."
+msgstr "Role-specific information is complete."
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Prénom"
+msgstr "First name"
+
+msgid "Nom"
+msgstr "Last name"
+
+msgid "Date de naissance"
+msgstr "Date of birth"
+
+msgid "Numéro de téléphone"
+msgstr "Phone number"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Date nomination"
+msgstr "Nomination date"
+
+msgid "Spécialité"
+msgstr "Specialty"
+
+msgid "Niveau d'expérience"
+msgstr "Experience level"
+
+msgid "Modifier"
+msgstr "Edit"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Retour"
+msgstr "Back"
+
+msgid "Informations personnelles"
+msgstr "Personal information"
+
+msgid "Informations du compte & Statut"
+msgstr "Account & Status"
+
+msgid "Rôle sur le rucher"
+msgstr "Apiary role"
+
+msgid "Statut du compte"
+msgstr "Account status"
+
+msgid "Dernière modification"
+msgstr "Last modified"
+
+msgid "Spécificités du profil"
+msgstr "Profile details"
+
+msgid "Date de nomination"
+msgstr "Nomination date"
+
+msgid "Modifiez les informations personnelles, le rôle et les accès de l'utilisateur."
+msgstr "Edit the user's personal information, role and access."
+
+msgid "Créez un nouveau compte utilisateur et définissez son rôle au sein du rucher."
+msgstr "Create a new user account and set their role in the apiary."
+
+msgid "Détail utilisateur"
+msgstr "User details"
+
+msgid "Tri : Plus récents"
+msgstr "Sort: Newest"
+
+msgid "Plus anciens"
+msgstr "Oldest"
+
+msgid "Nom (A → Z)"
+msgstr "Name (A → Z)"
+
+msgid "Nom (Z → A)"
+msgstr "Name (Z → A)"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Responsable"
+msgstr "Manager"

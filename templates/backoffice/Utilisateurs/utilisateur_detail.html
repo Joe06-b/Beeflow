@@ -1,23 +1,26 @@
 {% extends "layouts/base_backoffice.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}BeeFlow | Détail utilisateur — {{ utilisateur.username }}{% endblock %}
+{% block title %}BeeFlow | Détail utilisateur — {{ utilisateur.username }}{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
+{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_detail.css' %}">
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_detail.css' %}?v=2">
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}
 
 {% block content %}
 <!-- Grande barre en marron du haut -->
 <section class="welcome">
-    <h1>Gestion des utilisateurs</h1>
-    <p>Consultez la fiche complète, les rôles et les paramètres de cet utilisateur.</p>
+    <h1>{% translate "Gestion des utilisateurs" %}</h1>
+    <p>{% translate "Consultez la fiche complète, les rôles et les paramètres de cet utilisateur." %}</p>
 </section>
 
 <!-- Fil d'Ariane -->
 <nav class="breadcrumb user-bo-crumb" aria-label="Fil d'Ariane">
     <a href="{% url 'utilisateurs:liste' %}">
-        {% include "includes/icon.html" with i="arrow-left" %} Retour à la liste des utilisateurs
+        {% include "includes/icon.html" with i="arrow-left" %} {% translate "Retour à la liste des utilisateurs" %}
     </a>
 </nav>
 
@@ -38,13 +41,13 @@
 
         <div class="detail-actions">
             <a href="{% url 'utilisateurs:modifier' utilisateur.pk %}" class="btn btn-honey">
-                {% include "includes/icon.html" with i="edit" %} Modifier
+                {% include "includes/icon.html" with i="edit" %} {% translate "Modifier" %}
             </a>
             <a href="{% url 'utilisateurs:supprimer' utilisateur.pk %}" class="btn btn-danger-ghost">
-                {% include "includes/icon.html" with i="trash" %} Supprimer
+                {% include "includes/icon.html" with i="trash" %} {% translate "Supprimer" %}
             </a>
             <a href="{% url 'utilisateurs:liste' %}" class="btn btn-ghost">
-                {% include "includes/icon.html" with i="arrow-left" %} Retour
+                {% include "includes/icon.html" with i="arrow-left" %} {% translate "Retour" %}
             </a>
         </div>
     </div>
@@ -53,39 +56,39 @@
 
         <!-- Section 1 : Informations personnelles -->
         <h3 class="detail-section-title">
-            {% include "includes/icon.html" with i="user" %} Informations personnelles
+            {% include "includes/icon.html" with i="user" %} {% translate "Informations personnelles" %}
         </h3>
 
         <div class="user-facts-grid">
             <div class="user-fact-item">
-                <span class="user-fact-label">Nom d'utilisateur</span>
+                <span class="user-fact-label">{% translate "Nom d'utilisateur" %}</span>
                 <p class="user-fact-value">{{ utilisateur.username }}</p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Prénom</span>
+                <span class="user-fact-label">{% translate "Prénom" %}</span>
                 <p class="user-fact-value">{{ utilisateur.first_name|default:"—" }}</p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Nom</span>
+                <span class="user-fact-label">{% translate "Nom" %}</span>
                 <p class="user-fact-value">{{ utilisateur.last_name|default:"—" }}</p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Adresse e-mail</span>
+                <span class="user-fact-label">{% translate "Adresse e-mail" %}</span>
                 <p class="user-fact-value">
                     <a href="mailto:{{ utilisateur.email }}" style="color: var(--honey-ink); text-decoration: none;">{{ utilisateur.email }}</a>
                 </p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Téléphone</span>
+                <span class="user-fact-label">{% translate "Téléphone" %}</span>
                 <p class="user-fact-value">{{ utilisateur.telephone|default:"—" }}</p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Sexe</span>
+                <span class="user-fact-label">{% translate "Sexe" %}</span>
                 <p class="user-fact-value">
                     {% if utilisateur.sexe == 'homme' %}
                         Homme
@@ -98,19 +101,19 @@
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Date de naissance</span>
+                <span class="user-fact-label">{% translate "Date de naissance" %}</span>
                 <p class="user-fact-value">{{ utilisateur.date_naissance|date:"d/m/Y"|default:"—" }}</p>
             </div>
         </div>
 
         <!-- Section 2 : Compte et Accès -->
         <h3 class="detail-section-title">
-            {% include "includes/icon.html" with i="lock" %} Informations du compte & Statut
+            {% include "includes/icon.html" with i="lock" %} {% translate "Informations du compte & Statut" %}
         </h3>
 
         <div class="user-facts-grid">
             <div class="user-fact-item">
-                <span class="user-fact-label">Rôle sur le rucher</span>
+                <span class="user-fact-label">{% translate "Rôle sur le rucher" %}</span>
                 <div style="margin-top: 4px;">
                     {% if utilisateur.role == 'admin' %}
                         <span class="role-badge role-admin">{% include "includes/icon.html" with i="lock" class="ico-sm" %} Administrateur</span>
@@ -125,7 +128,7 @@
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Statut du compte</span>
+                <span class="user-fact-label">{% translate "Statut du compte" %}</span>
                 <div style="margin-top: 4px;">
                     {% if utilisateur.statut == 'actif' %}
                         <span class="badge lvl-actif">Actif</span>
@@ -140,12 +143,12 @@
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Date de création</span>
+                <span class="user-fact-label">{% translate "Date de création" %}</span>
                 <p class="user-fact-value">{{ utilisateur.created_at|date:"d/m/Y H:i" }}</p>
             </div>
 
             <div class="user-fact-item">
-                <span class="user-fact-label">Dernière modification</span>
+                <span class="user-fact-label">{% translate "Dernière modification" %}</span>
                 <p class="user-fact-value">{{ utilisateur.updated_at|date:"d/m/Y H:i" }}</p>
             </div>
         </div>
@@ -153,23 +156,23 @@
         <!-- Section 3 : Informations Spécifiques au Rôle -->
         {% if utilisateur.role == 'admin' or utilisateur.role == 'apiculteur' or utilisateur.role == 'responsable' %}
         <h3 class="detail-section-title">
-            {% include "includes/icon.html" with i="note" %} Spécificités du profil
+            {% include "includes/icon.html" with i="note" %} {% translate "Spécificités du profil" %}
         </h3>
 
         <div class="user-facts-grid">
             {% if utilisateur.role == 'admin' %}
                 <div class="user-fact-item">
-                    <span class="user-fact-label">Date de nomination</span>
+                    <span class="user-fact-label">{% translate "Date de nomination" %}</span>
                     <p class="user-fact-value">{{ utilisateur.admin.date_nomination|date:"d/m/Y"|default:"—" }}</p>
                 </div>
             {% elif utilisateur.role == 'apiculteur' %}
                 <div class="user-fact-item">
-                    <span class="user-fact-label">Spécialité</span>
+                    <span class="user-fact-label">{% translate "Spécialité" %}</span>
                     <p class="user-fact-value">{{ utilisateur.apiculteur.specialite|default:"—" }}</p>
                 </div>
             {% elif utilisateur.role == 'responsable' %}
                 <div class="user-fact-item">
-                    <span class="user-fact-label">Niveau d'expérience</span>
+                    <span class="user-fact-label">{% translate "Niveau d'expérience" %}</span>
                     <p class="user-fact-value">{{ utilisateur.responsable.get_niveau_experience_display|default:"—" }}</p>
                 </div>
             {% endif %}
@@ -178,4 +181,5 @@
 
     </div>
 </div>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}

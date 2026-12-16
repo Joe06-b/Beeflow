@@ -1,23 +1,24 @@
 {% extends "layouts/base_backoffice.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utilisateur
+BeeFlow | {% if form.instance.pk %}{% translate "Modifier un utilisateur" %}{% else %}{% translate "Ajouter un utilisateur" %}{% endif %}
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_form.css' %}">
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_form.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
 <!-- Grande barre en marron du haut -->
 <section class="welcome">
-    <h1>Gestion des utilisateurs</h1>
+    <h1>{% translate "Gestion des utilisateurs" %}</h1>
     <p>
         {% if form.instance.pk %}
-        Modifiez les informations personnelles, le rôle et les accès de l'utilisateur.
+        {% translate "Modifiez les informations personnelles, le rôle et les accès de l'utilisateur." %}
         {% else %}
-        Créez un nouveau compte utilisateur et définissez son rôle au sein du rucher.
+        {% translate "Créez un nouveau compte utilisateur et définissez son rôle au sein du rucher." %}
         {% endif %}
     </p>
 </section>
@@ -25,7 +26,7 @@ BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utili
 <!-- Fil d'Ariane -->
 <nav class="breadcrumb user-bo-crumb" aria-label="Fil d'Ariane">
     <a href="{% url 'utilisateurs:liste' %}">
-        {% include "includes/icon.html" with i="arrow-left" %} Gestion des utilisateurs
+        {% include "includes/icon.html" with i="arrow-left" %} {% translate "Gestion des utilisateurs" %}
     </a>
 </nav>
 
@@ -50,7 +51,7 @@ BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utili
                 <div class="col-md-6 mb-3" data-role-field="{{ field.name }}">
 
                     <label for="{{ field.id_for_label }}" class="form-label">
-                        {{ field.label }}
+                        {% translate field.label %}
                         {% if field.field.required %}<span class="req">*</span>{% endif %}
                     </label>
 
@@ -80,20 +81,20 @@ BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utili
 
 <div class="sticky stack user-form-sidebar">
     <div class="panel user-form-actions">
-        <button type="submit" form="utilisateur-form" class="btn btn-honey">{% include "includes/icon.html" with i="check" %} {% if form.instance.pk %}Enregistrer les modifications{% else %}Ajouter l'utilisateur{% endif %}</button>
+        <button type="submit" form="utilisateur-form" class="btn btn-honey">{% include "includes/icon.html" with i="check" %} {% if form.instance.pk %}{% translate "Enregistrer les modifications" %}{% else %}{% translate "Ajouter l'utilisateur" %}{% endif %}</button>
         {% if not form.instance.pk %}<button type="submit" form="utilisateur-form" name="enregistrer_et_ajouter" class="btn btn-ghost">{% include "includes/icon.html" with i="plus" %} Enregistrer et en ajouter un autre</button>{% endif %}
-        <a href="{% url 'utilisateurs:liste' %}" class="btn btn-ghost">Annuler</a>
+        <a href="{% url 'utilisateurs:liste' %}" class="btn btn-ghost">{% translate "Annuler" %}</a>
     </div>
     <div class="user-rules-panel" id="user-rules" data-form="utilisateur-form">
-        <div class="user-rules-head"><h2>{% include "includes/icon.html" with i="check" %} Avant d'enregistrer</h2><span class="user-rules-score" id="userRulesScore" aria-live="polite"></span></div>
+        <div class="user-rules-head"><h2>{% include "includes/icon.html" with i="check" %} {% translate "Avant d'enregistrer" %}</h2><span class="user-rules-score" id="userRulesScore" aria-live="polite"></span></div>
         <ul class="user-rules">
-            <li data-rule="identifiants" data-icon="user"><span class="user-rule-icon">{% include "includes/icon.html" with i="user" %}</span><span>Le nom d'utilisateur, l'e-mail et le téléphone sont valides.</span></li>
-            <li data-rule="identite" data-icon="check"><span class="user-rule-icon">{% include "includes/icon.html" with i="check" %}</span><span>Le prénom et le nom sont correctement renseignés.</span></li>
-            <li data-rule="profil" data-icon="hive"><span class="user-rule-icon">{% include "includes/icon.html" with i="hive" %}</span><span>Le rôle, le statut et le sexe sont sélectionnés.</span></li>
-            <li data-rule="naissance" data-icon="calendar"><span class="user-rule-icon">{% include "includes/icon.html" with i="calendar" %}</span><span>La date de naissance est renseignée et réaliste.</span></li>
-            <li data-rule="role" data-icon="settings"><span class="user-rule-icon">{% include "includes/icon.html" with i="settings" %}</span><span>Les informations liées au rôle sont complètes.</span></li>
+            <li data-rule="identifiants" data-icon="user"><span class="user-rule-icon">{% include "includes/icon.html" with i="user" %}</span><span>{% translate "Le nom d'utilisateur, l'e-mail et le téléphone sont valides." %}</span></li>
+            <li data-rule="identite" data-icon="check"><span class="user-rule-icon">{% include "includes/icon.html" with i="check" %}</span><span>{% translate "Le prénom et le nom sont correctement renseignés." %}</span></li>
+            <li data-rule="profil" data-icon="hive"><span class="user-rule-icon">{% include "includes/icon.html" with i="hive" %}</span><span>{% translate "Le rôle, le statut et le sexe sont sélectionnés." %}</span></li>
+            <li data-rule="naissance" data-icon="calendar"><span class="user-rule-icon">{% include "includes/icon.html" with i="calendar" %}</span><span>{% translate "La date de naissance est renseignée et réaliste." %}</span></li>
+            <li data-rule="role" data-icon="settings"><span class="user-rule-icon">{% include "includes/icon.html" with i="settings" %}</span><span>{% translate "Les informations liées au rôle sont complètes." %}</span></li>
         </ul>
-        <p class="user-rules-legend"><span><i class="is-ok"></i> respectée</span><span><i class="is-pending"></i> à compléter</span><span><i class="is-bad"></i> à corriger</span></p>
+        <p class="user-rules-legend"><span><i class="is-ok"></i> {% translate "respectée" %}</span><span><i class="is-pending"></i> {% translate "à compléter" %}</span><span><i class="is-bad"></i> {% translate "à corriger" %}</span></p>
     </div>
 </div>
 </div>
@@ -103,22 +104,23 @@ BeeFlow | {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un utili
     <div class="modal-box">
         <div class="modal-body modal-center">
             <span class="hex modal-confirm-icon">{% include "includes/icon.html" with i="alert" %}</span>
-            <h2 id="modal-confirm-edit-titre">Confirmer les modifications ?</h2>
+            <h2 id="modal-confirm-edit-titre">{% translate "Confirmer les modifications ?" %}</h2>
             <p class="muted">
                 Voulez-vous vraiment enregistrer les modifications apportées au compte de
                 <strong>{{ form.instance.username }}</strong> ?
             </p>
         </div>
         <div class="modal-foot">
-            <button type="button" class="btn btn-ghost" data-modal-close>Annuler</button>
+            <button type="button" class="btn btn-ghost" data-modal-close>{% translate "Annuler" %}</button>
             <button type="button" class="btn btn-honey" id="confirm-edit-submit">
-                {% include "includes/icon.html" with i="check" %} Confirmer
+                {% include "includes/icon.html" with i="check" %} {% translate "Confirmer" %}
             </button>
         </div>
     </div>
 </dialog>
 {% endif %}
 
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}
 
 {% block extra_js %}

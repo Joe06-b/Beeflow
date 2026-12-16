@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Sections du module utilisateurs"
+msgstr "أقسام وحدة المستخدمين"
+
+msgid "Gestion des utilisateurs"
+msgstr "إدارة المستخدمين"
+
+msgid "Statistiques"
+msgstr "الإحصائيات"
+
+msgid "Historique"
+msgstr "السجل"
+
+msgid "Sécurité"
+msgstr "الأمان"
+
+msgid "Exporter la liste au format CSV"
+msgstr "تصدير القائمة بصيغة CSV"
+
+msgid "Exporter en CSV"
+msgstr "تصدير CSV"
+
+msgid "Ajouter un utilisateur"
+msgstr "إضافة مستخدم"
+
+msgid "Sécurité & Connexions suspectes"
+msgstr "الأمان ومحاولات الدخول المشبوهة"
+
+msgid "Surveillance des connexions, détection d'anomalies ATO et vérifications Face ID."
+msgstr "مراقبة تسجيلات الدخول، كشف الشذوذ والتحقق عبر Face ID."
+
+msgid "Total analysées"
+msgstr "إجمالي المحاولات"
+
+msgid "Connexions suspectes"
+msgstr "محاولات مشبوهة"
+
+msgid "Validées par Face ID"
+msgstr "تم التحقق عبر Face ID"
+
+msgid "Refusées / Expirées"
+msgstr "مرفوضة / منتهية"
+
+msgid "Journal des connexions"
+msgstr "سجل تسجيلات الدخول"
+
+msgid "événement(s)"
+msgstr "حدث"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Utilisateur"
+msgstr "المستخدم"
+
+msgid "État"
+msgstr "الحالة"
+
+msgid "Niveau de risque"
+msgstr "مستوى الخطر"
+
+msgid "Appareil"
+msgstr "الجهاز"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Indisponible"
+msgstr "غير متاح"
+
+msgid "Risque élevé"
+msgstr "خطر مرتفع"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Détails"
+msgstr "التفاصيل"
+
+msgid "Autoriser"
+msgstr "سماح"
+
+msgid "Réactiver"
+msgstr "إعادة تفعيل"
+
+msgid "Bloquer"
+msgstr "حظر"
+
+msgid "Utilisateur, navigateur ou OS…"
+msgstr "المستخدم، المتصفح أو النظام…"
+
+msgid "Tous les états"
+msgstr "جميع الحالات"
+
+msgid "Filtrer par niveau de risque"
+msgstr "تصفية حسب مستوى الخطر"
+
+msgid "Tous les risques"
+msgstr "جميع مستويات الخطر"
+
+msgid "Filtrer par période"
+msgstr "تصفية حسب الفترة"
+
+msgid "Toutes les périodes"
+msgstr "جميع الفترات"
+
+msgid "Dernière heure"
+msgstr "آخر ساعة"
+
+msgid "Dernières 24 heures"
+msgstr "آخر 24 ساعة"
+
+msgid "7 derniers jours"
+msgstr "آخر 7 أيام"
+
+msgid "30 derniers jours"
+msgstr "آخر 30 يوماً"
+
+msgid "Filtrer"
+msgstr "تصفية"
+
+msgid "Effacer"
+msgstr "مسح"
+
+msgid "Connexion normale"
+msgstr "دخول عادي"
+
+msgid "En attente Face ID"
+msgstr "في انتظار Face ID"
+
+msgid "Validée par Face ID"
+msgstr "تم التحقق عبر Face ID"
+
+msgid "Autorisée par l'administrateur"
+msgstr "مصرّح من المدير"
+
+msgid "Refusée (Face ID échoué)"
+msgstr "مرفوض (فشل Face ID)"
+
+msgid "Refusée (Face ID non configuré)"
+msgstr "مرفوض (Face ID غير مفعّل)"
+
+msgid "Appareil bloqué"
+msgstr "الجهاز محظور"
+
+msgid "Expirée"
+msgstr "منتهية الصلاحية"
+
+msgid "Détail de la connexion"
+msgstr "تفاصيل تسجيل الدخول"
+
+msgid "Informations complètes de l'événement de sécurité"
+msgstr "التفاصيل الكاملة لحدث الأمان"
+
+msgid "Retour à la sécurité"
+msgstr "العودة إلى الأمان"
+
+msgid "Historique des utilisateurs"
+msgstr "سجل المستخدمين"
+
+msgid "Liste des utilisateurs"
+msgstr "قائمة المستخدمين"
+
+msgid "Consultez, filtrez et gérez les utilisateurs de BeeFlow."
+msgstr "تصفح، صفِّ وأدِر مستخدمي BeeFlow."
+
+msgid "Statistiques des utilisateurs"
+msgstr "إحصائيات المستخدمين"
+
+msgid "Tableau de bord statistique : effectifs, répartition des rôles, statuts et dynamique des inscriptions."
+msgstr "لوحة الإحصائيات: العدد الإجمالي، توزيع الأدوار، الحالات وتطور التسجيلات."
+
+msgid "Utilisateurs enregistrés"
+msgstr "المستخدمون المسجلون"
+
+msgid "Rechercher (nom, e-mail...)"
+msgstr "بحث (الاسم، البريد الإلكتروني...)"
+
+msgid "Tous les rôles"
+msgstr "جميع الأدوار"
+
+msgid "Administrateur"
+msgstr "مدير"
+
+msgid "Apiculteur"
+msgstr "نحال"
+
+msgid "Responsable prod. & stock"
+msgstr "مسؤول الإنتاج والمخزون"
+
+msgid "Tous les sexes"
+msgstr "جميع الأجناس"
+
+msgid "Homme"
+msgstr "ذكر"
+
+msgid "Femme"
+msgstr "أنثى"
+
+msgid "Tous les statuts"
+msgstr "جميع الحالات"
+
+msgid "Actif"
+msgstr "نشط"
+
+msgid "Inactif"
+msgstr "غير نشط"
+
+msgid "Suspendu"
+msgstr "معلّق"
+
+msgid "Consultez l'historique des créations, modifications et suppressions de comptes."
+msgstr "تصفح سجل إنشاء وتعديل وحذف الحسابات."
+
+msgid "Toutes les actions"
+msgstr "جميع الإجراءات"
+
+msgid "Modifications enregistrées"
+msgstr "التعديلات المسجلة"
+
+msgid "entrée(s)"
+msgstr "سجل"
+
+msgid "Ajout"
+msgstr "إضافة"
+
+msgid "Modification"
+msgstr "تعديل"
+
+msgid "Suppression"
+msgstr "حذف"
+
+msgid "Comptes actifs"
+msgstr "الحسابات النشطة"
+
+msgid "Comptes inactifs / suspendus"
+msgstr "الحسابات غير النشطة / المعلقة"
+
+msgid "Apiculteurs"
+msgstr "النحالون"
+
+msgid "Nouveaux (30 derniers jours)"
+msgstr "الجدد (آخر 30 يوماً)"
+
+msgid "Répartition par rôle apicole"
+msgstr "التوزيع حسب الدور"
+
+msgid "Répartition par statut de compte"
+msgstr "التوزيع حسب حالة الحساب"
+
+msgid "Dynamique des inscriptions (6 derniers mois)"
+msgstr "تطور التسجيلات (آخر 6 أشهر)"
+
+msgid "Expérience des responsables"
+msgstr "خبرة المسؤولين"
+
+msgid "Spécialités d'apiculteurs"
+msgstr "تخصصات النحالين"
+
+msgid "Dernières inscriptions"
+msgstr "آخر التسجيلات"
+
+msgid "Pas encore de données statistiques"
+msgstr "لا توجد بيانات إحصائية بعد"
+
+msgid "Nom d'utilisateur"
+msgstr "اسم المستخدم"
+
+msgid "Nom complet"
+msgstr "الاسم الكامل"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Téléphone"
+msgstr "الهاتف"
+
+msgid "Sexe"
+msgstr "الجنس"
+
+msgid "Rôle"
+msgstr "الدور"
+
+msgid "Statut"
+msgstr "الحالة"
+
+msgid "Date de création"
+msgstr "تاريخ الإنشاء"
+
+msgid "Date et heure"
+msgstr "التاريخ والوقت"
+
+msgid "Empreinte IP (hash)"
+msgstr "بصمة IP"
+
+msgid "Navigateur"
+msgstr "المتصفح"
+
+msgid "Système d'exploitation"
+msgstr "نظام التشغيل"
+
+msgid "Pays"
+msgstr "البلد"
+
+msgid "Emplacement"
+msgstr "الموقع"
+
+msgid "Enregistrer les modifications"
+msgstr "حفظ التعديلات"
+
+msgid "Annuler"
+msgstr "إلغاء"
+
+msgid "Confirmation de la suppression d'un utilisateur de BeeFlow."
+msgstr "تأكيد حذف مستخدم في BeeFlow."
+
+msgid "Supprimer cet utilisateur ?"
+msgstr "هل تريد حذف هذا المستخدم؟"
+
+msgid "Adresse e-mail"
+msgstr "البريد الإلكتروني"
+
+msgid "Attention : cette suppression est définitive."
+msgstr "تنبيه: هذا الحذف نهائي ولا يمكن التراجع عنه."
+
+msgid "Supprimer définitivement"
+msgstr "حذف نهائي"
+
+msgid "Consultez la fiche complète, les rôles et les paramètres de cet utilisateur."
+msgstr "تصفح الملف الكامل والأدوار وإعدادات هذا المستخدم."
+
+msgid "Retour à la liste des utilisateurs"
+msgstr "العودة إلى قائمة المستخدمين"
+
+msgid "Avant d'enregistrer"
+msgstr "قبل الحفظ"
+
+msgid "respectée"
+msgstr "مكتملة"
+
+msgid "à compléter"
+msgstr "قيد الإكمال"
+
+msgid "à corriger"
+msgstr "تحتاج تصحيح"
+
+msgid "Confirmer les modifications ?"
+msgstr "تأكيد التعديلات؟"
+
+msgid "Confirmer"
+msgstr "تأكيد"
+
+msgid "Modifier un utilisateur"
+msgstr "تعديل مستخدم"
+
+msgid "Le nom d'utilisateur, l'e-mail et le téléphone sont valides."
+msgstr "اسم المستخدم والبريد الإلكتروني ورقم الهاتف صالحة."
+
+msgid "Le prénom et le nom sont correctement renseignés."
+msgstr "الاسم الأول والاسم الأخير مملوءان بشكل صحيح."
+
+msgid "Le rôle, le statut et le sexe sont sélectionnés."
+msgstr "تم اختيار الدور والحالة والجنس."
+
+msgid "La date de naissance est renseignée et réaliste."
+msgstr "تاريخ الميلاد مملوء ومنطقي."
+
+msgid "Les informations liées au rôle sont complètes."
+msgstr "المعلومات الخاصة بالدور مكتملة."
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Prénom"
+msgstr "الاسم الأول"
+
+msgid "Nom"
+msgstr "الاسم الأخير"
+
+msgid "Date de naissance"
+msgstr "تاريخ الميلاد"
+
+msgid "Numéro de téléphone"
+msgstr "رقم الهاتف"
+
+msgid "Role"
+msgstr "الدور"
+
+msgid "Date nomination"
+msgstr "تاريخ التعيين"
+
+msgid "Spécialité"
+msgstr "التخصص"
+
+msgid "Niveau d'expérience"
+msgstr "مستوى الخبرة"
+
+msgid "Modifier"
+msgstr "تعديل"
+
+msgid "Supprimer"
+msgstr "حذف"
+
+msgid "Retour"
+msgstr "رجوع"
+
+msgid "Informations personnelles"
+msgstr "المعلومات الشخصية"
+
+msgid "Informations du compte & Statut"
+msgstr "معلومات الحساب والحالة"
+
+msgid "Rôle sur le rucher"
+msgstr "الدور في المنحل"
+
+msgid "Statut du compte"
+msgstr "حالة الحساب"
+
+msgid "Dernière modification"
+msgstr "آخر تعديل"
+
+msgid "Spécificités du profil"
+msgstr "تفاصيل الملف الشخصي"
+
+msgid "Date de nomination"
+msgstr "تاريخ التعيين"
+
+msgid "Modifiez les informations personnelles, le rôle et les accès de l'utilisateur."
+msgstr "تعديل المعلومات الشخصية والدور وصلاحيات المستخدم."
+
+msgid "Créez un nouveau compte utilisateur et définissez son rôle au sein du rucher."
+msgstr "إنشاء حساب مستخدم جديد وتحديد دوره في المنحل."
+
+msgid "Détail utilisateur"
+msgstr "تفاصيل المستخدم"
+
+msgid "Tri : Plus récents"
+msgstr "الترتيب: الأحدث"
+
+msgid "Plus anciens"
+msgstr "الأقدم"
+
+msgid "Nom (A → Z)"
+msgstr "الاسم (أ → ي)"
+
+msgid "Nom (Z → A)"
+msgstr "الاسم (ي → أ)"
+
+msgid "Admin"
+msgstr "مدير"
+
+msgid "Responsable"
+msgstr "مسؤول"

@@ -4,7 +4,8 @@
         <button class="menu-toggle icon-btn" type="button" data-toggle-menu aria-label="Ouvrir le menu">
             {% include "includes/icon.html" with i="menu" %}
         </button>
-        <h2 id="pageTitle">{{ page_title|default:"Tableau de bord" }}</h2>
+{% load i18n %}
+        <h2 id="pageTitle">{% if page_title %}{% translate page_title %}{% else %}{% translate "Tableau de bord" %}{% endif %}</h2>
     </div>
 
     <div class="topbar-right">
