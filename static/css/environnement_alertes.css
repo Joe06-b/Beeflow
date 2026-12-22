@@ -1,0 +1,71 @@
+/* Carte « Alertes Environnement » du tableau de bord Back Office (US 5.10, phase C2).
+   Styles limités à .env-alertes-carte : aucun effet sur le reste du tableau de bord. */
+
+.env-alertes-carte {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg);
+    box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px;
+    display: grid; gap: 16px; min-width: 0;
+}
+.env-alertes-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.env-alertes-tete h2 { display: flex; align-items: center; gap: 10px; margin: 0; }
+.env-alertes-tete h2 .ico { color: var(--honey-ink); }
+.env-alertes-sous-titre { color: var(--muted); font-size: 13.5px; margin-top: 6px; max-width: 62ch; }
+.env-alertes-total {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: 999px;
+    background: var(--warn-bg); color: #6E4703; font-size: 13.5px; white-space: nowrap;
+}
+.env-alertes-total strong { font-size: 22px; font-family: var(--font-display); }
+
+.env-alertes-vide {
+    display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 16px; border-radius: 12px;
+    background: var(--wax); color: var(--muted); font-size: 14px;
+}
+.env-alertes-vide.is-ok { background: var(--good-bg); color: #2C5935; }
+
+.env-alertes-compteurs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.env-alertes-compteur > a, .env-alertes-compteur:not(.is-actif) {
+    display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--wax); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box;
+}
+.env-alertes-compteur > a { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.env-alertes-compteur > a:hover { border-color: var(--honey); box-shadow: 0 4px 14px rgba(101, 67, 33, .12); transform: translateY(-1px); }
+.env-alertes-compteur > a:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.env-alertes-nombre { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.1; }
+.env-alertes-libelle { font-size: 13.5px; font-weight: 600; }
+.env-alertes-lien { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--honey-ink); font-weight: 600; }
+.env-alertes-lien .ico { width: 14px; height: 14px; }
+.env-alertes-lien.is-neutre { color: var(--muted); font-weight: 500; }
+.env-alertes-compteur.is-critique.is-actif > a { background: var(--bad-bg); border-color: #E7B3AB; }
+.env-alertes-compteur.is-critique.is-actif .env-alertes-nombre { color: var(--bad); }
+.env-alertes-compteur.is-eleve.is-actif > a { background: #FDF0E6; border-color: #F0CDB0; }
+.env-alertes-compteur.is-eleve.is-actif .env-alertes-nombre { color: #9A4A12; }
+.env-alertes-compteur.is-releve.is-actif > a { background: var(--warn-bg); border-color: #EFD597; }
+.env-alertes-compteur.is-releve.is-actif .env-alertes-nombre { color: var(--warn); }
+.env-alertes-compteur:not(.is-actif) .env-alertes-nombre { color: var(--muted); }
+
+.env-alertes-priorite h3 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.env-alertes-priorite ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.env-alertes-priorite li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line-2); border-inline-start: 4px solid var(--warn);
+}
+.env-alertes-priorite li.is-critique { border-inline-start-color: var(--bad); background: #FFF7F5; }
+.env-alertes-priorite li > a { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.env-alertes-priorite li > a:hover { color: var(--honey-ink); text-decoration: underline; }
+.env-alertes-priorite li > a:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; border-radius: 4px; }
+.env-alertes-raisons { display: flex; flex-wrap: wrap; gap: 6px; }
+.env-alertes-raison { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--wax); color: #6E4703; border: 1px solid var(--line); }
+.env-alertes-autres { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+.env-alertes-pied { display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--line-2); padding-top: 14px; }
+.env-alertes-pied .btn-link { display: inline-flex; align-items: center; gap: 6px; }
+.env-alertes-pied .btn-link:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 760px) {
+    .env-alertes-carte { padding: 18px; }
+    .env-alertes-compteurs { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .env-alertes-compteur > a { transition: none; }
+    .env-alertes-compteur > a:hover { transform: none; }
+}

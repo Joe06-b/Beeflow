@@ -1,0 +1,48 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Anomalie environnementale | BeeFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/environnement_anomalies.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
+<div class="container page" data-page-anomalie-detail>
+
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">{% include "includes/icon.html" with i="hub" %} Mon espace</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'environnement:liste' %}">Environnement</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'environnement:anomalies' %}">Anomalies</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Détail</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>{{ a.objet.get_mesure_display }} : situation inhabituelle</h1>
+      <p><span data-env-sans-traduction>{{ a.objet.zone.nomZone }}</span> · {% if a.episode %}Du {{ a.debut|date:"d/m/Y" }} au {{ a.fin|date:"d/m/Y" }}{% else %}Le {{ a.debut|date:"d/m/Y" }}{% endif %}</p>
+    </div>
+    <div class="page-actions">
+      <a href="{% url 'environnement:anomalies' %}?zone={{ a.objet.zone_id }}" class="btn btn-ghost">{% include "includes/icon.html" with i="list" %} Anomalies de cette zone</a>
+      <a href="{% url 'environnement:detail' a.objet.zone_id %}" class="btn btn-ghost">{% include "includes/icon.html" with i="pin" %} Fiche de la zone</a>
+    </div>
+  </header>
+
+  <div class="stack">
+    {% include "frontoffice/environnementapp/_anomalie_corps.html" with espace="fo" %}
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if graphiques %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/environnement/anomalies.js' %}?v=2" defer></script>
+{% endif %}
+{% endblock %}

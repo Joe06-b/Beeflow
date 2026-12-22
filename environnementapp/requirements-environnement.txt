@@ -1,0 +1,12 @@
+# Dépendances du module Environnement (US 5.11 : détection des anomalies).
+# Nécessaires pour DÉMARRER le site : les URLs du back-office importent le
+# moteur Isolation Forest. Le fichier global n'est pas modifié.
+# Versions testées (442 tests de environnementapp) : scikit-learn 1.9.1,
+# numpy 2.5.5, scipy 1.18.1, joblib 1.6.0. Les bornes minimales ci-dessous
+# n'ont pas été testées séparément.
+scikit-learn>=1.6
+numpy>=1.26
+scipy>=1.9
+joblib>=1.3
+# Facultatif, aucune bibliothèque à installer : la reformulation Groq utilise
+# les variables d'environnement GROQ_API_KEY et GROQ_MODEL (jamais dans Git).

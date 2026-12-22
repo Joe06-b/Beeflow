@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import meteo_pages, meteo_views, views
+from . import meteo_pages, meteo_views, views, views_anomalies, views_evaluation
 
 app_name = "environnement"
 
@@ -19,6 +19,11 @@ urlpatterns = [
     ),
     path("", views.liste_environnements, name="liste"),
     path("alertes/", views.fo_alertes, name="alertes"),
+    path("evaluation/", views_evaluation.fo_evaluation, name="evaluation"),
+    path("evaluation/recalculer/", views_evaluation.fo_recalculer, name="evaluation_recalculer"),
+    # US 5.11 : anomalies environnementales (consultation)
+    path("anomalies/", views_anomalies.fo_anomalies, name="anomalies"),
+    path("anomalies/<int:pk>/", views_anomalies.fo_anomalie_detail, name="anomalie_detail"),
     path("ajouter/", views.ajouter_environnement, name="ajouter"),
     path("<int:pk>/", views.detail_environnement, name="detail"),
     path("<int:pk>/modifier/", views.modifier_environnement, name="modifier"),

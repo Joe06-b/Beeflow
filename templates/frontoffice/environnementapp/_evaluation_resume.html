@@ -1,0 +1,25 @@
+{% comment %}
+  Résumé de la dernière évaluation d'une zone (US 5.10), dans une <dd>.
+  Variables : evaluation (presenter() ou None), url_evaluation (nom d'URL).
+{% endcomment %}
+<div class="env-eval-resume" data-evaluation-zone>
+  {% if evaluation %}
+    {% if evaluation.score is not None %}
+      <strong data-score>{{ evaluation.score }}/100</strong>
+    {% endif %}
+    <span class="badge {{ evaluation.badge }} env-classe-{{ evaluation.classe_css }}">{{ evaluation.classe_libelle }}</span>
+    {% if evaluation.partielle %}
+      <small class="env-eval-partielle" data-partielle>Évaluation partielle : score calculé sur {{ evaluation.completude|floatformat:0 }} % des critères.</small>
+    {% endif %}
+    <small class="muted">
+      Fiabilité {{ evaluation.fiabilite|floatformat:0 }} % · complétude {{ evaluation.completude|floatformat:0 }} %
+      · calculé le {{ evaluation.calculee_le|date:"j F Y à H:i" }}
+    </small>
+    {% if evaluation.manquants %}
+      <small class="muted">Non évalué : {{ evaluation.manquants|join:", " }}.</small>
+    {% endif %}
+  {% else %}
+    <span class="muted">Pas encore évaluée.</span>
+  {% endif %}
+  <a href="{% url url_evaluation %}#zone-{{ zone.pk }}" class="env-eval-lien">Voir l'évaluation des zones</a>
+</div>

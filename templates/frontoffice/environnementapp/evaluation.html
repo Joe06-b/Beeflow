@@ -1,0 +1,45 @@
+{% extends "layouts/base_frontoffice.html" %}
+{% load static %}
+
+{% block title %}Évaluation des zones | BeeFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}?v=20261217-1">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
+<div class="container page">
+
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'espace' %}">
+      {% include "includes/icon.html" with i="hub" %} Mon espace
+    </a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <a href="{% url 'environnement:liste' %}">Environnement</a>
+    {% include "includes/icon.html" with i="chevron-right" %}
+    <span aria-current="page">Évaluation des zones</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Évaluation des zones</h1>
+      <p>Score automatique de chaque zone pour identifier les plus favorables aux abeilles.</p>
+    </div>
+  </header>
+
+  {% if nb_a_recalculer %}
+  <div class="notice is-warn" data-evaluations-a-recalculer>
+    {{ nb_a_recalculer }} zone(s) non évaluée(s) ou modifiée(s) depuis leur dernier calcul.
+  </div>
+  {% endif %}
+
+  {% include "frontoffice/environnementapp/_evaluation_contenu.html" with url_detail="environnement:detail" masquer_methode=True %}
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/environnement/evaluation.js' %}?v=12" defer></script>
+{% endblock %}

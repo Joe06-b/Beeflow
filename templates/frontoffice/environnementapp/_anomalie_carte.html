@@ -1,0 +1,44 @@
+{# Carte d'une anomalie (listes FO). Paramètres : a (présentation), url_detail (nom d'URL). #}
+<article class="env-ano-carte env-ano-{{ a.objet.gravite }}" data-anomalie="{{ a.objet.pk }}">
+  <header class="env-ano-carte-tete">
+    <div class="env-ano-badges">
+      <span class="badge {{ a.css_gravite }}">{{ a.objet.get_gravite_display }}</span>
+      <span class="badge is-neutral">{% if a.est_meteo %}Météo{% else %}Saisie{% endif %}</span>
+      <span class="badge {{ a.css_statut }}">{{ a.libelle_statut_fo }}</span>
+    </div>
+    <h3 class="env-ano-zone" data-env-sans-traduction>{{ a.objet.zone.nomZone }}</h3>
+    <p class="env-ano-periode">
+      {% include "includes/icon.html" with i="calendar" %}
+      {% if a.episode %}<span>Du {{ a.debut|date:"d/m/Y" }} au {{ a.fin|date:"d/m/Y" }}</span> <span class="muted">({{ a.nb_jours }} jours)</span>
+      {% else %}<span>Le {{ a.debut|date:"d/m/Y" }}</span>{% endif %}
+    </p>
+  </header>
+
+  <p class="env-ano-mesure"><strong>{{ a.objet.get_mesure_display }}</strong>{% if a.categorie_saisie %} · <span>{{ a.categorie_saisie }}</span>{% endif %}</p>
+
+  {% if a.est_meteo %}
+  <p class="env-ano-score">
+    <span>Score d'anomalie</span> <strong>{{ a.objet.score|floatformat:3 }}</strong>
+    <span class="muted">· plus atypique que {{ a.centile|floatformat:1 }} % des jours de référence</span>
+  </p>
+  {% if a.principales %}
+  <ul class="env-ano-barres" aria-label="Principales contributions au score">
+    {% for c in a.principales %}
+    <li>
+      <span class="env-ano-barre-libelle">{{ c.libelle }}</span>
+      <span class="env-ano-barre" aria-hidden="true"><span style="width: {{ c.largeur|floatformat:0 }}%"></span></span>
+      <span class="env-ano-barre-valeur">{{ c.part|floatformat:0 }} %</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <p class="env-ano-texte">{{ a.objet.explication }}</p>
+  {% endif %}
+
+  <footer class="env-ano-carte-pied">
+    <a href="{% url url_detail a.objet.pk %}" class="btn btn-ghost btn-sm">
+      {% include "includes/icon.html" with i="eye" %} Voir le détail<span class="env-visuellement-cache" data-env-sans-traduction> — {{ a.objet.zone.nomZone }}</span>
+    </a>
+  </footer>
+</article>

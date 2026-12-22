@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container page">
 
   <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -23,6 +25,9 @@
     <div class="page-actions">
       <a href="{% url 'environnement:meteo' %}?zone={{ zone.pk }}" class="btn btn-ghost" data-lien-meteo-zone>
         {% include "includes/icon.html" with i="sun" %} Météo de la zone
+      </a>
+      <a href="{% url 'environnement:anomalies' %}?zone={{ zone.pk }}" class="btn btn-ghost" data-lien-anomalies-zone>
+        {% include "includes/icon.html" with i="flask" %} Anomalies de la zone
       </a>
       <a href="{% url 'environnement:modifier' zone.pk %}" class="btn btn-ghost">
         {% include "includes/icon.html" with i="edit" %} Modifier
@@ -121,11 +126,7 @@
           <div>
             <dt>Score de qualité</dt>
             <dd>
-              {% if zone.scoreQualite is not None %}
-                <strong>{{ zone.scoreQualite }}/100</strong>
-              {% else %}
-                <span class="muted">Non calculé (fonctionnalité prévue ultérieurement)</span>
-              {% endif %}
+              {% include "frontoffice/environnementapp/_evaluation_resume.html" with url_evaluation="environnement:evaluation" %}
             </dd>
           </div>
           <div>
@@ -188,5 +189,6 @@
     </aside>
   </div>
 
+</div>
 </div>
 {% endblock %}

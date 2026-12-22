@@ -1,0 +1,189 @@
+/* US 5.11 — Anomalies environnementales (module Environnement uniquement).
+   Couleurs : variables du thème (environnement_theme.css redéfinit ces
+   variables dans la racine du module en mode sombre). Propriétés logiques
+   (inline-start / inline-end) : la mise en page suit le sens RTL. */
+
+.env-ano-prudence {
+  display: flex; align-items: flex-start; gap: .6rem;
+  margin: 0 0 1rem; padding: .75rem 1rem;
+  border: 1px solid var(--line); border-inline-start: 4px solid var(--honey);
+  border-radius: 12px; background: var(--wax); color: var(--ink);
+  font-size: .95rem; line-height: 1.5;
+}
+.env-ano-prudence .ico { flex: none; margin-top: .15rem; color: var(--honey-ink, var(--honey)); }
+
+.env-ano-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.env-ano-aide { font-size: .9rem; margin: .25rem 0 .75rem; }
+.env-ano-compte { margin: .75rem 0; color: var(--muted); font-weight: 600; }
+
+/* Filtres */
+.env-ano-filtres { margin-bottom: 1rem; }
+.env-ano-filtres-grille {
+  display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.env-ano-filtres label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; color: var(--ink); }
+.env-ano-filtres select, .env-ano-filtres input {
+  min-height: 2.5rem; padding: .4rem .6rem; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; min-width: 0;
+}
+.env-ano-filtres-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+
+/* Cartes */
+.env-ano-grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.env-ano-carte {
+  display: flex; flex-direction: column; gap: .55rem; padding: 1rem 1.1rem;
+  background: var(--white); color: var(--ink); border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  min-width: 0;
+}
+.env-ano-carte.env-ano-importante { border-inline-start-color: var(--bad); }
+.env-ano-carte.env-ano-a_verifier { border-inline-start-color: var(--warn); }
+.env-ano-carte.env-ano-information { border-inline-start-color: var(--muted); }
+.env-ano-carte:focus-within { outline: 3px solid var(--honey); outline-offset: 2px; }
+.env-ano-carte-tete { display: flex; flex-direction: column; gap: .35rem; }
+.env-ano-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.env-ano-zone { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.env-ano-periode { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin: 0; font-size: .92rem; }
+.env-ano-mesure, .env-ano-score, .env-ano-texte { margin: 0; font-size: .93rem; }
+.env-ano-score strong { font-variant-numeric: tabular-nums; }
+.env-ano-texte { color: var(--muted); }
+.env-ano-carte-pied { margin-top: auto; display: flex; justify-content: flex-end; }
+
+/* Barres de contribution */
+.env-ano-barres { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.env-ano-barres li {
+  display: grid; align-items: center; gap: .5rem;
+  grid-template-columns: minmax(0, 9.5rem) 1fr 3rem;
+  font-size: .85rem;
+}
+.env-ano-barre-libelle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.env-ano-barre {
+  position: relative; display: block; height: .55rem; min-width: 3rem;
+  border-radius: 99px; background: var(--wax); overflow: hidden;
+}
+.env-ano-barre > span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background: var(--honey); }
+.env-ano-barre-valeur { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+.env-ano-cellule-barre { display: grid; grid-template-columns: minmax(4rem, 1fr) 3rem; align-items: center; gap: .5rem; min-width: 8rem; }
+
+/* États */
+.env-ano-etat {
+  display: flex; gap: .9rem; align-items: flex-start; margin: 1rem 0; padding: 1rem 1.1rem;
+  border: 1px dashed var(--warn); border-radius: 14px; background: var(--warn-bg); color: var(--ink);
+}
+.env-ano-etat h2 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.env-ano-etat p { margin: 0; }
+.env-ano-insuffisantes { margin-top: 1.25rem; }
+.env-ano-liste { margin: .25rem 0 .5rem; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
+
+/* Détail */
+.env-ano-faits { display: grid; gap: .6rem; margin: 0; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.env-ano-faits > div { min-width: 0; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper, var(--wax)); }
+.env-ano-faits dt { margin: 0 0 .2rem; font-size: .8rem; color: var(--muted); }
+.env-ano-faits dd { margin: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.env-ano-explication { font-size: 1rem; line-height: 1.65; margin: 0 0 .5rem; }
+.env-ano-recommandation { margin: 0 0 1rem; }
+.env-ano-sous-titre { font-size: 1rem; margin: 1.1rem 0 .4rem; }
+.env-ano-table td, .env-ano-table th { vertical-align: middle; }
+.env-ano-ligne-pic > * { background: var(--warn-bg); }
+.env-ano-choix { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .75rem; }
+.env-ano-chart { position: relative; height: 300px; }
+.env-ano-chart-court { height: 200px; }
+.env-ano-details summary { cursor: pointer; font-weight: 600; }
+
+/* Back-office */
+.env-ano-sous-onglets { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.env-ano-sous-onglets a {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .9rem;
+  border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: var(--white);
+  text-decoration: none; font-weight: 600; font-size: .92rem;
+}
+[data-env-racine] .env-ano-sous-onglets a.is-active { background: var(--honey); border-color: var(--honey); color: #2B1B0F; }
+[data-env-racine][data-env-theme="sombre"] .env-ano-pagination .is-current { background: var(--honey); color: #2B1B0F; }
+[data-env-racine][data-env-theme="sombre"] .env-ano-pagination a:hover { background: #3A2E1C; color: var(--ink); }
+.env-ano-sous-onglets a:focus-visible, .env-ano-puce:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.env-ano-statuts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.env-ano-puce {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink); text-decoration: none;
+}
+.env-ano-puce.is-active { border-color: var(--honey); box-shadow: 0 0 0 2px var(--honey) inset; }
+.env-ano-actions-grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.env-ano-actions-grille form { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+.env-ano-actions-grille p { margin: 0; }
+.env-ano-colonnes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-top: 1rem; }
+.env-ano-entete-bo { margin-top: .5rem; }
+.env-ano-retour { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; margin-bottom: .35rem; }
+.env-ano-form-decision { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1rem; }
+.env-ano-form-decision fieldset { border: 1px solid var(--line); border-radius: 12px; padding: .6rem .8rem; margin: 0; display: grid; gap: .3rem; }
+.env-ano-form-decision legend { font-weight: 700; padding-inline: .3rem; }
+.env-ano-form-decision textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .6rem;
+  background: var(--white); color: var(--ink); font: inherit; resize: vertical;
+}
+.env-ano-form-decision textarea[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg); }
+.env-ano-radio { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+.env-ano-erreur { margin: 0; color: var(--bad); font-weight: 600; }
+.env-ano-chronologie { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.env-ano-chronologie li { padding-inline-start: .8rem; border-inline-start: 3px solid var(--line); }
+.env-ano-chronologie p { margin: 0; }
+.env-ano-commentaire { margin-top: .25rem !important; font-style: italic; overflow-wrap: anywhere; }
+.env-ano-criteres { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .35rem; }
+.env-ano-criteres li { display: flex; align-items: center; gap: .45rem; }
+.env-ano-criteres li.is-ok .ico { color: var(--good); }
+.env-ano-criteres li.is-ko .ico { color: var(--bad); }
+.env-ano-detail code { font-size: .85rem; }
+
+/* Sens de lecture : nombres, dates et unités restent lisibles en arabe. */
+[data-env-racine][dir="rtl"] .env-ano-score strong,
+[data-env-racine][dir="rtl"] .env-ano-barre-valeur,
+[data-env-racine][dir="rtl"] .env-ano-periode span,
+[data-env-racine][dir="rtl"] .env-ano-table td { unicode-bidi: plaintext; }
+
+@media (max-width: 900px) {
+  .env-ano-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .env-ano-kpis { grid-template-columns: minmax(0, 1fr); }
+  .env-ano-barres li { grid-template-columns: minmax(0, 7rem) 1fr 2.6rem; }
+  .env-ano-chart { height: 240px; }
+  .env-ano-colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .env-ano-carte { transition: none; }
+}
+
+/* Colonnes du détail : jamais élargies par un tableau (il défile dans .table-scroll). */
+.env-ano-detail > * { min-width: 0; }
+@media (max-width: 1100px) { .env-ano-detail { grid-template-columns: minmax(0, 1fr); } }
+.env-ano-detail .table-scroll { max-width: 100%; overflow-x: auto; }
+/* Thème sombre : page courante lisible (scopé au module, beeflow.css inchangé). */
+[data-env-theme="sombre"] .env-ano-pagination .is-current { background: var(--honey); color: #2B1B0F; }
+
+/* Panneau dépliable « Détails du fonctionnement » (fermé par défaut). */
+.env-ano-tete-depliable { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.env-ano-bouton-details {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .75rem; min-height: 2rem;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink);
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.env-ano-bouton-details .ico { width: 16px; height: 16px; flex: none; }
+.env-ano-bouton-details .ico:last-child { transition: transform .25s ease; }
+.env-ano-bouton-details[aria-expanded="true"] .ico:last-child { transform: rotate(180deg); }
+.env-ano-bouton-details:hover { border-color: var(--honey); background: var(--wax); }
+.env-ano-bouton-details:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+[data-env-theme="sombre"] .env-ano-bouton-details:hover { background: #3A2E1C; }
+.env-ano-depliable {
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows .28s ease, opacity .22s ease, visibility 0s linear .28s;
+}
+.env-ano-depliable[data-ouvert="true"] {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows .28s ease, opacity .22s ease .05s, visibility 0s;
+}
+.env-ano-depliable-interieur { min-height: 0; overflow: hidden; }
+.env-ano-depliable-interieur > .env-ano-liste { margin-top: .6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .env-ano-depliable, .env-ano-depliable[data-ouvert="true"], .env-ano-bouton-details .ico:last-child { transition: none; }
+}

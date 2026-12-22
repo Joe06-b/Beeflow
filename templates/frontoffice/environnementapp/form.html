@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container page">
 
   <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -40,5 +42,6 @@
     </div>
   </div>
 
+</div>
 </div>
 {% endblock %}

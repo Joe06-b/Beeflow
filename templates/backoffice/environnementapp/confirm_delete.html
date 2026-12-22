@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 <section class="panel env-confirm env-confirm-bo">
   <span class="hex env-confirm-icon">{% include "includes/icon.html" with i="trash" %}</span>
   <h1>{% if multiple %}Supprimer {{ nb_supprimables }} zone{{ nb_supprimables|pluralize }} ?{% else %}Supprimer cette zone ?{% endif %}</h1>
@@ -74,4 +76,5 @@
   </form>
   {% endif %}
 </section>
+</div>
 {% endblock %}

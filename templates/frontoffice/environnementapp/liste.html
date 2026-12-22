@@ -8,6 +8,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container page">
 
   <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -26,6 +28,9 @@
     <div class="page-actions">
       <a href="{% url 'environnement:alertes' %}" class="btn btn-ghost" data-lien-alertes>
         {% include "includes/icon.html" with i="bell" %} Alertes
+      </a>
+      <a href="{% url 'environnement:evaluation' %}" class="btn btn-ghost">
+        {% include "includes/icon.html" with i="pin" %} Évaluation des zones
       </a>
       <a href="{% url 'environnement:meteo' %}" class="btn btn-ghost">
         {% include "includes/icon.html" with i="sun" %} Météo des zones
@@ -393,5 +398,6 @@
 
   </section>
 
+</div>
 </div>
 {% endblock %}

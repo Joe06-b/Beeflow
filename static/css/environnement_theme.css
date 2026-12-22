@@ -1,0 +1,196 @@
+/* Module Environnement — thèmes clair/sombre et sens de lecture (US 5.10, phase D).
+   Tout est limité à [data-env-racine] : l'en-tête, le menu latéral, le pied de page
+   et les autres modules de BeeFlow ne sont pas concernés. */
+
+/* ---------- Barre de préférences ---------- */
+.env-preferences { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-block: 4px 10px; }
+.env-preferences.container { margin-top: 14px; }
+.env-preferences-groupe { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); }
+.env-preferences-bouton {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.env-preferences-bouton .ico { width: 15px; height: 15px; }
+.env-preferences-bouton[lang="ar"] { font-size: 15px; line-height: 1; }
+.env-preferences-bouton:hover { color: var(--ink); }
+.env-preferences-bouton[aria-pressed="true"] { background: var(--honey); color: #2E2219; }
+.env-preferences-bouton:focus-visible { outline: 3px solid var(--honey-ink); outline-offset: 2px; }
+.env-visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Arabe : contenu masqué le temps de la traduction (au plus 2,5 s, voir _preferences.html). */
+.env-traduction-attente { visibility: hidden; }
+
+/* ---------- Mode sombre : jetons ---------- */
+[data-env-racine][data-env-theme="sombre"] {
+    --white: #221C17;
+    --wax: #2B231C;
+    --paper: #18140F;
+    --line: #43382E;
+    --line-2: #362D25;
+    --ink: #F2EADF;
+    --muted: #C2B4A3;
+    --propolis: #F2E7D7;
+    --brown: #EBD3B0;
+    --brown-2: #DDBB8F;
+    --honey-ink: #F2C95E;
+    --good: #8ACB98;   --good-bg: #1F3527;
+    --warn: #F0C062;   --warn-bg: #3B2E13;
+    --bad:  #F4A196;   --bad-bg:  #43231D;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 26px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+    background: #18140F;
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 4px 14px 18px;
+}
+.env-racine-fo[data-env-theme="sombre"] { margin: 10px 12px 0; padding-bottom: 28px; }
+[data-env-theme="sombre"] h1, [data-env-theme="sombre"] h2, [data-env-theme="sombre"] h3,
+[data-env-theme="sombre"] h4, [data-env-theme="sombre"] strong, [data-env-theme="sombre"] label,
+[data-env-theme="sombre"] dt, [data-env-theme="sombre"] th, [data-env-theme="sombre"] legend { color: var(--ink); }
+[data-env-theme="sombre"] a:not(.btn) { color: var(--honey-ink); }
+[data-env-theme="sombre"] .muted, [data-env-theme="sombre"] .breadcrumb, [data-env-theme="sombre"] .breadcrumb a,
+[data-env-theme="sombre"] .page-head p { color: var(--muted); }
+
+/* Composants BeeFlow utilisés par le module (couleurs codées en dur dans beeflow.css). */
+[data-env-theme="sombre"] .btn-ghost, [data-env-theme="sombre"] .btn-outline { background: var(--white); color: var(--brown); border-color: var(--line); }
+[data-env-theme="sombre"] .btn-ghost:hover, [data-env-theme="sombre"] .btn-outline:hover { background: var(--wax); color: var(--ink); }
+[data-env-theme="sombre"] .btn-honey, [data-env-theme="sombre"] .btn-primary { color: #241A10; }
+[data-env-theme="sombre"] .btn-link { color: var(--honey-ink); }
+[data-env-theme="sombre"] .btn-danger-ghost { background: transparent; color: var(--bad); border-color: #6B3A33; }
+[data-env-theme="sombre"] .btn[disabled], [data-env-theme="sombre"] button[disabled] { opacity: .55; }
+[data-env-theme="sombre"] .icon-btn { background: var(--white); color: var(--muted); border-color: var(--line); }
+[data-env-theme="sombre"] .icon-btn:hover { background: var(--wax); color: var(--ink); }
+[data-env-theme="sombre"] .bf-input, [data-env-theme="sombre"] .bf-select,
+[data-env-theme="sombre"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-env-theme="sombre"] select, [data-env-theme="sombre"] textarea {
+    background-color: #1B1611; color: var(--ink); border-color: var(--line);
+}
+[data-env-theme="sombre"] .bf-input::placeholder, [data-env-theme="sombre"] input::placeholder { color: #9C8E7E; }
+[data-env-theme="sombre"] .bf-input:hover, [data-env-theme="sombre"] .bf-select:hover { border-color: #5C4E40; }
+[data-env-theme="sombre"] .field.has-error .bf-input, [data-env-theme="sombre"] .field.has-error .bf-select { background: #2E1B17; border-color: var(--bad); }
+[data-env-theme="sombre"] .errorlist, [data-env-theme="sombre"] .field-error { color: var(--bad); }
+[data-env-theme="sombre"] .table tbody tr:hover { background: #2A231C; }
+[data-env-theme="sombre"] .table th { color: var(--muted); }
+[data-env-theme="sombre"] .badge.is-neutral { background: #3A3129; color: var(--muted); }
+[data-env-theme="sombre"] .badge.is-good { background: var(--good-bg); color: var(--good); }
+[data-env-theme="sombre"] .badge.is-warn { background: var(--warn-bg); color: var(--warn); }
+[data-env-theme="sombre"] .badge.is-bad { background: var(--bad-bg); color: var(--bad); }
+[data-env-theme="sombre"] .alert { color: #F3D58E; }
+[data-env-theme="sombre"] .alert.danger { color: #F6B3A9; }
+[data-env-theme="sombre"] .alert.success { color: #A9DAB3; }
+[data-env-theme="sombre"] .tabs { background: #2B231C; }
+[data-env-theme="sombre"] .tabs a, [data-env-theme="sombre"] .tabs button { color: var(--muted); }
+[data-env-theme="sombre"] .tabs .is-active, [data-env-theme="sombre"] .tabs [aria-current="page"] { background: var(--white); color: var(--ink); }
+[data-env-theme="sombre"] .card-hex, [data-env-theme="sombre"] .hex { background: #3A2E20; color: var(--honey-ink); }
+[data-env-theme="sombre"] .kpi.is-warn .hex { background: var(--warn-bg); color: var(--warn); }
+[data-env-theme="sombre"] .kpi.is-bad .hex { background: var(--bad-bg); color: var(--bad); }
+[data-env-theme="sombre"] .kpi.is-good .hex { background: var(--good-bg); color: var(--good); }
+[data-env-theme="sombre"] details, [data-env-theme="sombre"] summary { color: var(--ink); }
+[data-env-theme="sombre"] hr { border-color: var(--line); }
+
+/* Module : surfaces claires codées en dur dans environnement.css. */
+[data-env-theme="sombre"] .env-plan-kpi,
+[data-env-theme="sombre"] .env-plan-synthese,
+[data-env-theme="sombre"] .env-calcul-detail,
+[data-env-theme="sombre"] .env-confirmation { background: var(--white); }
+[data-env-theme="sombre"] .env-plan-recherche-saisie,
+[data-env-theme="sombre"] .env-plan-resultats,
+[data-env-theme="sombre"] .env-plan-selecteur select,
+[data-env-theme="sombre"] .env-plan-filtre,
+[data-env-theme="sombre"] .env-plan-tout-afficher,
+[data-env-theme="sombre"] .env-fiche-onglet,
+[data-env-theme="sombre"] .env-fiche-retour { background: #1B1611; color: var(--ink); border-color: var(--line); }
+[data-env-theme="sombre"] .env-plan-resultat { color: var(--ink); }
+[data-env-theme="sombre"] .env-plan-resultat:hover, [data-env-theme="sombre"] .env-plan-resultat:focus-visible,
+[data-env-theme="sombre"] .env-plan-top button:hover, [data-env-theme="sombre"] .env-plan-toutes button:hover { background: #3A2E1C; }
+[data-env-theme="sombre"] .env-plan-filtre[aria-pressed="false"] { background: #221C17; }
+[data-env-theme="sombre"] .env-plan-filtre-nombre, [data-env-theme="sombre"] .env-plan-recherche-effacer,
+[data-env-theme="sombre"] .env-plan-repartition, [data-env-theme="sombre"] .env-barre { background: #3A3129; color: var(--ink); }
+[data-env-theme="sombre"] .env-plan-filtre-etat.is-actif { background: #3B2E13; color: var(--ink); }
+[data-env-theme="sombre"] .env-fiche-resume { background: #2E2519; color: var(--ink); }
+[data-env-theme="sombre"] .env-fiche-anneau .env-anneau-fond { stroke: #3A3129; }
+[data-env-theme="sombre"] .env-fiche-puce.is-manque, [data-env-theme="sombre"] .env-condition.is-manque,
+[data-env-theme="sombre"] .env-lecture.is-absent .env-lecture-etat { background: #2B241E; color: var(--muted); border-color: #5A4E42; }
+[data-env-theme="sombre"] .env-lecture.is-intermediaire .env-lecture-etat { background: #3B2E13; color: #F3D58E; }
+[data-env-theme="sombre"] .env-eval-fiche-criteres .env-barre span { background: var(--honey); }
+[data-env-theme="sombre"] .env-plan-indicateur { background: var(--honey); color: #241A10; }
+[data-env-theme="sombre"] .env-pastille-partielle { border-color: var(--ink); }
+[data-env-theme="sombre"] .env-pastille-reelle { background: var(--ink); }
+
+/* Carte hexagonale : fond, repères, contours et fiche rapide. */
+[data-env-theme="sombre"] .env-eval-fond { fill: #1D1813; }
+[data-env-theme="sombre"] .env-plan-stop-vert { stop-color: #23331F; }
+[data-env-theme="sombre"] .env-plan-stop-miel { stop-color: #3A2E17; }
+[data-env-theme="sombre"] .env-plan-nord circle { fill: #2B231C; stroke: #5A4E42; }
+[data-env-theme="sombre"] .env-plan-echelle rect { fill: #2B231C; }
+[data-env-theme="sombre"] .env-plan-position-reelle { stroke: #18140F; }
+[data-env-theme="sombre"] .env-classe-non-evaluee { --env-classe: #2B241E; --env-classe-fond: #2B241E; --env-classe-trait: #A89A89; --env-classe-texte: #E6DACB; }
+[data-env-theme="sombre"] .env-eval-point.is-partielle .env-eval-forme { stroke: #F2E7D7; }
+[data-env-theme="sombre"] .env-eval-classe rect { stroke: #18140F; }
+[data-env-theme="sombre"] .env-plan-infobulle,
+.env-plan-infobulle[data-env-theme="sombre"] { background: rgba(34, 28, 23, .97); color: var(--ink, #F2EADF); border-color: #43382E; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .8); }
+[data-env-theme="sombre"] .env-fiche-rapide-nom { color: var(--ink); }
+
+/* ---------- Arabe : sens de lecture RTL limité au module ---------- */
+[data-env-racine][dir="rtl"] { text-align: right; }
+[data-env-racine][dir="rtl"] .table th, [data-env-racine][dir="rtl"] .table td,
+[data-env-racine][dir="rtl"] .env-calcul-conditions th, [data-env-racine][dir="rtl"] .env-calcul-conditions td { text-align: right; }
+[data-env-racine][dir="rtl"] .num, [data-env-racine][dir="rtl"] td.num { text-align: left; }
+[data-env-racine][dir="rtl"] .breadcrumb .ico,
+[data-env-racine][dir="rtl"] .ico-arrow-right, [data-env-racine][dir="rtl"] .ico-arrow-left,
+[data-env-racine][dir="rtl"] .ico-chevron-right, [data-env-racine][dir="rtl"] .ico-chevron-left { transform: scaleX(-1); }
+[data-env-racine][dir="rtl"] .breadcrumb a .ico { transform: none; }
+[data-env-racine][dir="rtl"] .env-preferences { justify-content: flex-start; }
+[data-env-racine][dir="rtl"] .kpi + .kpi { border-left: 0; border-right: 1px solid var(--line-2); }
+[data-env-racine][dir="rtl"] .search .ico { left: auto; right: 13px; }
+[data-env-racine][dir="rtl"] .search input, [data-env-racine][dir="rtl"] .search .bf-input { padding-left: 14px; padding-right: 40px; }
+[data-env-racine][dir="rtl"] .env-plan-recherche-saisie { text-align: right; }
+[data-env-racine][dir="rtl"] .env-plan-repartition-legende strong { margin-left: 0; margin-right: auto; }
+/* Le plan reste géométrique (nord en haut, est à droite) : seul le texte suit le sens arabe. */
+[data-env-racine][dir="rtl"] svg { direction: ltr; }
+[data-env-racine][dir="rtl"] svg text { direction: rtl; unicode-bidi: plaintext; }
+/* Nombres, unités, dates : isolés pour rester lisibles dans une phrase arabe. */
+[data-env-racine][dir="rtl"] .kpi-value, [data-env-racine][dir="rtl"] time,
+[data-env-racine][dir="rtl"] input[type="number"], [data-env-racine][dir="rtl"] input[type="date"],
+[data-env-racine][dir="rtl"] input[type="datetime-local"] { unicode-bidi: isolate; }
+[data-env-racine][dir="rtl"] input[type="number"], [data-env-racine][dir="rtl"] input[type="date"],
+[data-env-racine][dir="rtl"] input[type="datetime-local"] { direction: ltr; text-align: right; }
+.env-plan-infobulle[dir="rtl"] { text-align: right; }
+
+/* ---------- Mode sombre : compléments issus de la vérification de contraste ---------- */
+[data-env-theme="sombre"] .table th { background: #2B231C; border-color: var(--line); }
+[data-env-theme="sombre"] .table td { border-color: var(--line-2); }
+[data-env-theme="sombre"] .env-advanced { background: #1D1813; border-color: var(--line); }
+[data-env-theme="sombre"] .env-plan-comprendre summary, [data-env-theme="sombre"] .env-fiche-detail summary,
+[data-env-theme="sombre"] .env-plan-toutes summary, [data-env-theme="sombre"] .env-calcul-details > summary,
+[data-env-theme="sombre"] .env-methode > summary { background: #2B231C; color: var(--ink); border-color: var(--line); }
+[data-env-theme="sombre"] .env-calcul-details-corps { background: #1D1813; border-color: var(--line); }
+[data-env-theme="sombre"] .env-eval-fiche { background: var(--white); }
+[data-env-theme="sombre"] .env-plan-puce { background: #3A2E1C; color: var(--honey); }
+[data-env-theme="sombre"] .notice.is-bad { color: #F6B3A9; border-color: #6B3A33; }
+[data-env-theme="sombre"] .notice.is-warn { color: #F3D58E; border-color: #6A5220; }
+[data-env-theme="sombre"] .notice.is-good { color: #A9DAB3; border-color: #345A3D; }
+[data-env-theme="sombre"] .notice { border-color: var(--line); }
+
+/* Météo (meteo.css) : palette olive adaptée au fond sombre. */
+[data-env-theme="sombre"] .meteo-page, [data-env-theme="sombre"] .meteo-bo-page, [data-env-theme="sombre"] .meteo-bo-detail {
+    --meteo-olive: #C3CFA3; --meteo-sage: #28331F; --meteo-cream: #241F18; --meteo-ink: #ECF1E4;
+}
+[data-env-theme="sombre"] .meteo-day-card { background: #241F18; color: var(--ink); border-color: var(--line); }
+[data-env-theme="sombre"] .meteo-day-card[aria-pressed="true"] { background: #28331F; }
+[data-env-theme="sombre"] .meteo-day-card .meteo-day-date, [data-env-theme="sombre"] .meteo-day-card .meteo-day-probability { color: var(--muted); }
+[data-env-theme="sombre"] .env-calcul-conditions th { background: #2B231C; color: var(--ink); border-color: var(--line); }
+
+/* ---------- Mode clair : statuts légèrement assombris (contraste ≥ 4,5:1), dans le module seulement ---------- */
+[data-env-racine]:not([data-env-theme="sombre"]) { --good: #33683D; --warn: #855304; --muted: #6A5A4C; }
+[data-env-racine]:not([data-env-theme="sombre"]) .env-classe-favorable.badge,
+[data-env-racine]:not([data-env-theme="sombre"]) .badge.env-classe-favorable { color: #44702F; }
+[data-env-racine]:not([data-env-theme="sombre"]) .env-lecture.is-intermediaire .env-lecture-etat { color: #74561A; }
+
+/* Arabe : cellules et valeurs isolées (direction déduite de leur propre contenu) pour que
+   « 22,0 °C », les coordonnées ou les noms de zones en caractères latins restent dans le bon ordre. */
+[data-env-racine][dir="rtl"] td, [data-env-racine][dir="rtl"] dd, [data-env-racine][dir="rtl"] .badge,
+[data-env-racine][dir="rtl"] .kpi-value, [data-env-racine][dir="rtl"] .meteo-metric strong { unicode-bidi: plaintext; }
+[data-env-racine][dir="rtl"] .kpi-value small { margin-left: 0; margin-right: 4px; }
+[data-env-racine][dir="rtl"] .meteo-temperature, [data-env-racine][dir="rtl"] .meteo-metric strong,
+[data-env-racine][dir="rtl"] .meteo-day-card strong, [data-env-racine][dir="rtl"] .meteo-feels { unicode-bidi: plaintext; }

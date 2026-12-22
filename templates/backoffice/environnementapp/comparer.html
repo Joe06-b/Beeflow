@@ -1,0 +1,83 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Comparer des zones | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}?v=20261217-1">{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="evaluation" %}
+
+<section class="panel" aria-labelledby="titre-comparer">
+  <div class="panel-head">
+    <h2 id="titre-comparer">{% include "includes/icon.html" with i="users" %} Quelle zone est la plus favorable aux abeilles ?</h2>
+    <a href="{% url 'environnement_bo:evaluation' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="arrow-left" %} Retour à l'évaluation</a>
+  </div>
+  {% if reserve_admin %}
+  <p class="muted" data-reserve-admin>Les comparaisons enregistrent des jugements : elles sont réservées aux administrateurs.</p>
+  {% else %}
+  <p class="muted">
+    Vos jugements sont enregistrés sous le pseudonyme <strong>{{ juge }}</strong>, avec une copie des critères à cet instant.
+    Ils serviront plus tard à proposer une pondération apprise ; la pondération experte reste utilisée tant qu'un modèle
+    appris n'a pas été validé. {{ nb_jugements_session }} jugement(s) dans cette série.
+  </p>
+
+  {% if gauche and droite %}
+  <form method="post" class="env-comparer" data-comparaison>
+    {% csrf_token %}
+    <input type="hidden" name="gauche" value="{{ gauche.pk }}">
+    <input type="hidden" name="droite" value="{{ droite.pk }}">
+    <div class="env-comparer-grille">
+      {% include "backoffice/environnementapp/_zone_comparee.html" with zone=gauche cote="gauche" %}
+      {% include "backoffice/environnementapp/_zone_comparee.html" with zone=droite cote="droite" %}
+    </div>
+    <div class="env-comparer-actions">
+      <button type="submit" name="choix" value="gauche" class="btn btn-honey">{{ gauche.nomZone }} est plus favorable</button>
+      <button type="submit" name="choix" value="equivalent" class="btn btn-ghost">Équivalentes</button>
+      <button type="submit" name="choix" value="droite" class="btn btn-honey">{{ droite.nomZone }} est plus favorable</button>
+    </div>
+  </form>
+  {% else %}
+  <div class="empty" data-aucune-paire>
+    <p>Aucune nouvelle paire à comparer dans cette série (il faut au moins deux zones).</p>
+  </div>
+  {% endif %}
+
+  <form method="post" class="env-comparer-serie">
+    {% csrf_token %}
+    <button type="submit" name="action" value="nouvelle_serie" class="btn btn-ghost btn-sm">Démarrer une nouvelle série</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="titre-apprentissage">
+  <div class="panel-head">
+    <h2 id="titre-apprentissage">{% include "includes/icon.html" with i="chart" %} État de l'apprentissage</h2>
+  </div>
+  <p data-methode-active>Méthode active : <strong>pondération experte</strong>.</p>
+  <table class="table env-eval-criteres" data-conditions-apprentissage>
+    <thead><tr><th scope="col">Condition minimale</th><th scope="col">Actuel</th><th scope="col">Minimum</th><th scope="col">État</th></tr></thead>
+    <tbody>
+      {% for c in apprentissage.conditions %}
+      <tr>
+        <td>{{ c.libelle }}</td>
+        <td class="num">{% if c.valeur is None %}non mesurable{% else %}{{ c.valeur }}{% if c.nom == "accord" %} %{% endif %}{% endif %}</td>
+        <td class="num">{{ c.minimum }}{% if c.nom == "accord" %} %{% endif %}</td>
+        <td>{% if c.ok %}<span class="badge is-good">atteint</span>{% else %}<span class="badge is-neutral">non atteint</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if apprentissage.intervalle_accord_95 %}
+  <p class="muted">Intervalle de confiance à 95 % du taux d'accord : {{ apprentissage.intervalle_accord_95.0|floatformat:2 }} à {{ apprentissage.intervalle_accord_95.1|floatformat:2 }}.</p>
+  {% endif %}
+  {% if not apprentissage.donnees_suffisantes %}
+  <p class="muted">Entraînement bloqué : au moins une condition minimale n'est pas atteinte.</p>
+  {% else %}
+  <p class="muted">Conditions minimales atteintes (ce n'est pas une garantie de qualité) ; l'entraînement reste désactivé tant que l'algorithme n'est pas validé, et aucun modèle appris n'est activé automatiquement.</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

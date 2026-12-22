@@ -9,6 +9,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container page"
      data-meteo-alertes
      data-weather-url-template="{{ weather_url_template }}">
@@ -28,6 +30,7 @@
     </div>
     <div class="page-actions">
       <a href="{% url 'environnement:meteo' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="sun" %} Météo des zones</a>
+      <a href="{% url 'environnement:anomalies' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="flask" %} Anomalies</a>
       <a href="{% url 'environnement:liste' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="list" %} Toutes les zones</a>
     </div>
   </header>
@@ -96,7 +99,7 @@
     </div>
   </section>
 
-  <section class="table-card" data-bloc-zones-a-surveiller>
+  <section class="table-card" id="zones-a-surveiller" data-bloc-zones-a-surveiller>
     <div class="table-card-head">
       <h2>{% include "includes/icon.html" with i="alert" %} Zones à surveiller (données enregistrées)</h2>
       <span class="muted small">Risque élevé ou critique, ou relevé de plus de 30 jours. Aucune donnée météo utilisée.</span>
@@ -136,6 +139,7 @@
     {% include "frontoffice/environnementapp/_regles_activite.html" %}
     <p class="muted small">{{ regles_vol.mention }}</p>
   </div>
+</div>
 </div>
 {% endblock %}
 

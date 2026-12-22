@@ -1,0 +1,90 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Modèles de détection des anomalies | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/environnement_anomalies.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="anomalies" %}
+{% include "backoffice/environnementapp/_anomalies_sous_onglets.html" with sous_onglet="modeles" %}
+
+<section class="panel" aria-labelledby="titre-fonctionnement">
+  <div class="panel-head env-ano-tete-depliable">
+    <h2 id="titre-fonctionnement">{% include "includes/icon.html" with i="flask" %} Fonctionnement</h2>
+    <button type="button" class="env-ano-bouton-details" id="bouton-details-fonctionnement"
+            aria-expanded="false" aria-controls="details-fonctionnement" data-ano-depliant>
+      {% include "includes/icon.html" with i="list" %}<span>Détails du fonctionnement</span>{% include "includes/icon.html" with i="chevron-down" %}
+    </button>
+  </div>
+  <div class="env-ano-depliable" id="details-fonctionnement" role="region"
+       aria-labelledby="bouton-details-fonctionnement" data-ouvert="false">
+    <div class="env-ano-depliable-interieur">
+      <ul class="env-ano-liste">
+        <li>Un modèle Isolation Forest par cellule climatique apprend le comportement journalier habituel à partir de 12 années de réanalyse ERA5-Land (ERA5 en repli pour les précipitations et le vent).</li>
+        <li>Les 3 années suivantes ne servent jamais à l'apprentissage : elles servent à l'évaluation indépendante, avec des anomalies synthétiques injectées en mémoire (jamais enregistrées).</li>
+        <li>Un modèle candidat n'est jamais adopté automatiquement : l'adoption, le rejet et le recalibrage sont des décisions explicites et tracées.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="table-card">
+  <div class="table-card-head"><span>{{ lignes|length }} modèle(s)</span></div>
+  {% if lignes %}
+  <div class="table-scroll">
+    <table class="table env-ano-table">
+      <thead>
+        <tr>
+          <th scope="col">Cellule</th>
+          <th scope="col">Version</th>
+          <th scope="col">Décision</th>
+          <th scope="col">Apprentissage</th>
+          <th scope="col">Rappel (injections)</th>
+          <th scope="col">Jours signalés (évaluation)</th>
+          <th scope="col">Stabilité</th>
+          <th scope="col">Anomalies</th>
+          <th scope="col">Précision observée</th>
+          <th scope="col">Proposition</th>
+          <th scope="col"><span class="env-visuellement-cache">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in lignes %}
+        {% with m=l.modele ev=l.modele.metriques.evaluation %}
+        <tr data-modele="{{ m.pk }}">
+          <th scope="row" data-env-sans-traduction>{{ m.cle_cellule }}</th>
+          <td>v{{ m.version }}</td>
+          <td>
+            <span class="badge {% if m.decision == 'adopte' %}is-good{% elif m.decision == 'rejete' %}is-bad{% else %}is-warn{% endif %}">{{ m.get_decision_display }}</span>
+            {% if m.actif %}<span class="badge is-good">Actif</span>{% endif %}
+          </td>
+          <td>{{ m.periode_debut|date:"Y" }}–{{ m.periode_fin|date:"Y" }}</td>
+          <td>{% if ev.disponible %}{% widthratio ev.methodes.isolation_forest.rappel_moyen 1 100 %} %{% else %}—{% endif %}</td>
+          <td>{% if ev.disponible %}{{ ev.methodes.isolation_forest.taux_signalement|floatformat:3 }}{% else %}—{% endif %}</td>
+          <td>{% if ev.disponible %}{{ ev.stabilite.spearman_min|floatformat:3 }}{% else %}—{% endif %}</td>
+          <td>{{ l.indicateurs.anomalies }} ({{ l.indicateurs.en_attente }} à examiner)</td>
+          <td>{% if l.indicateurs.precision_observee is not None %}{% widthratio l.indicateurs.precision_observee 1 100 %} %{% else %}—{% endif %}</td>
+          <td>{% if l.proposition.type == "aucune" %}<span class="muted">Aucune</span>{% else %}<span class="badge is-warn">{% if l.proposition.type == "relever_seuil" %}Relever le seuil{% else %}Dérive possible{% endif %}</span>{% endif %}</td>
+          <td><a href="{% url 'environnement_bo:anomalies_modele_detail' m.pk %}" class="btn btn-ghost btn-sm">{% include "includes/icon.html" with i="eye" %} Examiner<span class="env-visuellement-cache" data-env-sans-traduction> — {{ m.cle_cellule }} v{{ m.version }}</span></a></td>
+        </tr>
+        {% endwith %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty" data-etat-anomalies="aucun-modele">
+    <span class="hex">{% include "includes/icon.html" with i="flask" %}</span>
+    <h3>Aucun modèle</h3>
+    <p>Importez les séries climatiques puis entraînez un modèle candidat par cellule (commandes importer_series_climat et entrainer_modele_anomalies).</p>
+  </div>
+  {% endif %}
+</div>
+</div>
+<script src="{% static 'js/environnement/anomalies.js' %}?v=2" defer></script>
+{% endblock %}

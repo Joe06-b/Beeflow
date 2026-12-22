@@ -8,6 +8,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 <div class="meteo-bo-detail"
       data-meteo-backoffice-detail
       data-weather-url="{{ weather_url }}"
@@ -107,6 +109,7 @@
 
   {% include "frontoffice/environnementapp/_activite_meteo.html" %}
   <form class="meteo-csrf" aria-hidden="true">{% csrf_token %}</form>
+</div>
 </div>
 {% endblock %}
 

@@ -416,11 +416,12 @@ def ruches_par_zone(ids):
     Lecture seule : aucune donnée de rucheapp n'est modifiée. Le modèle est
     obtenu par apps.get_model pour ne pas importer rucheapp directement.
 
-    Limite connue : Ruche.idZone est un simple entier, sans clé étrangère.
-    Une ruche rattachée entre cette vérification et la suppression de la
-    zone (création simultanée) ne peut pas être détectée : elle garderait un
-    idZone vers une zone supprimée. Seule une clé étrangère PROTECT dans
-    rucheapp l'empêcherait ; elle n'est pas ajoutée (module d'un autre membre).
+    Ruche.idZone est une clé étrangère vers Environnement avec
+    on_delete=PROTECT (rucheapp, migration 0006) : Django refuse lui-même la
+    suppression d'une zone qui a des ruches (ProtectedError), y compris si une
+    ruche est rattachée entre cette vérification et la suppression. Cette
+    vérification préalable reste utile pour afficher un message clair, avec
+    les codes des ruches, avant toute tentative de suppression.
     """
     ids = [int(i) for i in ids]
     ruches = {i: [] for i in ids}

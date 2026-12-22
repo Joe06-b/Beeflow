@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 <nav class="breadcrumb env-bo-crumb" aria-label="Fil d'Ariane">
   <a href="{% url 'environnement_bo:liste' %}">{% include "includes/icon.html" with i="arrow-left" %} Gestion des zones</a>
 </nav>
@@ -27,5 +29,6 @@
     </div>
     {% include "frontoffice/environnementapp/_regles.html" %}
   </div>
+</div>
 </div>
 {% endblock %}

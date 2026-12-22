@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="{% static 'css/environnement.css' %}?v=20261121-1">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 {% include "backoffice/environnementapp/_onglets.html" with onglet="stats" %}
 
 {% if filtres_invalides %}
@@ -154,25 +156,34 @@
 </div>
 
 {{ graphiques|json_script:"donnees-graphiques" }}
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'vendor/chart.umd.js' %}"></script>
 <script>
-  (function () {
+  // Exécuté après preferences.js (scripts différés) : libellés traduits et couleurs du thème du module.
+  document.addEventListener("DOMContentLoaded", function () {
     const dataNode = document.getElementById("donnees-graphiques");
     if (typeof Chart === "undefined" || !dataNode) return;
     const g = JSON.parse(dataNode.textContent);
+    const P = window.EnvPreferences;
+    const t = s => (P ? P.t(s) : s);
+    const sombre = () => !!P && P.theme() === "sombre";
+    const graphiques = [];
+    ["vegetation", "risque", "floraison", "anciennete"].forEach(cle => {
+      if (g[cle] && g[cle].labels) g[cle].labels = g[cle].labels.map(t);
+    });
 
     Chart.defaults.font.family = "Figtree, 'Segoe UI', sans-serif";
     Chart.defaults.font.size = 12.5;
-    Chart.defaults.color = "#7A6A5B";
+    Chart.defaults.color = sombre() ? "#C2B4A3" : "#7A6A5B";
     Chart.defaults.plugins.tooltip.backgroundColor = "#2B1B0F";
     Chart.defaults.plugins.tooltip.titleColor = "#E9B949";
     Chart.defaults.plugins.tooltip.padding = 10;
     Chart.defaults.plugins.tooltip.cornerRadius = 10;
 
-    const grille = "#EFE6D6";
+    const grille = sombre() ? "#3A3129" : "#EFE6D6";
     const couleursVegetation = ["#9C5A2E", "#C98A00", "#3F7A4A", "#7A9B76", "#D9A13A", "#8B7355"];
 
     function anneau(id, repartition, couleurs) {
@@ -181,14 +192,14 @@
         const proportion = total ? (repartition.data[index] * 100 / total).toFixed(1) : "0.0";
         return `${libelle} (${proportion} %)`;
       });
-      new Chart(document.getElementById(id), {
+      graphiques.push(new Chart(document.getElementById(id), {
         type: "doughnut",
         data: {
           labels: libelles,
           datasets: [{
             data: repartition.data,
             backgroundColor: couleurs,
-            borderColor: "#FFFCF6",
+            borderColor: sombre() ? "#221C17" : "#FFFCF6",
             borderWidth: 3,
             hoverOffset: 5,
           }],
@@ -198,17 +209,17 @@
           cutout: "62%",
           plugins: {
             legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 14 } },
-            tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} zone(s)` } },
+            tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} ${t("zone(s)")}` } },
           },
         },
-      });
+      }));
     }
 
     if (document.getElementById("chart-vegetation")) {
       anneau("chart-vegetation", g.vegetation, couleursVegetation);
       anneau("chart-risque", g.risque, ["#3F7A4A", "#E0A526", "#C65B32", "#A93C30", "#8B7355"]);
 
-      new Chart(document.getElementById("chart-floraison"), {
+      graphiques.push(new Chart(document.getElementById("chart-floraison"), {
         type: "bar",
         data: {
           labels: g.floraison.labels,
@@ -225,16 +236,16 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: c => ` ${c.raw} zone(s) · ${(g.floraison.surfaces || [])[c.dataIndex] ?? 0} ha` } },
+            tooltip: { callbacks: { label: c => ` ${c.raw} ${t("zone(s)")} · ${(g.floraison.surfaces || [])[c.dataIndex] ?? 0} ${t("ha")}` } },
           },
           scales: {
             x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grille }, border: { display: false } },
             y: { grid: { display: false }, border: { color: grille } },
           },
         },
-      });
+      }));
 
-      new Chart(document.getElementById("chart-anciennete"), {
+      graphiques.push(new Chart(document.getElementById("chart-anciennete"), {
         type: "bar",
         data: {
           labels: g.anciennete.labels,
@@ -249,16 +260,30 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: c => ` ${c.raw} zone(s)` } },
+            tooltip: { callbacks: { label: c => ` ${c.raw} ${t("zone(s)")}` } },
           },
           scales: {
             y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grille }, border: { display: false } },
             x: { grid: { display: false }, border: { color: grille } },
           },
         },
-      });
+      }));
     }
 
-  })();
+    // Changement de thème du module : couleurs des axes, grilles et contours mises à jour.
+    document.addEventListener("env:theme", function () {
+      const texte = sombre() ? "#C2B4A3" : "#7A6A5B", ligne = sombre() ? "#3A3129" : "#EFE6D6";
+      graphiques.forEach(ch => {
+        Object.values(ch.options.scales || {}).forEach(s => {
+          if (s.ticks) s.ticks.color = texte;
+          if (s.grid && s.grid.display !== false) s.grid.color = ligne;
+          if (s.border) s.border.color = ligne;
+        });
+        if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) ch.options.plugins.legend.labels.color = texte;
+        if (ch.config.type === "doughnut") ch.data.datasets[0].borderColor = sombre() ? "#221C17" : "#FFFCF6";
+        ch.update();
+      });
+    });
+  });
 </script>
 {% endblock %}
