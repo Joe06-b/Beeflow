@@ -1,0 +1,187 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Anomalies environnementales | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/environnement_anomalies.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="anomalies" %}
+{% include "backoffice/environnementapp/_anomalies_sous_onglets.html" with sous_onglet="liste" %}
+
+<p class="env-ano-prudence" role="note">
+  {% include "includes/icon.html" with i="alert" %}
+  <span>Une anomalie est une situation inhabituelle, pas nécessairement dangereuse. Les anomalies ne modifient ni les évaluations des zones, ni les alertes météo.</span>
+</p>
+
+<section class="kpis env-ano-kpis" aria-label="Synthèse des anomalies">
+  <div class="kpi"><span class="hex">{% include "includes/icon.html" with i="flask" %}</span>
+    <div><div class="kpi-value">{{ nb_total }}</div><div class="kpi-label">Anomalies enregistrées</div></div></div>
+  <div class="kpi is-bad"><span class="hex">{% include "includes/icon.html" with i="alert" %}</span>
+    <div><div class="kpi-value">{{ nb_importantes }}</div><div class="kpi-label">Importantes</div></div></div>
+  <div class="kpi"><span class="hex">{% include "includes/icon.html" with i="sun" %}</span>
+    <div><div class="kpi-value">{{ nb_meteo }} / {{ nb_saisie }}</div><div class="kpi-label">Météo / saisies</div></div></div>
+  <div class="kpi is-good"><span class="hex">{% include "includes/icon.html" with i="check" %}</span>
+    <div><div class="kpi-value">{{ nb_modeles_actifs }}</div><div class="kpi-label">Modèles actifs ({{ nb_candidats }} candidat(s))</div></div></div>
+</section>
+
+<nav class="env-ano-statuts" aria-label="Anomalies par statut">
+  {% for v, l, n, css in statuts_compte %}
+  <a href="?statut={{ v }}" class="env-ano-puce {% if filtres.statut == v %}is-active{% endif %}" {% if filtres.statut == v %}aria-current="true"{% endif %}><span class="badge {{ css }}">{{ l }}</span> <strong>{{ n }}</strong></a>
+  {% endfor %}
+</nav>
+
+{% if peut_ecrire %}
+<section class="panel env-ano-actions" aria-labelledby="titre-actions">
+  <div class="panel-head"><h2 id="titre-actions">{% include "includes/icon.html" with i="rotate" %} Lancer une analyse</h2></div>
+  <div class="env-ano-actions-grille">
+    <form method="post" action="{% url 'environnement_bo:anomalies_detecter' %}" data-ano-confirmer="Lancer la détection météorologique ? Une nouvelle exécution sera enregistrée ; les anciennes sont conservées.">
+      {% csrf_token %}
+      <p><strong>Détection météorologique</strong><br><span class="muted">Modèles adoptés uniquement ; importe les données récentes de réanalyse.</span></p>
+      <button type="submit" class="btn btn-honey" data-ano-envoi>{% include "includes/icon.html" with i="flask" %} Lancer la détection</button>
+    </form>
+    <form method="post" action="{% url 'environnement_bo:anomalies_controler_saisies' %}" data-ano-confirmer="Contrôler les relevés saisis ? Aucune saisie ne sera modifiée.">
+      {% csrf_token %}
+      <p><strong>Contrôle des relevés saisis</strong><br><span class="muted">Règles explicites et comparaison avec la réanalyse ; aucune correction automatique.</span></p>
+      <button type="submit" class="btn btn-ghost" data-ano-envoi>{% include "includes/icon.html" with i="check" %} Contrôler les relevés</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+<form method="get" class="panel env-ano-filtres" role="search" aria-label="Filtrer les anomalies">
+  <div class="env-ano-filtres-grille">
+    <label>Recherche
+      <input type="search" name="q" value="{{ filtres.q|default:'' }}" placeholder="Nom de zone">
+    </label>
+    <label>Zone
+      <select name="zone">
+        <option value="">Toutes les zones</option>
+        {% for z in zones %}<option value="{{ z.pk }}" data-env-sans-traduction {% if filtres.zone == z.pk %}selected{% endif %}>{{ z.nomZone }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Famille
+      <select name="famille"><option value="">Toutes les familles</option>
+        {% for v, l in familles %}<option value="{{ v }}" {% if filtres.famille == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    </label>
+    <label>Gravité
+      <select name="gravite"><option value="">Toutes les gravités</option>
+        {% for v, l in gravites %}<option value="{{ v }}" {% if filtres.gravite == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    </label>
+    <label>Méthode
+      <select name="methode"><option value="">Toutes les méthodes</option>
+        {% for v, l in methodes %}<option value="{{ v }}" {% if filtres.methode == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    </label>
+    <label>Statut
+      <select name="statut"><option value="">Tous les statuts</option>
+        {% for v, l in statuts %}<option value="{{ v }}" {% if filtres.statut == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    </label>
+    <label>Modèle
+      <select name="modele"><option value="">Tous les modèles</option>
+        {% for m in modeles_choix %}<option value="{{ m.pk }}" data-env-sans-traduction {% if filtres.modele == m.pk %}selected{% endif %}>{{ m.cle_cellule }} · v{{ m.version }}</option>{% endfor %}</select>
+    </label>
+    <label>Du <input type="date" name="debut" value="{{ filtres.debut|default:'' }}"></label>
+    <label>Au <input type="date" name="fin" value="{{ filtres.fin|default:'' }}"></label>
+  </div>
+  <div class="env-ano-filtres-actions">
+    <button type="submit" class="btn btn-honey">{% include "includes/icon.html" with i="filter" %} Filtrer</button>
+    {% if params %}<a href="{% url 'environnement_bo:anomalies' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="x" %} Effacer les filtres</a>{% endif %}
+  </div>
+</form>
+
+<div class="table-card">
+  <div class="table-card-head">
+    <span>{{ nb_resultats }} anomalie(s){% if params %} sur {{ nb_total }}{% endif %}{% if page.paginator.num_pages > 1 %}, page {{ page.number }} sur {{ page.paginator.num_pages }}{% endif %}</span>
+  </div>
+  {% if page.lignes %}
+  <div class="table-scroll">
+    <table class="table env-ano-table">
+      <thead>
+        <tr>
+          <th scope="col">Zone</th>
+          <th scope="col">Période</th>
+          <th scope="col">Famille</th>
+          <th scope="col">Mesure</th>
+          <th scope="col">Gravité</th>
+          <th scope="col">Score (centile)</th>
+          <th scope="col">Statut</th>
+          <th scope="col">Détectée le</th>
+          <th scope="col"><span class="env-visuellement-cache">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in page.lignes %}
+        <tr data-anomalie="{{ a.objet.pk }}">
+          <th scope="row" data-env-sans-traduction>{{ a.objet.zone.nomZone }}</th>
+          <td>{% if a.episode %}{{ a.debut|date:"d/m/Y" }} – {{ a.fin|date:"d/m/Y" }}{% else %}{{ a.debut|date:"d/m/Y" }}{% endif %}</td>
+          <td>{{ a.objet.get_famille_display }}</td>
+          <td>{{ a.objet.get_mesure_display }}</td>
+          <td><span class="badge {{ a.css_gravite }}">{{ a.objet.get_gravite_display }}</span></td>
+          <td>{% if a.objet.score is not None %}{{ a.objet.score|floatformat:3 }} ({{ a.centile|floatformat:1 }}){% else %}—{% endif %}</td>
+          <td><span class="badge {{ a.css_statut }}">{{ a.objet.get_statut_display }}</span></td>
+          <td>{{ a.objet.detectee_le|date:"d/m/Y H:i" }}</td>
+          <td><a href="{% url 'environnement_bo:anomalie_detail' a.objet.pk %}" class="btn btn-ghost btn-sm">{% include "includes/icon.html" with i="eye" %} Examiner<span class="env-visuellement-cache" data-env-sans-traduction> — {{ a.objet.zone.nomZone }}</span></a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "frontoffice/environnementapp/_anomalies_pagination.html" %}
+  {% elif nb_total %}
+  <div class="empty" data-etat-anomalies="aucun-resultat">
+    <span class="hex">{% include "includes/icon.html" with i="search" %}</span>
+    <h3>Aucune anomalie ne correspond à ces critères</h3>
+    <p>Modifiez les filtres ou effacez-les pour afficher toutes les anomalies.</p>
+    <a href="{% url 'environnement_bo:anomalies' %}" class="btn btn-ghost">Effacer les filtres</a>
+  </div>
+  {% else %}
+  <div class="empty" data-etat-anomalies="aucune-anomalie">
+    <span class="hex">{% include "includes/icon.html" with i="leaf" %}</span>
+    <h3>Aucune anomalie</h3>
+    <p>Aucune anomalie n'a encore été enregistrée. Lancez une détection ou un contrôle des relevés.</p>
+  </div>
+  {% endif %}
+</div>
+
+<div class="env-ano-colonnes">
+  <section class="panel" aria-labelledby="titre-executions">
+    <div class="panel-head"><h2 id="titre-executions">{% include "includes/icon.html" with i="history" %} Dernières exécutions</h2></div>
+    {% if executions %}
+    <div class="table-scroll">
+      <table class="table env-ano-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Cellule</th><th scope="col">État</th><th scope="col">Résultat</th></tr></thead>
+        <tbody>
+          {% for e in executions %}
+          <tr>
+            <td>{{ e.lancee_le|date:"d/m/Y H:i" }}</td>
+            <td>{{ e.get_type_display }}</td>
+            <td data-env-sans-traduction>{{ e.cle_cellule|default:"—" }}</td>
+            <td><span class="badge {% if e.etat == 'terminee' %}is-good{% elif e.etat == 'echec' %}is-bad{% else %}is-warn{% endif %}">{{ e.get_etat_display }}</span></td>
+            <td>{% if e.resume.anomalies_creees is not None %}{{ e.resume.anomalies_creees }} nouvelle(s), {{ e.resume.deja_connues|default:0 }} déjà connue(s){% else %}{{ e.message|default:"—" }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p class="muted">Aucune exécution pour le moment.</p>{% endif %}
+  </section>
+
+  <section class="panel" aria-labelledby="titre-insuffisantes-bo" data-etat-anomalies="zones-insuffisantes">
+    <div class="panel-head"><h2 id="titre-insuffisantes-bo">{% include "includes/icon.html" with i="pin" %} Zones sans détection météorologique</h2></div>
+    {% if zones_insuffisantes %}
+    <ul class="env-ano-liste">
+      {% for e in zones_insuffisantes %}<li><strong data-env-sans-traduction>{{ e.zone.nomZone }}</strong> — <span>{{ e.raison }}</span></li>{% endfor %}
+    </ul>
+    {% else %}<p class="muted">Toutes les zones sont couvertes par un modèle adopté.</p>{% endif %}
+  </section>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/environnement/anomalies.js' %}?v=2" defer></script>
+{% endblock %}

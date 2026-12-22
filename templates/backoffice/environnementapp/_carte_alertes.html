@@ -1,0 +1,55 @@
+{% load static %}
+{# Carte « Alertes Environnement » du tableau de bord (US 5.10 C2) : synthèse en lecture seule de zones_a_surveiller. #}
+<link rel="stylesheet" href="{% static 'css/environnement_alertes.css' %}?v=1">
+<section class="env-alertes-carte" data-env-carte-alertes data-env-racine data-env-theme-fixe aria-labelledby="env-alertes-titre">
+  {% include "frontoffice/environnementapp/_preferences.html" with sans_barre=True %}
+  <header class="env-alertes-tete">
+    <div>
+      <h2 id="env-alertes-titre">{% include "includes/icon.html" with i="bell" %} Alertes Environnement</h2>
+      <p class="env-alertes-sous-titre">Zones à surveiller d'après les données enregistrées : risque élevé ou critique, ou relevé de plus de {{ seuil_jours }} jours.</p>
+    </div>
+    {% if nb_surveillees %}<span class="env-alertes-total" data-alertes-total><strong>{{ nb_surveillees }}</strong> <span>sur {{ nb_zones }} zone{{ nb_zones|pluralize }}</span></span>{% endif %}
+  </header>
+
+  {% if not nb_zones %}
+  <p class="env-alertes-vide" data-alertes-etat="aucune-zone">{% include "includes/icon.html" with i="leaf" %} Aucune zone enregistrée : aucune alerte à afficher.</p>
+  {% elif not nb_surveillees %}
+  <p class="env-alertes-vide is-ok" data-alertes-etat="aucune-alerte">{% include "includes/icon.html" with i="check" %} Aucune zone à surveiller parmi les {{ nb_zones }} zone{{ nb_zones|pluralize }} enregistrée{{ nb_zones|pluralize }}.</p>
+  {% else %}
+  <ul class="env-alertes-compteurs" aria-label="Alertes par catégorie">
+    {% for c in categories %}
+    <li class="env-alertes-compteur is-{{ c.cle }}{% if c.nombre %} is-actif{% endif %}" data-categorie="{{ c.cle }}">
+      {% if c.nombre %}
+      <a href="{{ c.url }}" aria-label="{{ c.libelle }} : {{ c.nombre }} zone{{ c.nombre|pluralize }} — voir les zones concernées">
+        <span class="env-alertes-nombre">{{ c.nombre }}</span>
+        <span class="env-alertes-libelle">{{ c.libelle }}</span>
+        <span class="env-alertes-lien">Voir les zones {% include "includes/icon.html" with i="arrow-right" %}</span>
+      </a>
+      {% else %}
+      <span class="env-alertes-nombre">0</span>
+      <span class="env-alertes-libelle">{{ c.libelle }}</span>
+      <span class="env-alertes-lien is-neutre">Aucune zone</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="env-alertes-priorite">
+    <h3>Attention prioritaire</h3>
+    <ul>
+      {% for p in prioritaires %}
+      <li class="{% if p.critique %}is-critique{% endif %}" data-zone-prioritaire="{{ p.zone.pk }}">
+        <a href="{{ p.url }}">{{ p.zone.nomZone }}</a>
+        <span class="env-alertes-raisons">{% for r in p.raisons %}<span class="env-alertes-raison">{{ r }}</span>{% endfor %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if autres %}<p class="env-alertes-autres">et {{ autres }} autre{{ autres|pluralize }} zone{{ autres|pluralize }} à surveiller.</p>{% endif %}
+  </div>
+  {% endif %}
+
+  <footer class="env-alertes-pied">
+    <a href="{{ url_alertes }}" class="btn btn-link">{% include "includes/icon.html" with i="bell" %} Page des alertes (météo 72 h et zones à surveiller)</a>
+    <a href="{{ url_liste }}" class="btn btn-link">{% include "includes/icon.html" with i="list" %} Gérer les zones</a>
+  </footer>
+</section>

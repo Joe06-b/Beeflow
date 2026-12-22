@@ -1,0 +1,174 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Modèle de détection | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/environnement_anomalies.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="anomalies" %}
+{% include "backoffice/environnementapp/_anomalies_sous_onglets.html" with sous_onglet="modeles" %}
+
+<header class="page-head env-ano-entete-bo">
+  <div>
+    <a href="{% url 'environnement_bo:anomalies_modeles' %}" class="env-ano-retour">{% include "includes/icon.html" with i="arrow-left" %} Retour aux modèles</a>
+    <h1>Isolation Forest v{{ modele.version }}</h1>
+    <p>Cellule <span data-env-sans-traduction>{{ modele.cle_cellule }}</span> ·
+      <span class="badge {% if modele.decision == 'adopte' %}is-good{% elif modele.decision == 'rejete' %}is-bad{% else %}is-warn{% endif %}">{{ modele.get_decision_display }}</span>
+      {% if modele.actif %}<span class="badge is-good">Actif</span>{% endif %}</p>
+  </div>
+</header>
+
+<div class="grid-aside env-ano-detail">
+  <div class="stack">
+    <section class="panel" aria-labelledby="titre-evaluation">
+      <div class="panel-head"><h2 id="titre-evaluation">{% include "includes/icon.html" with i="chart" %} Évaluation indépendante</h2></div>
+      {% if evaluation.disponible %}
+      <p class="muted env-ano-aide">{{ evaluation.jours_evaluation }} jours des années {{ modele.parametres.annees_evaluation|join:", " }}, jamais utilisés pour l'apprentissage. {{ evaluation.jours_injectes_par_type }} jours modifiés par type d'anomalie synthétique.</p>
+      <p class="env-ano-prudence" role="note">{% include "includes/icon.html" with i="alert" %}<span>Anomalies synthétiques injectées en mémoire pour mesurer le comportement du modèle ; elles ne sont jamais enregistrées ni présentées comme observées.</span></p>
+      <h3 class="env-ano-sous-titre">Comparaison des méthodes (même seuil : centile {{ modele.parametres.centiles_seuils.0 }} de l'apprentissage)</h3>
+      <div class="table-scroll">
+        <table class="table env-ano-table">
+          <thead><tr><th scope="col">Méthode</th><th scope="col">Jours signalés (normaux)</th><th scope="col">Rappel moyen</th><th scope="col">AUC moyenne</th></tr></thead>
+          <tbody>
+            {% for m in methodes %}
+            <tr{% if m.cle == "isolation_forest" %} class="env-ano-ligne-pic"{% endif %}>
+              <th scope="row">{{ m.nom }}</th>
+              <td>{{ m.taux_signalement|floatformat:3 }}</td>
+              <td>{% widthratio m.rappel_moyen 1 100 %} %</td>
+              <td>{{ m.auc_moyenne|floatformat:3 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="env-ano-sous-titre">Rappel par type d'anomalie injectée</h3>
+      <div class="table-scroll">
+        <table class="table env-ano-table">
+          <thead><tr><th scope="col">Méthode</th>{% for t in injections %}<th scope="col">{{ t }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for m in methodes %}
+            <tr><th scope="row">{{ m.nom }}</th>{% for libelle, v in m.rappels %}<td>{% widthratio v 1 100 %} %</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="env-ano-sous-titre">Critères indicatifs d'adoption</h3>
+      <ul class="env-ano-criteres">
+        <li class="{% if evaluation.criteres.rappel_injections %}is-ok{% else %}is-ko{% endif %}">{% if evaluation.criteres.rappel_injections %}{% include "includes/icon.html" with i="check" %}{% else %}{% include "includes/icon.html" with i="x" %}{% endif %} Rappel moyen sur les injections ≥ {% widthratio evaluation.seuils_criteres.rappel_injections_min 1 100 %} %</li>
+        <li class="{% if evaluation.criteres.taux_signalement %}is-ok{% else %}is-ko{% endif %}">{% if evaluation.criteres.taux_signalement %}{% include "includes/icon.html" with i="check" %}{% else %}{% include "includes/icon.html" with i="x" %}{% endif %} Jours normaux signalés ≤ {% widthratio evaluation.seuils_criteres.taux_signalement_max 1 100 %} %</li>
+        <li class="{% if evaluation.criteres.stabilite %}is-ok{% else %}is-ko{% endif %}">{% if evaluation.criteres.stabilite %}{% include "includes/icon.html" with i="check" %}{% else %}{% include "includes/icon.html" with i="x" %}{% endif %} Stabilité selon la graine ≥ {{ evaluation.seuils_criteres.stabilite_min }} (obtenue : {{ evaluation.stabilite.spearman_min|floatformat:3 }})</li>
+        <li class="{% if evaluation.criteres.auc %}is-ok{% else %}is-ko{% endif %}">{% if evaluation.criteres.auc %}{% include "includes/icon.html" with i="check" %}{% else %}{% include "includes/icon.html" with i="x" %}{% endif %} AUC moyenne ≥ {{ evaluation.seuils_criteres.auc_min }}</li>
+      </ul>
+      <p><strong>Recommandation indicative :</strong> {% if evaluation.recommandation == "adoption_possible" %}adoption possible{% else %}à examiner avant adoption{% endif %}. La décision reste celle de l'administrateur.</p>
+      {% else %}
+      <p class="muted">{{ evaluation.raison|default:"Évaluation indisponible." }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titre-suivi">
+      <div class="panel-head"><h2 id="titre-suivi">{% include "includes/icon.html" with i="eye" %} Suivi en production</h2></div>
+      <dl class="env-facts env-ano-faits">
+        <div><dt>Anomalies produites</dt><dd>{{ ind.anomalies }}</dd></div>
+        <div><dt>À examiner</dt><dd>{{ ind.en_attente }}</dd></div>
+        <div><dt>Décisions humaines</dt><dd>{{ ind.decisions }}</dd></div>
+        <div><dt>Précision observée</dt><dd>{% if ind.precision_observee is not None %}{% widthratio ind.precision_observee 1 100 %} %{% else %}—{% endif %}</dd></div>
+        <div><dt>Faux positifs observés</dt><dd>{% if ind.taux_faux_positifs is not None %}{% widthratio ind.taux_faux_positifs 1 100 %} %{% else %}—{% endif %}</dd></div>
+        <div><dt>Jours distincts analysés</dt><dd>{{ ind.jours_analyses }} ({{ ind.jours_signales }} signalé{{ ind.jours_signales|pluralize }})</dd></div>
+        <div><dt>Jours signalés en production</dt><dd>{% if ind.taux_signalement_production is not None %}{{ ind.taux_signalement_production|floatformat:3 }}{% else %}—{% endif %}</dd></div>
+        <div><dt>Exécutions</dt><dd>{{ ind.executions }}</dd></div>
+      </dl>
+      <h3 class="env-ano-sous-titre">Proposition</h3>
+      <ul class="env-ano-liste">{% for r in proposition.raisons %}<li>{{ r }}</li>{% endfor %}</ul>
+    </section>
+
+    <section class="panel" aria-labelledby="titre-tech-modele">
+      <div class="panel-head"><h2 id="titre-tech-modele">{% include "includes/icon.html" with i="settings" %} Traçabilité et reproductibilité</h2></div>
+      <dl class="env-facts env-ano-faits">
+        <div><dt>Algorithme</dt><dd data-env-sans-traduction>{{ modele.algorithme }} (scikit-learn {{ modele.version_algorithme }})</dd></div>
+        <div><dt>Arbres / échantillon</dt><dd>{{ modele.parametres.n_estimators }} / {{ modele.parametres.max_samples }}</dd></div>
+        <div><dt>Graine</dt><dd>{{ modele.random_state }}</dd></div>
+        <div><dt>Période d'apprentissage</dt><dd>{{ modele.periode_debut|date:"d/m/Y" }} – {{ modele.periode_fin|date:"d/m/Y" }} ({{ modele.nb_exemples }} jours)</dd></div>
+        <div><dt>Centiles des seuils</dt><dd>{{ modele.parametres.centiles_seuils|join:" / " }}</dd></div>
+        <div><dt>Variables</dt><dd data-env-sans-traduction>{{ modele.variables|join:", " }}</dd></div>
+        <div><dt>Empreinte des données</dt><dd data-env-sans-traduction><code>{{ modele.empreinte_donnees|slice:":16" }}…</code></dd></div>
+        <div><dt>Empreinte du fichier</dt><dd data-env-sans-traduction><code>{{ modele.empreinte_fichier|slice:":16" }}…</code> ({{ modele.taille_octets|filesizeformat }})</dd></div>
+        <div><dt>Bibliothèques</dt><dd data-env-sans-traduction>{% for k, v in modele.versions_bibliotheques.items %}{{ k }} {{ v }}{% if not forloop.last %} · {% endif %}{% endfor %}</dd></div>
+        {% if modele.parametres.origine.type == "recalibrage" %}<div><dt>Origine</dt><dd>Recalibrage de la version {{ modele.parametres.origine.version_origine }}</dd></div>{% endif %}
+      </dl>
+    </section>
+  </div>
+
+  <aside class="stack">
+    <section class="panel" aria-labelledby="titre-gouvernance">
+      <div class="panel-head"><h2 id="titre-gouvernance">{% include "includes/icon.html" with i="check" %} Décision</h2></div>
+      {% if peut_ecrire %}
+        {% if modele.decision == "candidat" %}
+        <form method="post" action="{% url 'environnement_bo:anomalies_modele_action' modele.pk %}" class="env-ano-form-decision" data-ano-confirmer="Adopter ce modèle ? Il remplacera le modèle actif de la cellule pour les prochaines détections.">
+          {% csrf_token %}<input type="hidden" name="action" value="adopter">
+          <label for="commentaire-adoption">Commentaire (facultatif)</label>
+          <textarea id="commentaire-adoption" name="commentaire" rows="2" maxlength="2000"></textarea>
+          <button type="submit" class="btn btn-honey">{% include "includes/icon.html" with i="check" %} Adopter ce modèle</button>
+        </form>
+        <form method="post" action="{% url 'environnement_bo:anomalies_modele_action' modele.pk %}" class="env-ano-form-decision" data-ano-rejet-modele>
+          {% csrf_token %}<input type="hidden" name="action" value="rejeter">
+          <label for="commentaire-rejet">Motif du rejet (obligatoire)</label>
+          <textarea id="commentaire-rejet" name="commentaire" rows="2" maxlength="2000" required></textarea>
+          <p class="env-ano-erreur" data-ano-erreur role="alert" hidden>Le rejet d'un modèle doit être justifié.</p>
+          <button type="submit" class="btn btn-danger-ghost">{% include "includes/icon.html" with i="x" %} Rejeter ce modèle</button>
+        </form>
+        {% endif %}
+        {% if modele.actif %}
+        <form method="post" action="{% url 'environnement_bo:anomalies_modele_action' modele.pk %}" class="env-ano-form-decision" data-ano-confirmer="Désactiver ce modèle ? Aucune détection ne sera plus faite pour cette cellule tant qu'un autre modèle n'est pas adopté.">
+          {% csrf_token %}<input type="hidden" name="action" value="desactiver">
+          <button type="submit" class="btn btn-ghost">{% include "includes/icon.html" with i="x" %} Désactiver</button>
+        </form>
+        {% endif %}
+        {% if modele.decision != "rejete" %}
+        <form method="post" action="{% url 'environnement_bo:anomalies_modele_action' modele.pk %}" class="env-ano-form-decision" data-ano-confirmer="Créer une version recalibrée candidate (seuil d'information au centile 99,5) ? Elle devra être adoptée explicitement.">
+          {% csrf_token %}<input type="hidden" name="action" value="recalibrer">
+          <p class="muted env-ano-aide">Crée une nouvelle version candidate avec un seuil plus strict (mêmes données, même graine), réévaluée sur les mêmes années.</p>
+          <button type="submit" class="btn btn-ghost" data-ano-envoi>{% include "includes/icon.html" with i="rotate" %} Proposer une version recalibrée</button>
+        </form>
+        {% endif %}
+        {% if modele.decision == "rejete" %}<p class="muted">Modèle rejeté : aucune action possible.</p>{% endif %}
+      {% else %}
+      <p class="muted">Seuls les administrateurs peuvent adopter, rejeter ou recalibrer un modèle.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titre-journal">
+      <div class="panel-head"><h2 id="titre-journal">{% include "includes/icon.html" with i="history" %} Journal du modèle</h2></div>
+      {% if journal %}
+      <ol class="env-ano-chronologie">
+        {% for j in journal %}
+        <li>
+          <p><strong>{{ j.get_action_display }}</strong></p>
+          <p class="muted">{{ j.cree_le|date:"d/m/Y H:i" }} · <span data-env-sans-traduction>{{ j.auteur }}</span></p>
+          {% if j.commentaire %}<p class="env-ano-commentaire" data-env-sans-traduction>{{ j.commentaire }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="muted">Aucune entrée.</p>{% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titre-exec-modele">
+      <div class="panel-head"><h2 id="titre-exec-modele">{% include "includes/icon.html" with i="calendar" %} Exécutions</h2></div>
+      {% if executions %}
+      <ul class="env-ano-liste">
+        {% for e in executions %}<li>{{ e.lancee_le|date:"d/m/Y H:i" }} — {{ e.get_etat_display }}{% if e.resume.anomalies_creees is not None %} · {{ e.resume.anomalies_creees }} nouvelle(s){% endif %}</li>{% endfor %}
+      </ul>
+      {% else %}<p class="muted">Aucune exécution.</p>{% endif %}
+    </section>
+  </aside>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/environnement/anomalies.js' %}?v=2" defer></script>
+{% endblock %}

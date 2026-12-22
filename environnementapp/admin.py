@@ -5,7 +5,19 @@ from django.core.exceptions import PermissionDenied
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 
-from .models import Environnement
+from .models import (
+    AnomalieEnvironnementale,
+    ClimatReference,
+    ComparaisonZones,
+    DecisionAnomalie,
+    Environnement,
+    EvaluationZone,
+    ExecutionDetection,
+    JournalModeleIA,
+    ModeleIA,
+    ReleveZone,
+    SerieClimatique,
+)
 from .services import ruches_par_zone
 
 
@@ -88,9 +100,10 @@ class EnvironnementAdmin(admin.ModelAdmin):
     # Protection des suppressions : une zone avec des ruches rattachées
     # (rucheapp.Ruche.idZone) ne peut pas être supprimée. Si la présence de
     # ruches ne peut pas être vérifiée, la suppression est refusée.
-    # Limite : idZone n'est pas une clé étrangère ; une ruche rattachée
-    # simultanément, entre la vérification et la suppression, n'est pas
-    # détectable sans modifier rucheapp.
+    # Ruche.idZone est une clé étrangère avec on_delete=PROTECT : Django
+    # bloque aussi la suppression d'une zone qui a des ruches, même si une
+    # ruche est rattachée entre la vérification et la suppression. Cette
+    # vérification préalable reste utile pour afficher un message clair.
     # ------------------------------------------------------------------
 
     def get_actions(self, request):
@@ -124,6 +137,15 @@ class EnvironnementAdmin(admin.ModelAdmin):
                 )
         return super().delete_view(request, object_id, extra_context)
 
+    def get_deleted_objects(self, objs, request):
+        """US 5.11 : l'historique des relevés (ReleveZone, consultation seule
+        dans l'administration) part avec sa zone ; il ne doit pas bloquer une
+        suppression autorisée par l'US 5.10. Les autres données IA restent
+        protégées comme avant."""
+        supprimes, compte, permissions, proteges = super().get_deleted_objects(objs, request)
+        permissions = set(permissions) - {ReleveZone._meta.verbose_name}
+        return supprimes, compte, permissions, proteges
+
     def delete_model(self, request, obj):
         """Dernier contrôle juste avant la suppression individuelle."""
         _, bloquees, verifiable = _zones_libres([obj])
@@ -139,3 +161,93 @@ class EnvironnementAdmin(admin.ModelAdmin):
         if not verifiable:
             raise PermissionDenied(MESSAGE_VERIFICATION_IMPOSSIBLE)
         super().delete_queryset(request, queryset.filter(pk__in=libres))
+
+
+# ---------------------------------------------------------------------------
+# Données IA (US 5.10 / 5.11) : consultation seule dans l'administration.
+# Aucun ajout, aucune modification, aucune suppression : les snapshots, les
+# comparaisons et les modèles sont produits et protégés par l'application.
+# Les colonnes binaires (snapshot ERA5, fichier joblib) ne sont pas affichées.
+# ---------------------------------------------------------------------------
+
+class LectureSeuleAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ClimatReference)
+class ClimatReferenceAdmin(LectureSeuleAdmin):
+    list_display = ("source", "latitude_grille", "longitude_grille",
+                    "periode_debut", "periode_fin", "active", "cree_le")
+    list_filter = ("source", "active")
+
+
+@admin.register(ModeleIA)
+class ModeleIAAdmin(LectureSeuleAdmin):
+    list_display = ("type", "cle_cellule", "version", "decision", "actif",
+                    "nb_exemples", "taille_octets", "cree_le")
+    list_filter = ("type", "decision", "actif")
+    exclude = ("jeu_donnees_binaire", "fichier")
+
+
+@admin.register(ComparaisonZones)
+class ComparaisonZonesAdmin(LectureSeuleAdmin):
+    list_display = ("zone_a_nom", "zone_b_nom", "choix", "est_controle",
+                    "juge", "cree_le")
+    list_filter = ("est_controle", "choix")
+
+
+@admin.register(EvaluationZone)
+class EvaluationZoneAdmin(LectureSeuleAdmin):
+    list_display = ("zone", "score", "classe", "fiabilite", "ponderation",
+                    "calculee_le")
+    list_filter = ("classe", "ponderation")
+
+
+@admin.register(AnomalieEnvironnementale)
+class AnomalieEnvironnementaleAdmin(LectureSeuleAdmin):
+    list_display = ("zone", "famille", "type_donnees", "mesure", "gravite",
+                    "statut", "moment_concerne", "donnee_de_test")
+    list_filter = ("famille", "type_donnees", "gravite", "statut", "donnee_de_test")
+
+
+# --- US 5.11 : consultables, jamais modifiables depuis l'administration ---
+
+@admin.register(SerieClimatique)
+class SerieClimatiqueAdmin(LectureSeuleAdmin):
+    list_display = ("cle_cellule", "nature", "source_principale", "periode_debut",
+                    "periode_fin", "nb_jours", "importee_le")
+    list_filter = ("nature", "source_principale")
+    exclude = ("donnees",)
+
+
+@admin.register(ExecutionDetection)
+class ExecutionDetectionAdmin(LectureSeuleAdmin):
+    list_display = ("type", "etat", "cle_cellule", "periode_debut", "periode_fin",
+                    "lancee_le", "lancee_par", "donnee_de_test")
+    list_filter = ("type", "etat", "donnee_de_test")
+
+
+@admin.register(DecisionAnomalie)
+class DecisionAnomalieAdmin(LectureSeuleAdmin):
+    list_display = ("anomalie", "ancien_statut", "nouveau_statut", "auteur", "decidee_le")
+    list_filter = ("nouveau_statut",)
+
+
+@admin.register(JournalModeleIA)
+class JournalModeleIAAdmin(LectureSeuleAdmin):
+    list_display = ("modele", "action", "auteur", "cree_le")
+    list_filter = ("action",)
+
+
+@admin.register(ReleveZone)
+class ReleveZoneAdmin(LectureSeuleAdmin):
+    list_display = ("zone", "origine", "dateMesure", "temperature", "humidite",
+                    "precipitation", "vitesseVent", "enregistre_le")
+    list_filter = ("origine",)

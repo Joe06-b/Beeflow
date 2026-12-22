@@ -11,6 +11,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container page meteo-page"
       data-meteo-frontoffice
       data-zones-url="{{ zones_url }}"
@@ -161,6 +163,7 @@
   {% include "frontoffice/environnementapp/_activite_meteo.html" %}
 
   <form class="meteo-csrf" aria-hidden="true">{% csrf_token %}</form>
+</div>
 </div>
 {% endblock %}
 

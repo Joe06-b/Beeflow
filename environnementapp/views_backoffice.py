@@ -11,6 +11,7 @@ import io
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import ProtectedError
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -21,6 +22,7 @@ from .forms import (
     RechercheEnvironnementForm,
     StatistiquesEnvironnementForm,
 )
+from .ia.service_evaluation import derniere_evaluation, presenter
 from .models import Environnement
 from .services import (
     calculer_statistiques_environnement,
@@ -138,6 +140,7 @@ def bo_detail(request, pk):
             zone=zone,
             ruches=ruches.get(zone.pk, []),
             ruches_verifiables=verifiable,
+            evaluation=presenter(derniere_evaluation(zone)),
         ),
     )
 
@@ -199,11 +202,21 @@ def bo_supprimer(request, pk):
         numero = zone.idZone
 
         # Vérification refaite côté serveur au moment de la suppression.
-        with transaction.atomic():
-            ruches, verifiable = ruches_par_zone([zone.pk])
-            codes = ruches.get(zone.pk, [])
-            if verifiable and not codes:
-                zone.delete()
+        try:
+            with transaction.atomic():
+                ruches, verifiable = ruches_par_zone([zone.pk])
+                codes = ruches.get(zone.pk, [])
+                if verifiable and not codes:
+                    zone.delete()
+        except ProtectedError:
+            # Ruche rattachée entre la vérification et la suppression :
+            # la clé étrangère PROTECT de rucheapp bloque la suppression.
+            messages.error(
+                request,
+                f"Zone #{numero} non supprimée : des ruches y ont été "
+                "rattachées entre-temps.",
+            )
+            return redirect("environnement_bo:detail", pk=zone.pk)
 
         if not verifiable:
             messages.error(request, MESSAGE_VERIFICATION_IMPOSSIBLE)
@@ -259,14 +272,26 @@ def bo_supprimer_selection(request):
     if "confirmer" in request.POST:
         # Les zones et leurs ruches sont relues en base au moment de la
         # confirmation : rien ne dépend de la page affichée auparavant.
-        with transaction.atomic():
-            zones_relues, verifiable = _annoter_ruches(zones)
-            libres = [z.pk for z in zones_relues if not z.ruches_rattachees]
-            conservees = [z for z in zones_relues if z.ruches_rattachees]
-            nb = 0
-            if verifiable and libres:
-                _, detail = Environnement.objects.filter(pk__in=libres).delete()
-                nb = detail.get(Environnement._meta.label, 0)
+        try:
+            with transaction.atomic():
+                zones_relues, verifiable = _annoter_ruches(zones)
+                libres = [z.pk for z in zones_relues if not z.ruches_rattachees]
+                conservees = [z for z in zones_relues if z.ruches_rattachees]
+                nb = 0
+                if verifiable and libres:
+                    _, detail = Environnement.objects.filter(pk__in=libres).delete()
+                    nb = detail.get(Environnement._meta.label, 0)
+        except ProtectedError:
+            # Ruche rattachée entre la vérification et la suppression : la
+            # clé étrangère PROTECT bloque l'opération groupée et la
+            # transaction est annulée, donc aucune zone n'est supprimée.
+            messages.warning(
+                request,
+                "Aucune zone supprimée : des ruches ont été rattachées "
+                "entre-temps à une ou plusieurs zones de la sélection. "
+                "Vérifiez la sélection puis réessayez.",
+            )
+            return redirect("environnement_bo:liste")
 
         if not verifiable:
             messages.error(request, MESSAGE_VERIFICATION_IMPOSSIBLE)

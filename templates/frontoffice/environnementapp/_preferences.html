@@ -1,0 +1,32 @@
+{% load static %}
+{# Préférences du module Environnement (US 5.10 D) : thème clair/sombre et langue FR/AR, limités au contenu du module. #}
+<script>
+  (function (racine) {
+    if (!racine) return;
+    var theme = "clair", langue = "fr";
+    try {
+      theme = localStorage.getItem("beeflow_env_theme") === "sombre" ? "sombre" : "clair";
+      langue = localStorage.getItem("beeflow_env_langue") === "ar" ? "ar" : "fr";
+    } catch (e) {}
+    if (!racine.hasAttribute("data-env-theme-fixe")) racine.setAttribute("data-env-theme", theme);
+    racine.setAttribute("lang", langue);
+    racine.setAttribute("dir", langue === "ar" ? "rtl" : "ltr");
+    if (langue === "ar") {
+      racine.classList.add("env-traduction-attente");
+      setTimeout(function () { racine.classList.remove("env-traduction-attente"); }, 2500);
+    }
+  })(document.currentScript && document.currentScript.closest("[data-env-racine]"));
+</script>
+<link rel="stylesheet" href="{% static 'css/environnement_theme.css' %}?v=2">
+{% if not sans_barre %}<div class="env-preferences{% if espace == 'fo' %} container{% endif %}" data-env-preferences>
+  <div class="env-preferences-groupe" role="group" aria-label="Thème d'affichage">
+    <button type="button" class="env-preferences-bouton" data-env-choix-theme="clair" aria-pressed="true">{% include "includes/icon.html" with i="sun" %}<span>Clair</span></button>
+    <button type="button" class="env-preferences-bouton" data-env-choix-theme="sombre" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Sombre</span></button>
+  </div>
+  <div class="env-preferences-groupe" role="group" aria-label="Langue du module">
+    <button type="button" class="env-preferences-bouton" data-env-choix-langue="fr" lang="fr" aria-pressed="true">FR<span class="env-visuellement-cache"> — Français</span></button>
+    <button type="button" class="env-preferences-bouton" data-env-choix-langue="ar" lang="ar" aria-pressed="false" data-env-sans-traduction>ع<span class="env-visuellement-cache"> — العربية</span></button>
+  </div>
+</div>{% endif %}
+<script src="{% static 'js/environnement/traductions_ar.js' %}?v=4" defer></script>
+<script src="{% static 'js/environnement/preferences.js' %}?v=2" defer></script>

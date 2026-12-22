@@ -1,0 +1,151 @@
+{# Corps du détail d'une anomalie (FO et BO). Paramètres : a, graphiques. #}
+{% load static %}
+<p class="env-ano-prudence" role="note">
+  {% include "includes/icon.html" with i="alert" %}
+  <span>Une anomalie est une situation inhabituelle, pas nécessairement dangereuse. Elle ne déclenche aucune alerte et ne modifie pas l'évaluation des zones.</span>
+</p>
+
+<section class="panel" aria-labelledby="titre-resume-anomalie">
+  <div class="panel-head">
+    <h2 id="titre-resume-anomalie">{% include "includes/icon.html" with i="note" %} Résumé</h2>
+    <div class="env-ano-badges">
+      <span class="badge {{ a.css_gravite }}">{{ a.objet.get_gravite_display }}</span>
+      <span class="badge {{ a.css_statut }}">{% if espace == "bo" %}{{ a.objet.get_statut_display }}{% else %}{{ a.libelle_statut_fo }}{% endif %}</span>
+    </div>
+  </div>
+  <dl class="env-facts env-ano-faits">
+    <div><dt>Zone</dt><dd><strong data-env-sans-traduction>{{ a.objet.zone.nomZone }}</strong></dd></div>
+    <div><dt>Période concernée</dt><dd>{% if a.episode %}Du {{ a.debut|date:"d/m/Y" }} au {{ a.fin|date:"d/m/Y" }} ({{ a.nb_jours }} jours){% else %}Le {{ a.debut|date:"d/m/Y" }}{% endif %}</dd></div>
+    <div><dt>Famille</dt><dd>{{ a.objet.get_famille_display }}</dd></div>
+    <div><dt>Mesure concernée</dt><dd>{{ a.objet.get_mesure_display }}</dd></div>
+    <div><dt>Méthode</dt><dd>{{ a.objet.get_methode_display }}</dd></div>
+    <div><dt>Détectée le</dt><dd>{{ a.objet.detectee_le|date:"d/m/Y H:i" }}</dd></div>
+    {% if a.est_meteo %}
+    <div><dt>Score d'anomalie</dt><dd><strong>{{ a.objet.score|floatformat:3 }}</strong></dd></div>
+    <div><dt>Centile du score</dt><dd>{{ a.centile|floatformat:1 }} % des jours de référence ont un score plus faible</dd></div>
+    {% if a.jour_pic and a.episode %}<div><dt>Jour le plus atypique</dt><dd>{{ a.jour_pic|date:"d/m/Y" }}</dd></div>{% endif %}
+    {% else %}
+    <div><dt>Catégorie</dt><dd>{{ a.categorie_saisie|default:"—" }}</dd></div>
+    {% endif %}
+  </dl>
+</section>
+
+<section class="panel" aria-labelledby="titre-pourquoi">
+  <div class="panel-head">
+    <h2 id="titre-pourquoi">{% include "includes/icon.html" with i="flask" %} Pourquoi cette situation est inhabituelle</h2>
+    {% if a.source_explication == "groq" %}<span class="badge is-neutral" title="Texte reformulé par Groq puis vérifié : aucun nombre ajouté">Reformulation vérifiée</span>{% endif %}
+  </div>
+  <p class="env-ano-explication">{{ a.objet.explication }}</p>
+  {% if a.objet.recommandation %}<p class="muted env-ano-recommandation">{{ a.objet.recommandation }}</p>{% endif %}
+
+  {% if a.est_meteo and a.contributions %}
+  <h3 class="env-ano-sous-titre">Contribution de chaque variable au score</h3>
+  <p class="muted env-ano-aide">Calculée par le modèle lui-même : chaque variable est ramenée à sa normale saisonnière et la baisse du score est mesurée.</p>
+  <div class="table-scroll">
+    <table class="table env-ano-table">
+      <thead>
+        <tr>
+          <th scope="col">Variable</th>
+          <th scope="col">Observée</th>
+          <th scope="col">Normale saisonnière</th>
+          <th scope="col">Intervalle habituel (p10–p90)</th>
+          <th scope="col">Centile saisonnier</th>
+          <th scope="col">Contribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in a.contributions %}
+        <tr>
+          <th scope="row">{{ c.libelle }}</th>
+          <td>{% if c.detail.observee is not None %}{{ c.detail.observee|floatformat:1 }} {{ c.detail.unite }}{% else %}—{% endif %}</td>
+          <td>{% if c.detail.mediane is not None %}{{ c.detail.mediane|floatformat:1 }} {{ c.detail.unite }}{% else %}—{% endif %}</td>
+          <td>{% if c.detail.p10 is not None %}{{ c.detail.p10|floatformat:1 }} – {{ c.detail.p90|floatformat:1 }} {{ c.detail.unite }}{% else %}—{% endif %}</td>
+          <td>{% if c.centile_saisonnier is not None %}{{ c.centile_saisonnier|floatformat:1 }}{% else %}—{% endif %}</td>
+          <td class="env-ano-cellule-barre">
+            <span class="env-ano-barre" aria-hidden="true"><span style="width: {{ c.largeur|floatformat:0 }}%"></span></span>
+            <span class="env-ano-barre-valeur">{{ c.part|floatformat:0 }} %</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if not a.est_meteo %}
+  <dl class="env-facts env-ano-faits">
+    <div><dt>Champ concerné</dt><dd>{{ a.objet.get_mesure_display }}</dd></div>
+    <div><dt>Valeur saisie</dt><dd data-env-sans-traduction>{{ a.objet.valeurs.valeur_saisie }}</dd></div>
+  </dl>
+  <p class="muted env-ano-aide">BeeFlow ne corrige jamais une saisie automatiquement.</p>
+  {% endif %}
+</section>
+
+{% if graphiques %}
+<section class="panel" aria-labelledby="titre-graphiques" data-ano-graphiques>
+  <div class="panel-head">
+    <h2 id="titre-graphiques">{% include "includes/icon.html" with i="chart" %} Comparaison avec l'historique</h2>
+  </div>
+  <p class="muted env-ano-aide">Quinze jours avant et après la période concernée (zone colorée). La bande montre l'intervalle habituel de la saison (p10–p90) appris sur {{ a.annees_apprentissage.0 }}–{{ a.annees_apprentissage.1 }}.</p>
+  <div class="env-ano-choix" role="group" aria-label="Variable affichée">
+    <button type="button" class="env-preferences-bouton" data-ano-variable="t_max" aria-pressed="true">Température maximale</button>
+    <button type="button" class="env-preferences-bouton" data-ano-variable="t_min" aria-pressed="false">Température minimale</button>
+    <button type="button" class="env-preferences-bouton" data-ano-variable="hr_moy" aria-pressed="false">Humidité relative</button>
+    <button type="button" class="env-preferences-bouton" data-ano-variable="precip" aria-pressed="false">Précipitations</button>
+    <button type="button" class="env-preferences-bouton" data-ano-variable="vent_max" aria-pressed="false">Vent maximal</button>
+  </div>
+  <div class="env-chart env-ano-chart"><canvas id="ano-graphique-variable" role="img" aria-label="Valeurs observées et intervalle habituel de la saison"></canvas></div>
+  <h3 class="env-ano-sous-titre">Score d'anomalie de chaque jour</h3>
+  <div class="env-chart env-ano-chart env-ano-chart-court"><canvas id="ano-graphique-score" role="img" aria-label="Score d'anomalie de chaque jour et seuil de signalement"></canvas></div>
+  {{ graphiques|json_script:"ano-donnees-graphiques" }}
+</section>
+{% endif %}
+
+{% if a.jours %}
+<section class="panel" aria-labelledby="titre-jours">
+  <div class="panel-head"><h2 id="titre-jours">{% include "includes/icon.html" with i="calendar" %} Jours de la période</h2></div>
+  <div class="table-scroll">
+    <table class="table env-ano-table">
+      <thead><tr><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Centile du score</th></tr></thead>
+      <tbody>
+        {% for j in a.jours %}
+        <tr{% if j.pic %} class="env-ano-ligne-pic"{% endif %}>
+          <th scope="row">{{ j.date|date:"d/m/Y" }}{% if j.pic and a.episode %} <span class="badge is-warn">Jour le plus atypique</span>{% endif %}</th>
+          <td>{{ j.score|floatformat:3 }}</td>
+          <td>{{ j.centile|floatformat:1 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel" aria-labelledby="titre-source">
+  <div class="panel-head"><h2 id="titre-source">{% include "includes/icon.html" with i="droplet" %} Source des données et incertitude</h2></div>
+  {% if a.est_meteo %}
+  <ul class="env-ano-liste">
+    <li>Réanalyse climatique (données passées reconstituées), pas une observation locale : maille d'environ 9 km (ERA5-Land) à 25 km (ERA5).</li>
+    <li>Les données sont disponibles avec {{ delai_reanalyse }} jours de décalage : la détection porte sur le passé récent.</li>
+    {% if a.cellule %}<li>Cellule climatique : <span data-env-sans-traduction>{{ a.cellule }}</span></li>{% endif %}
+    {% if a.objet.modele %}<li>Modèle Isolation Forest v{{ a.objet.modele.version }}, appris sur {{ a.annees_apprentissage.0 }}–{{ a.annees_apprentissage.1 }}.</li>{% endif %}
+  </ul>
+  {% if a.sources %}
+  <div class="table-scroll">
+    <table class="table env-ano-table">
+      <thead><tr><th scope="col">Variable</th><th scope="col">Source</th><th scope="col">Point de grille</th></tr></thead>
+      <tbody>
+        {% for s in a.sources %}
+        <tr><th scope="row">{{ s.libelle }}</th><td>{{ s.source }}</td><td>{{ s.latitude }} ; {{ s.longitude }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% else %}
+  <ul class="env-ano-liste">
+    <li>Relevé saisi dans BeeFlow, contrôlé par des règles explicites et par comparaison avec la réanalyse du même jour.</li>
+    <li>Aucun modèle n'est appris sur les saisies : l'historique des relevés est encore insuffisant.</li>
+  </ul>
+  {% endif %}
+</section>

@@ -1,4 +1,5 @@
 {% extends "layouts/base_backoffice.html" %}
+{% load environnement_alertes %}
 
 {% block title %}BeeFlow | Tableau de bord{% endblock %}
 
@@ -27,6 +28,8 @@
         <div><div class="kpi-value counter" data-target="125">0</div><div class="kpi-label">Articles en stock</div></div>
     </div>
 </section>
+
+{% carte_alertes_environnement %}
 
 <section class="content-grid">
     <div class="section">

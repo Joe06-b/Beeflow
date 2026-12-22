@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import meteo_pages, meteo_views, views_backoffice as views
+from . import meteo_pages, meteo_views, views_anomalies, views_evaluation, views_backoffice as views
 
 app_name = "environnement_bo"
 
@@ -26,4 +26,19 @@ urlpatterns = [
     path("supprimer-selection/", views.bo_supprimer_selection, name="supprimer_selection"),
     path("statistiques/", views.bo_statistiques, name="statistiques"),
     path("export-csv/", views.bo_export_csv, name="export_csv"),
+    path("evaluation/", views_evaluation.bo_evaluation, name="evaluation"),
+    path("evaluation/recalculer/", views_evaluation.bo_recalculer, name="evaluation_recalculer"),
+    path("evaluation/comparer/", views_evaluation.bo_comparer, name="comparer"),
+    # US 5.11 : anomalies environnementales
+    path("anomalies/", views_anomalies.bo_anomalies, name="anomalies"),
+    path("anomalies/<int:pk>/", views_anomalies.bo_anomalie_detail, name="anomalie_detail"),
+    path("anomalies/<int:pk>/decision/", views_anomalies.bo_decider, name="anomalie_decision"),
+    path("anomalies/detecter/", views_anomalies.bo_detecter, name="anomalies_detecter"),
+    path("anomalies/controler-saisies/", views_anomalies.bo_controler_saisies,
+         name="anomalies_controler_saisies"),
+    path("anomalies/modeles/", views_anomalies.bo_modeles, name="anomalies_modeles"),
+    path("anomalies/modeles/<int:pk>/", views_anomalies.bo_modele_detail,
+         name="anomalies_modele_detail"),
+    path("anomalies/modeles/<int:pk>/action/", views_anomalies.bo_modele_action,
+         name="anomalies_modele_action"),
 ]

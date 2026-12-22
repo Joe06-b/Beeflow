@@ -1,0 +1,4 @@
+<nav class="env-ano-sous-onglets" aria-label="Sections des anomalies">
+  <a href="{% url 'environnement_bo:anomalies' %}" class="{% if sous_onglet == 'liste' %}is-active{% endif %}" {% if sous_onglet == 'liste' %}aria-current="page"{% endif %}>{% include "includes/icon.html" with i="list" %} Anomalies détectées</a>
+  <a href="{% url 'environnement_bo:anomalies_modeles' %}" class="{% if sous_onglet == 'modeles' %}is-active{% endif %}" {% if sous_onglet == 'modeles' %}aria-current="page"{% endif %}>{% include "includes/icon.html" with i="flask" %} Modèles et suivi</a>
+</nav>

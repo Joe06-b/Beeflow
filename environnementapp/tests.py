@@ -954,6 +954,56 @@ class FonctionnalitesClassiquesLot2Test(TestCase):
                     self.assertContains(response, "Vérification des ruches rattachées impossible")
                     self.assertTrue(Environnement.objects.filter(pk=self.zone.pk).exists())
 
+    def test_ruche_rattachee_entre_verification_et_suppression_individuelle(self):
+        # La vérification préalable ne voit aucune ruche (course simulée),
+        # mais une ruche est réellement rattachée : la clé étrangère PROTECT
+        # déclenche ProtectedError, que la vue doit transformer en message.
+        self.creer_ruche("R-040", self.zone)
+        aucune_ruche = ({self.zone.pk: []}, True)
+        for module, nom_url, message in (
+            ("views", "environnement:supprimer",
+             f"La zone n°{self.zone.idZone} ne peut pas être supprimée : des ruches "
+             "y ont été rattachées entre-temps."),
+            ("views_backoffice", "environnement_bo:supprimer",
+             f"Zone #{self.zone.idZone} non supprimée : des ruches y ont été "
+             "rattachées entre-temps."),
+        ):
+            with self.subTest(url=nom_url), patch(
+                f"environnementapp.{module}.ruches_par_zone", return_value=aucune_ruche
+            ):
+                url = reverse(nom_url, kwargs={"pk": self.zone.pk})
+                response = self.client.post(url)
+                self.assertEqual(response.status_code, 302)
+                self.assertIn(str(self.zone.pk), response.url)
+                page = self.client.get(response.url)
+                self.assertContains(page, escape(message))
+                self.assertTrue(Environnement.objects.filter(pk=self.zone.pk).exists())
+
+    def test_ruche_rattachee_entre_verification_et_suppression_multiple(self):
+        # Aucune zone de la sélection ne doit être supprimée, pas même la zone
+        # réellement libre : l'opération groupée est annulée en bloc.
+        libre = creer_zone("Zone libre")
+        self.creer_ruche("R-050", self.zone)
+        aucune_ruche = ({self.zone.pk: [], libre.pk: []}, True)
+        with patch(
+            "environnementapp.views_backoffice.ruches_par_zone", return_value=aucune_ruche
+        ):
+            response = self.client.post(
+                reverse("environnement_bo:supprimer_selection"),
+                {"ids": [str(self.zone.pk), str(libre.pk)], "confirmer": "1"},
+                follow=True,
+            )
+        self.assertRedirects(response, reverse("environnement_bo:liste"))
+        self.assertContains(
+            response,
+            escape(
+                "Aucune zone supprimée : des ruches ont été rattachées entre-temps "
+                "à une ou plusieurs zones de la sélection."
+            ),
+        )
+        self.assertTrue(Environnement.objects.filter(pk=self.zone.pk).exists())
+        self.assertTrue(Environnement.objects.filter(pk=libre.pk).exists())
+
     def test_zone_sans_ruche_reste_supprimable(self):
         libre = creer_zone("Zone libre")
         page = self.client.get(reverse("environnement:supprimer", kwargs={"pk": libre.pk}))

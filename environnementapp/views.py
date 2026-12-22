@@ -6,11 +6,12 @@ Recherche, filtres et tri.
 
 from django.contrib import messages
 from django.db import transaction
-from django.db.models import Sum
+from django.db.models import ProtectedError, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import EnvironnementForm, RechercheEnvironnementForm
 from .meteo_pages import _api_urls
+from .ia.service_evaluation import derniere_evaluation, presenter
 from .models import Environnement
 from .regles_apicoles import contexte_regles_meteo, zones_a_surveiller
 from .services import filtrer_environnements, ruches_par_zone
@@ -122,6 +123,7 @@ def detail_environnement(request, pk):
             "zone": zone,
             "ruches": ruches,
             "ruches_verifiables": ruches_verifiables,
+            "evaluation": presenter(derniere_evaluation(zone)),
         },
     )
 
@@ -214,10 +216,20 @@ def supprimer_environnement(request, pk):
         numero = zone.idZone
         # Vérification refaite côté serveur au moment de la suppression :
         # la page de confirmation n'est qu'un avertissement.
-        with transaction.atomic():
-            ruches, verifiable = _ruches_de_la_zone(zone)
-            if verifiable and not ruches:
-                zone.delete()
+        try:
+            with transaction.atomic():
+                ruches, verifiable = _ruches_de_la_zone(zone)
+                if verifiable and not ruches:
+                    zone.delete()
+        except ProtectedError:
+            # Ruche rattachée entre la vérification et la suppression :
+            # la clé étrangère PROTECT de rucheapp bloque la suppression.
+            messages.error(
+                request,
+                f"La zone n°{numero} ne peut pas être supprimée : des ruches "
+                "y ont été rattachées entre-temps.",
+            )
+            return redirect("environnement:detail", pk=zone.pk)
 
         if not verifiable:
             messages.error(request, MESSAGE_VERIFICATION_IMPOSSIBLE)

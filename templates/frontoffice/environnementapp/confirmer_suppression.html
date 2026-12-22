@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-fo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="fo" %}
 <div class="container-narrow page">
   <section class="panel env-confirm">
     <span class="hex env-confirm-icon">{% include "includes/icon.html" with i="trash" %}</span>
@@ -57,5 +59,6 @@
       </button>
     </form>
   </section>
+</div>
 </div>
 {% endblock %}

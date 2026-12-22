@@ -1,0 +1,94 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Évaluation des zones | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}?v=20261217-1">{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="evaluation" %}
+
+<section class="panel env-eval-actions" aria-label="Calcul des évaluations" data-page-evaluation-bo>
+  <div class="panel-head">
+    <h2>{% include "includes/icon.html" with i="rotate" %} Calcul</h2>
+    <a href="{% url 'environnement_bo:comparer' %}" class="btn btn-ghost">{% include "includes/icon.html" with i="users" %} Comparer des zones</a>
+  </div>
+  {% if peut_calculer %}
+  <form method="post" action="{% url 'environnement_bo:evaluation_recalculer' %}" class="env-eval-form" data-formulaire-recalcul>
+    {% csrf_token %}
+    <label><input type="checkbox" name="forcer" value="1"> Recalculer aussi les zones déjà à jour (nouvelle ligne d'historique)</label>
+    {% if groq_disponible %}
+    <label><input type="checkbox" name="groq" value="1"> Reformuler l'explication avec Groq (facultatif, le score n'en dépend pas)</label>
+    {% endif %}
+    <button type="submit" class="btn btn-honey" data-recalculer>Calculer les évaluations</button>
+  </form>
+  {% comment %}Confirmation affichée uniquement si « Recalculer aussi les zones déjà à jour »
+     est cochée (confirmation_recalcul.js). Le calcul et l'historique sont inchangés.{% endcomment %}
+  <dialog class="env-confirmation" data-confirmation-recalcul
+          aria-labelledby="titre-confirmation-recalcul" aria-describedby="texte-confirmation-recalcul">
+    <h2 id="titre-confirmation-recalcul">Recalculer aussi les zones déjà à jour ?</h2>
+    <ul id="texte-confirmation-recalcul">
+      <li>Les zones déjà à jour seront recalculées, en plus des zones à calculer.</li>
+      <li>Chaque nouveau calcul ajoutera une ligne à l'historique des évaluations.</li>
+      <li>Les anciennes évaluations seront conservées.</li>
+    </ul>
+    <div class="env-confirmation-actions">
+      <button type="button" class="btn btn-ghost" data-annuler-recalcul>Annuler</button>
+      <button type="button" class="btn btn-honey" data-confirmer-recalcul>Confirmer le recalcul</button>
+    </div>
+  </dialog>
+  {% endif %}
+  <details class="env-calcul-details" data-details-calcul>
+    <summary>Détails du calcul et de l'apprentissage</summary>
+    <div class="env-calcul-details-corps">
+      <div class="env-calcul-bloc">
+        <h3>État du calcul</h3>
+        <ul class="env-calcul-etat">
+          <li><strong>{{ nb_evaluees }}</strong> zone(s) évaluée(s) sur {{ lignes|length }}</li>
+          <li><strong>{{ nb_a_recalculer }}</strong> zone(s) à calculer ou à recalculer</li>
+        </ul>
+        <p class="muted">Chaque calcul ajoute une ligne à l'historique, l'ancienne est conservée.
+          L'option « Recalculer aussi les zones déjà à jour » ajoute une nouvelle ligne même pour les zones inchangées.</p>
+      </div>
+      <div class="env-calcul-bloc" data-methode-active>
+        <h3>Méthode active : pondération experte.</h3>
+        <p class="muted">Formule {{ version_formule }}. Elle reste utilisée tant que l'apprentissage des préférences
+          n'est pas exploitable ; aucune activation n'est automatique.</p>
+      </div>
+      <div class="env-calcul-bloc" data-apprentissage>
+        <h3>Apprentissage des préférences</h3>
+        {% if apprentissage.donnees_suffisantes %}
+        <p class="env-calcul-statut is-ok">Toutes les conditions minimales sont réunies.</p>
+        {% else %}
+        <p class="env-calcul-statut is-insuffisant">Données insuffisantes pour entraîner un modèle :
+          les conditions marquées « à atteindre » ne sont pas encore remplies.</p>
+        {% endif %}
+        <table class="env-calcul-conditions">
+          <thead><tr><th scope="col">Condition</th><th scope="col" class="num">Valeur</th><th scope="col" class="num">Minimum</th><th scope="col">État</th></tr></thead>
+          <tbody>
+            {% for c in apprentissage.conditions %}
+            <tr data-condition="{{ c.nom }}">
+              <td>{{ c.libelle }}</td>
+              <td class="num">{% if c.valeur is None %}non mesurable{% else %}{{ c.valeur }}{% if c.nom == "accord" %} %{% endif %}{% endif %}</td>
+              <td class="num">{{ c.minimum }}{% if c.nom == "accord" %} %{% endif %}</td>
+              <td>{% if c.ok %}<span class="env-condition is-ok">Atteint</span>{% else %}<span class="env-condition is-manque">À atteindre</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p class="muted">Cohérence des juges : {{ apprentissage.accords }} accord(s) sur {{ apprentissage.controles }} contrôle(s).</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+{% include "frontoffice/environnementapp/_evaluation_contenu.html" with url_detail="environnement_bo:detail" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/environnement/evaluation.js' %}?v=12" defer></script>
+<script src="{% static 'js/environnement/confirmation_recalcul.js' %}?v=1" defer></script>
+{% endblock %}

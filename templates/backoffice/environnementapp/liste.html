@@ -9,6 +9,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 
 {% include "backoffice/environnementapp/_onglets.html" with onglet="liste" %}
 
@@ -401,6 +403,7 @@
 
 </form>
 
+</div>
 {% endblock %}
 
 

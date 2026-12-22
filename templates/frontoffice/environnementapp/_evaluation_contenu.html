@@ -1,0 +1,419 @@
+{% comment %}
+  Contenu commun des pages « Évaluation des zones » (US 5.10), front et back-office.
+  Variables : masquer_methode (front-office : True), lignes, plan (composer_plan : points, cadre, échelle, indicateurs,
+  répartition, meilleures zones), points_plan, poids, seuils, completude_minimale,
+  plafond_critique, version_formule, nb_sans_position, url_detail (nom d'URL de la fiche zone).
+  Toutes les valeurs affichées proviennent des évaluations enregistrées : rien n'est estimé.
+{% endcomment %}
+{% load l10n %}
+
+<section class="panel env-eval-plan" aria-labelledby="titre-plan">
+  <div class="panel-head env-plan-tete">
+    <h2 id="titre-plan">
+      <svg class="env-plan-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"></path></svg>
+      Plan intelligent des zones
+      <span class="env-plan-puce">Analyse experte</span>
+    </h2>
+  </div>
+
+  {% with ind=plan.indicateurs %}
+  <dl class="env-plan-kpis" data-indicateurs-plan>
+    <div class="env-plan-kpi">
+      <dt>Zones évaluées</dt>
+      <dd><strong>{{ ind.nb_evaluees }}/{{ ind.nb_zones }}</strong>
+        <small>{% if ind.nb_notees != ind.nb_evaluees %}dont {{ ind.nb_notees }} avec un score{% elif ind.nb_non_evaluees %}{{ ind.nb_non_evaluees }} non évaluée(s){% else %}toutes les zones{% endif %}</small></dd>
+    </div>
+    <div class="env-plan-kpi">
+      <dt>Score moyen</dt>
+      <dd>{% if ind.score_moyen is not None %}<strong>{{ ind.score_moyen|floatformat:1 }}</strong>/100
+        <small>sur {{ ind.nb_notees }} zone(s) notée(s)</small>{% else %}<strong>—</strong>
+        <small>aucune zone notée</small>{% endif %}</dd>
+    </div>
+    <div class="env-plan-kpi">
+      <dt>Évaluations partielles</dt>
+      <dd><strong>{{ ind.nb_partielles }}</strong>
+        <small>score calculé sur une partie des critères</small></dd>
+    </div>
+    <div class="env-plan-kpi is-meilleure">
+      <dt>Zone la plus favorable</dt>
+      <dd>{% if ind.meilleure %}<button type="button" class="env-plan-lien-zone" data-selectionner-zone="{{ ind.meilleure.id }}">{{ ind.meilleure.nom }}</button>
+        <small>{{ ind.meilleure.score|floatformat:1 }}/100 · {{ ind.meilleure.classe }}{% if ind.meilleure.partielle %} · évaluation partielle{% endif %}</small>{% else %}<strong>—</strong>
+        <small>aucune zone notée</small>{% endif %}</dd>
+    </div>
+  </dl>
+  {% endwith %}
+
+  {% if points_plan %}
+  <div class="env-plan-outils" data-outils-plan>
+    <div class="env-plan-recherche" role="search">
+      <label for="env-recherche-zone" class="env-plan-outil-libelle">Rechercher une zone</label>
+      <div class="env-plan-recherche-champ">
+        <svg class="env-plan-recherche-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16 L21 21"></path></svg>
+        <input type="search" id="env-recherche-zone" class="env-plan-recherche-saisie" autocomplete="off" spellcheck="false"
+               placeholder="Nom de la zone…" aria-describedby="env-recherche-etat" aria-controls="env-recherche-resultats"
+               data-recherche-zone>
+        <button type="button" class="env-plan-recherche-effacer" aria-label="Effacer la recherche" data-effacer-recherche hidden>×</button>
+        <ul id="env-recherche-resultats" class="env-plan-recherche-resultats" aria-label="Zones correspondantes" data-resultats-recherche hidden></ul>
+      </div>
+      <p id="env-recherche-etat" class="env-plan-recherche-etat" aria-live="polite" data-etat-recherche></p>
+    </div>
+    <div class="env-plan-selecteurs">
+      {% with f=plan.filtres %}
+      <label class="env-plan-selecteur"><span class="env-plan-outil-libelle">Végétation</span>
+        <select data-filtre-critere="vegetation">
+          <option value="">Toutes</option>
+          {% for o in f.vegetation %}<option value="{{ o.valeur }}">{{ o.libelle }} ({{ o.nombre }})</option>{% endfor %}
+        </select></label>
+      <label class="env-plan-selecteur"><span class="env-plan-outil-libelle">Risque</span>
+        <select data-filtre-critere="risque">
+          <option value="">Tous</option>
+          {% for o in f.risque %}<option value="{{ o.valeur }}">{{ o.libelle }} ({{ o.nombre }})</option>{% endfor %}
+        </select></label>
+      <label class="env-plan-selecteur"><span class="env-plan-outil-libelle">État de l'évaluation</span>
+        <select data-filtre-critere="etat">
+          <option value="">Tous</option>
+          {% for o in f.etat %}<option value="{{ o.valeur }}">{{ o.libelle }} ({{ o.nombre }})</option>{% endfor %}
+        </select></label>
+      {% endwith %}
+    </div>
+  </div>
+
+  <div class="env-plan-filtres">
+    {% with ind=plan.indicateurs %}
+    <p class="env-plan-comptes" data-synthese-filtres>
+      <span><strong data-compte="affichees">{{ points_plan|length }}</strong> zone(s) affichée(s) sur {{ points_plan|length }}</span>
+      <span><strong data-compte="evaluees">{{ ind.nb_evaluees }}</strong> évaluée(s)</span>
+      <span><strong data-compte="non-evaluees">{{ ind.nb_non_evaluees }}</strong> non évaluée(s)</span>
+    </p>
+    {% endwith %}
+    <ul class="env-eval-legende" aria-label="Légende et filtres des classes (nombre de zones correspondant aux autres filtres)" data-legende-plan>
+      {% for c in plan.legende %}
+      <li><button type="button" class="env-plan-filtre" aria-pressed="true" data-filtre-classe="{{ c.css }}"{% if not c.nombre %} disabled title="Aucune zone dans cette classe"{% endif %}><span class="env-pastille env-classe-{{ c.css }}"></span> {{ c.libelle }} <span class="env-plan-filtre-nombre">{{ c.nombre }}</span></button></li>
+      {% endfor %}
+      <li class="env-plan-info"><span class="env-pastille env-pastille-partielle"></span> Contour pointillé : évaluation partielle</li>
+      <li class="env-plan-info"><span class="env-pastille env-pastille-reelle"></span> Position réelle (si l'hexagone est écarté)</li>
+    </ul>
+    <p class="env-plan-filtre-etat" data-etat-filtre aria-live="polite">
+      <span data-etat-filtre-texte>Toutes les zones sont affichées. Cliquez sur une classe pour la masquer ou l'afficher.</span>
+      <button type="button" class="env-plan-tout-afficher" data-tout-afficher hidden>Tout afficher</button>
+    </p>
+  </div>
+
+  <div class="env-eval-plan-grille">
+    <figure class="env-eval-figure" data-figure-plan>
+      <div class="env-eval-defilement">
+      {% localize off %}
+      <svg viewBox="0 0 {{ plan.largeur }} {{ plan.hauteur }}" class="env-eval-svg" role="group"
+           aria-label="Plan schématique des zones, colorées selon leur classe" data-plan-zones>
+        <defs>
+          <pattern id="env-plan-nid" width="24" height="41.6" patternUnits="userSpaceOnUse">
+            <path class="env-plan-nid-trait" d="M12 0 L24 6.9 L24 20.8 L12 27.7 L0 20.8 L0 6.9 Z M12 27.7 L12 41.6"></path>
+          </pattern>
+          <radialGradient id="env-plan-lueur-verte" cx="22%" cy="28%" r="60%">
+            <stop offset="0" class="env-plan-stop-vert"></stop>
+            <stop offset="1" class="env-plan-stop-vert" stop-opacity="0"></stop>
+          </radialGradient>
+          <radialGradient id="env-plan-lueur-miel" cx="80%" cy="75%" r="55%">
+            <stop offset="0" class="env-plan-stop-miel"></stop>
+            <stop offset="1" class="env-plan-stop-miel" stop-opacity="0"></stop>
+          </radialGradient>
+          <linearGradient id="env-plan-relief" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"></stop>
+            <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            <stop offset="1" stop-color="#000000" stop-opacity="0.12"></stop>
+          </linearGradient>
+          <pattern id="env-plan-hachures" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="env-plan-hachures-fond"></rect>
+            <line x1="0" y1="0" x2="0" y2="6" class="env-plan-hachures-trait"></line>
+          </pattern>
+          <filter id="env-plan-ombre" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3B2A1A" flood-opacity="0.22"></feDropShadow>
+          </filter>
+        </defs>
+        <rect x="0" y="0" width="{{ plan.largeur }}" height="{{ plan.hauteur }}" rx="12" class="env-eval-fond"></rect>
+        <rect x="0" y="0" width="{{ plan.largeur }}" height="{{ plan.hauteur }}" rx="12" class="env-plan-nid" fill="url(#env-plan-nid)"></rect>
+        <rect x="0" y="0" width="{{ plan.largeur }}" height="{{ plan.hauteur }}" rx="12" fill="url(#env-plan-lueur-verte)"></rect>
+        <rect x="0" y="0" width="{{ plan.largeur }}" height="{{ plan.hauteur }}" rx="12" fill="url(#env-plan-lueur-miel)"></rect>
+
+        {# Feuillages décoratifs : aucune signification géographique. #}
+        <g class="env-plan-deco" aria-hidden="true">
+          <path transform="translate(14 {{ plan.deco_bas }}) rotate(-35)" d="M0 0 C 10 -12, 30 -12, 40 0 C 30 12, 10 12, 0 0 Z M0 0 L40 0"></path>
+          <path transform="translate({{ plan.deco_droite }} 16) rotate(160) scale(0.8)" d="M0 0 C 10 -12, 30 -12, 40 0 C 30 12, 10 12, 0 0 Z M0 0 L40 0"></path>
+        </g>
+
+        <g class="env-plan-nord" transform="translate({{ plan.nord.x }} {{ plan.nord.y }})" aria-hidden="true">
+          <circle r="14"></circle>
+          <path d="M0 -9 L5 4 L0 1 L-5 4 Z"></path>
+          <text x="0" y="-18" text-anchor="middle">N</text>
+        </g>
+
+        {% if plan.echelle.affichee %}
+        <g class="env-plan-echelle" transform="translate(20 {{ plan.deco_bas }})" data-echelle-plan>
+          <rect x="-8" y="-16" width="{{ plan.echelle.longueur_fond }}" height="24" rx="8"></rect>
+          <path d="M0 0 H{{ plan.echelle.longueur }} M0 -5 V0 M{{ plan.echelle.longueur }} -5 V0"></path>
+          <text x="{{ plan.echelle.longueur }}" y="1" dx="6">{{ plan.echelle.libelle }}</text>
+        </g>
+        {% endif %}
+
+        {# Position réelle des zones dont l'hexagone a été écarté pour rester lisible. #}
+        {% for p in points_plan %}{% if p.svg.deplace %}
+        <line class="env-plan-lien-reel" x1="{{ p.svg.ax }}" y1="{{ p.svg.ay }}" x2="{{ p.svg.cx }}" y2="{{ p.svg.cy }}" data-lien-zone="{{ p.id }}"></line>
+        <circle class="env-plan-position-reelle" cx="{{ p.svg.ax }}" cy="{{ p.svg.ay }}" r="3" data-position-reelle="{{ p.id }}"></circle>
+        {% endif %}{% endfor %}
+
+        {% for p in points_plan %}
+        <g class="env-eval-point env-classe-{{ p.css }}{% if p.partielle %} is-partielle{% endif %}"
+           data-zone="{{ p.id }}" style="--rang: {{ p.svg.rang }}" tabindex="0" role="button"
+           aria-label="{{ p.nom }} : {% if p.evaluation and p.evaluation.score is not None %}{{ p.svg.score }}/100, {{ p.evaluation.classe }}{% if p.partielle %}, évaluation partielle{% endif %}{% elif p.evaluation %}{{ p.evaluation.classe }}{% else %}non évaluée{% endif %}">
+          <g class="env-eval-jeton">
+            <polygon class="env-eval-halo" points="{{ p.svg.halo }}"></polygon>
+            <polygon class="env-eval-forme" points="{{ p.svg.forme }}"></polygon>
+            <polygon class="env-eval-relief" points="{{ p.svg.forme }}"></polygon>
+            {% if p.svg.score %}<text class="env-eval-score" x="{{ p.svg.cx }}" y="{{ p.svg.sy }}" font-size="{{ p.svg.taille_score }}" text-anchor="middle" aria-hidden="true">{{ p.svg.score }}</text>{% endif %}
+            <text class="env-eval-nom" data-env-sans-traduction font-size="{{ p.svg.taille_nom }}" text-anchor="middle" aria-hidden="true"{% if not p.svg.nom_complet %} data-nom-abrege{% endif %}>{% for l in p.svg.nom_lignes %}<tspan x="{{ p.svg.cx }}" y="{{ l.y }}">{{ l.texte }}</tspan>{% endfor %}</text>
+            <g class="env-eval-classe" aria-hidden="true">
+              <rect x="{{ p.svg.classe_x }}" y="{{ p.svg.classe_y }}" width="{{ p.svg.classe_l }}" height="{{ p.svg.classe_h }}" rx="{{ p.svg.classe_h }}"></rect>
+              <text x="{{ p.svg.cx }}" y="{{ p.svg.classe_ty }}" font-size="{{ p.svg.taille_classe }}" text-anchor="middle">{{ p.svg.classe }}</text>
+            </g>
+          </g>
+        </g>
+        {% endfor %}
+      </svg>
+      {% endlocalize %}
+      </div>
+      <div class="env-plan-infobulle" id="env-fiche-rapide" role="tooltip" hidden data-infobulle-plan></div>
+      <figcaption class="env-plan-legende-carte">
+        <p class="env-plan-indication">Carte indicative — positions géographiques relatives.</p>
+        <details class="env-plan-comprendre" data-comprendre-carte>
+          <summary>Comprendre la carte</summary>
+          <ul>
+            <li><strong>Positions :</strong> calculées à partir de la latitude et de la longitude de chaque zone,
+              sans fond de carte ; les distances relatives entre zones sont conservées.</li>
+            <li><strong>Hexagone :</strong> chaque zone est un point ; l'hexagone est un symbole de taille fixe,
+              il ne représente ni le contour réel ni la surface de la zone. Il affiche le score enregistré
+              (aucun score pour une zone non évaluée ou aux données insuffisantes), le nom et la classe.</li>
+            <li><strong>Survol ou premier toucher :</strong> fiche rapide de la zone ; clic ou second toucher : fiche détaillée.</li>
+            <li><strong>Hexagones décalés :</strong>
+              {% if plan.nb_deplacees %}{{ plan.nb_deplacees }} hexagone(s) légèrement écarté(s) pour rester lisible(s) quand des zones sont très proches.
+              {% else %}aucun sur ce plan ; un hexagone est écarté seulement si des zones très proches se chevaucheraient.{% endif %}</li>
+            <li><strong>Point relié :</strong> le petit point noir et son trait pointillé indiquent la position réelle
+              d'un hexagone décalé.</li>
+            <li><strong>Échelle :</strong>
+              {% if plan.echelle.affichee %}affichée car les positions restent exactes ({{ plan.echelle.libelle }}).
+              {% elif plan.echelle.motif %}<span data-echelle-masquee>{{ plan.echelle.motif }}</span>
+              {% else %}non affichée : il faut au moins deux zones à des positions distinctes.{% endif %}</li>
+            {% if nb_sans_position %}<li>{{ nb_sans_position }} zone(s) sans coordonnées ne sont pas placées.</li>{% endif %}
+          </ul>
+        </details>
+      </figcaption>
+    </figure>
+
+    <aside class="env-eval-fiche" aria-live="polite" data-fiche-zone>
+      <div class="env-plan-synthese" data-synthese-plan>
+        <h3>Synthèse de l'évaluation</h3>
+        <p>{{ points_plan|length }} zone(s) sur le plan, dont {{ nb_evaluees }} évaluée(s).</p>
+        <div class="env-plan-repartition" role="img"
+             aria-label="Répartition des zones par classe : {% for r in plan.repartition %}{{ r.libelle }} {{ r.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+          {% for r in plan.repartition %}<span class="env-classe-{{ r.css }}" style="flex-grow: {{ r.nombre }}" title="{{ r.libelle }} : {{ r.nombre }}"></span>{% endfor %}
+        </div>
+        <ul class="env-plan-repartition-legende">
+          {% for r in plan.repartition %}
+          <li><span class="env-pastille env-classe-{{ r.css }}"></span> {{ r.libelle }} <strong>{{ r.nombre }}</strong></li>
+          {% endfor %}
+        </ul>
+        <h4>Meilleures zones</h4>
+        {% if plan.meilleures %}
+        <ol class="env-plan-top" data-meilleures-zones>
+          {% for m in plan.meilleures %}
+          <li>
+            <button type="button" data-selectionner-zone="{{ m.id }}">
+              <span class="env-plan-top-rang">{{ forloop.counter }}</span>
+              <span class="env-plan-top-nom">{{ m.nom }}{% if m.partielle %} <small class="env-eval-partielle">partielle</small>{% endif %}</span>
+              <span class="badge env-classe-{{ m.css }}">{{ m.score|floatformat:1 }}</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="muted">Aucune zone notée pour l'instant.</p>
+        {% endif %}
+        <details class="env-plan-toutes" data-toutes-zones>
+          <summary>Toutes les zones ({{ points_plan|length }})</summary>
+          <ul>
+            {% for p in points_plan %}
+            <li>
+              <button type="button" data-ouvrir-zone="{{ p.id }}">
+                <span class="env-pastille env-classe-{{ p.css }}"></span>
+                <span class="env-plan-top-nom">{{ p.nom }}</span>
+                <span class="env-plan-toutes-score">{% if p.evaluation and p.evaluation.score is not None %}{{ p.evaluation.score|floatformat:1 }}{% elif p.evaluation %}—{% else %}non évaluée{% endif %}</span>
+              </button>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        <a class="env-eval-lien" href="#titre-classement">Voir le classement complet dans le tableau</a>
+        <p class="muted env-plan-aide">Cliquez sur une zone du plan (ou sélectionnez-la au clavier puis appuyez sur Entrée)
+          pour afficher son score, sa classe, sa complétude, sa fiabilité et ses principaux facteurs.
+          Sur écran tactile, un premier toucher affiche la fiche rapide, un second ouvre la fiche détaillée.
+          Flèches : zone suivante ou précédente ; Échap : retour à la synthèse.</p>
+      </div>
+    </aside>
+  </div>
+
+  {{ points_plan|json_script:"env-points-plan" }}
+  {% else %}
+  <div class="empty"><p>Aucune zone à afficher.</p></div>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="titre-classement">
+  <div class="panel-head">
+    <h2 id="titre-classement">{% include "includes/icon.html" with i="chart" %} Classement des zones</h2>
+  </div>
+  {% if lignes %}
+  <div class="table-scroll">
+    <table class="table env-eval-table">
+      <thead>
+        <tr>
+          <th scope="col">Zone</th>
+          <th scope="col">Score</th>
+          <th scope="col">Classe</th>
+          <th scope="col">Fiabilité</th>
+          <th scope="col">Complétude</th>
+          <th scope="col">Détails</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ligne in lignes %}
+        {% with e=ligne.evaluation zone=ligne.zone %}
+        <tr id="zone-{{ zone.pk }}" data-ligne-zone="{{ zone.pk }}">
+          <td>
+            <a href="{% url url_detail zone.pk %}">{{ zone.nomZone }}</a>
+            {% if e and not ligne.a_jour %}<br><small class="muted" data-a-recalculer>Données modifiées depuis le calcul</small>{% endif %}
+          </td>
+          <td class="num">{% if e and e.score is not None %}<strong>{{ e.score }}</strong>/100{% else %}—{% endif %}</td>
+          <td>
+            {% if e %}
+              <span class="badge {{ e.badge }} env-classe-{{ e.classe_css }}">{{ e.classe_libelle }}</span>
+              {% if e.partielle %}<br><small class="env-eval-partielle" data-partielle>Évaluation partielle : {{ e.completude|floatformat:0 }} % des critères</small>{% endif %}
+            {% else %}
+              <span class="badge is-neutral">Non évaluée</span>
+            {% endif %}
+          </td>
+          <td class="num">{% if e %}{{ e.fiabilite|floatformat:0 }} %{% else %}—{% endif %}</td>
+          <td class="num">{% if e %}{{ e.completude|floatformat:0 }} %{% else %}—{% endif %}</td>
+          <td>
+            {% if e %}
+            <details class="env-eval-details">
+              <summary>Critères et explication</summary>
+              {% if e.resume %}
+              <p class="env-fiche-resume" data-resume-zone>{{ e.resume.texte }}</p>
+              <div class="env-fiche-lectures" data-lectures-criteres>
+                <h4>Critères en bref</h4>
+                <ul class="env-lectures">
+                  {% for l in e.resume.criteres %}
+                  <li class="env-lecture is-{{ l.etat }}" data-critere="{{ l.nom }}">
+                    <span class="env-lecture-etat">{% if l.etat == "favorable" %}Atout{% elif l.etat == "intermediaire" %}Moyen{% elif l.etat == "defavorable" %}Frein{% else %}Non évalué{% endif %}</span>
+                    <span class="env-lecture-texte">{{ l.phrase }}{% if l.prudence %} <span class="env-lecture-prudence">{{ l.prudence }}</span>{% endif %}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% if e.resume.recommandations %}
+              <div class="env-fiche-reco">
+                <h4>Recommandations</h4>
+                <ul>{% for r in e.resume.recommandations %}<li>{{ r }}</li>{% endfor %}</ul>
+              </div>
+              {% endif %}
+              {% endif %}
+              <details class="env-fiche-detail" data-detail-analyse>
+              <summary>Voir le détail de l'analyse</summary>
+              <div class="env-fiche-detail-corps">
+              <table class="env-eval-criteres">
+                <thead><tr><th scope="col">Critère</th><th scope="col">Poids</th><th scope="col">Note</th><th scope="col">Détail</th></tr></thead>
+                <tbody>
+                  {% for c in e.criteres %}
+                  <tr class="{% if not c.disponible %}is-manquant{% endif %}">
+                    <td>{{ c.libelle }}</td>
+                    <td class="num">{{ c.poids }}</td>
+                    <td class="num">{% if c.note_pct is not None %}{{ c.note_pct }} %{% else %}non évalué{% endif %}</td>
+                    <td>{% if c.disponible %}{{ c.detail }}{% else %}<span class="muted">{{ c.motif_absence }}</span>{% endif %}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% if e.favorables %}<p><strong>Facteurs favorables :</strong> {{ e.favorables|join:", " }}.</p>{% endif %}
+              {% if e.defavorables %}<p><strong>Facteurs défavorables :</strong> {{ e.defavorables|join:", " }}.</p>{% endif %}
+              {% if e.manquants %}<p><strong>Données manquantes :</strong> {{ e.manquants|join:", " }}.</p>{% endif %}
+              {% if e.risques %}
+              <ul class="env-eval-risques">{% for r in e.risques %}<li>{{ r }}</li>{% endfor %}</ul>
+              {% endif %}
+              {% if e.climat %}
+              <p class="muted">
+                Référence climatique : réanalyse {{ e.climat.source_libelle }} {{ e.climat.periode }},
+                cellule à {{ e.climat.distance_km }} km du point de la zone.
+                {% if e.climat.ancienne %}<strong class="env-eval-partielle" data-reference-ancienne>Référence ancienne (terminée depuis plus de 15 ans).</strong>{% endif %}
+                L'écart d'altitude n'est pas évaluable (altitude de la zone non renseignée).
+              </p>
+              {% else %}
+              <p class="muted">Aucune référence climatique historique disponible pour cette zone.</p>
+              {% endif %}
+              <p class="env-eval-explication">{{ e.explication }}</p>
+              <p class="muted"><small>
+                Pondération {{ e.ponderation|lower }} · formule {{ e.version_formule }} ·
+                explication {{ e.source_explication|lower }} · calculé le {{ e.calculee_le|date:"j F Y à H:i" }}
+              </small></p>
+              </div>
+              </details>
+            </details>
+            {% else %}
+            <span class="muted">{% if peut_calculer %}Lancez le calcul pour évaluer cette zone.{% else %}Pas encore évaluée.{% endif %}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endwith %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><p>Aucune zone enregistrée.</p></div>
+  {% endif %}
+</section>
+
+{% comment %}Section technique affichée uniquement dans le back-office : le front-office
+   passe masquer_methode=True (les règles restent inchangées dans le code).{% endcomment %}
+{% if not masquer_methode %}
+<details class="env-methode" data-methode-evaluation>
+  <summary>Comprendre la méthode d'évaluation</summary>
+  <section class="panel env-methode-corps" aria-labelledby="titre-methode">
+  <div class="panel-head">
+    <h2 id="titre-methode">{% include "includes/icon.html" with i="note" %} Méthode de calcul</h2>
+  </div>
+  <p>Score sur 100, moyenne pondérée des critères disponibles (formule {{ version_formule }}, pondération experte) :</p>
+  <ul class="env-eval-poids">
+    {% for libelle, p in poids %}<li>{{ libelle }} : <strong>{{ p }}</strong></li>{% endfor %}
+  </ul>
+  <p>
+    Classes :
+    {% for seuil, libelle in seuils %}{{ libelle }} à partir de {{ seuil }}{% if not forloop.last %}, {% endif %}{% endfor %} ;
+    Peu favorable en dessous de {{ seuils|last|first }}.
+    Une donnée manquante n'est jamais comptée comme zéro : le critère est retiré du calcul.
+    Si moins de {{ completude_minimale|floatformat:0 }} % des pondérations sont disponibles, aucun score n'est attribué.
+    Le score est alors recalculé sur les seuls critères disponibles : une évaluation partielle peut
+    afficher un score élevé, à lire avec sa complétude (part des pondérations évaluées) et sa fiabilité
+    (complétude × fraîcheur du relevé). La fiabilité est un indicateur de confiance, pas une probabilité.
+    Un risque « Critique » plafonne le score à {{ plafond_critique }}/100.
+    Les critères climatiques proviennent uniquement de statistiques historiques de réanalyse (ERA5-Land en priorité,
+    sinon ERA5) couvrant au moins 10 ans, jamais des prévisions météo ; une référence terminée depuis plus de 15 ans
+    est signalée comme ancienne.
+  </p>
+  <p class="muted" data-parametres-provisoires>
+    Paramètres provisoires, à valider (ce ne sont pas des références scientifiques établies) : notes par type de
+    végétation, bornes de conditions de vol (20 à 60 % des heures de jour), formule et seuil des événements extrêmes
+    (60 jours de gel ou de forte chaleur par an, définitions du gel et de la forte chaleur à préciser), fraîcheur du
+    relevé (30 et 90 jours, coefficients 1 ; 0,7 ; 0,4).
+  </p>
+  </section>
+</details>
+{% endif %}

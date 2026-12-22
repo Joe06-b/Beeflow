@@ -1,0 +1,11 @@
+{% comment %}Zone présentée au juge : valeurs saisies uniquement, sans score (évite d'influencer le jugement).{% endcomment %}
+<article class="env-comparer-zone" data-zone-{{ cote }}="{{ zone.pk }}">
+  <h3>{{ zone.nomZone }}</h3>
+  <dl class="env-facts">
+    <div><dt>Floraison</dt><dd>{{ zone.get_niveauFloraison_display|default:"Non renseignée" }}</dd></div>
+    <div><dt>Végétation</dt><dd>{{ zone.get_typeVegetation_display|default:"Non renseignée" }}</dd></div>
+    <div><dt>Surface</dt><dd>{% if zone.surface %}{{ zone.surface }} ha{% else %}Non renseignée{% endif %}</dd></div>
+    <div><dt>Risque</dt><dd>{{ zone.get_niveauRisque_display|default:"Non renseigné" }}</dd></div>
+    <div><dt>Relevé</dt><dd>{{ zone.dateMesure|date:"j F Y" }}</dd></div>
+  </dl>
+</article>

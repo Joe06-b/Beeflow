@@ -5,6 +5,8 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/environnement.css' %}">{% endblock %}
 
 {% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
 <div class="page-detail">
 
   <nav class="breadcrumb env-bo-crumb" aria-label="Fil d'Ariane">
@@ -119,11 +121,7 @@
           <div>
             <dt>Score de qualité</dt>
             <dd>
-              {% if zone.scoreQualite is not None %}
-                <strong>{{ zone.scoreQualite }}/100</strong>
-              {% else %}
-                <span class="muted">Non calculé (fonctionnalité prévue ultérieurement)</span>
-              {% endif %}
+              {% include "frontoffice/environnementapp/_evaluation_resume.html" with url_evaluation="environnement_bo:evaluation" %}
             </dd>
           </div>
           <div>
@@ -186,5 +184,6 @@
     </aside>
   </div>
 
+</div>
 </div>
 {% endblock %}

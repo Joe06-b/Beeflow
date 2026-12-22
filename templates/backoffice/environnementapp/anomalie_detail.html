@@ -1,0 +1,109 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static %}
+
+{% block title %}Anomalie environnementale | BeeFlow administration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/environnement.css' %}">
+<link rel="stylesheet" href="{% static 'css/environnement_anomalies.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+<div class="env-racine env-racine-bo" data-env-racine>
+{% include "frontoffice/environnementapp/_preferences.html" with espace="bo" %}
+{% include "backoffice/environnementapp/_onglets.html" with onglet="anomalies" %}
+
+<header class="page-head env-ano-entete-bo">
+  <div>
+    <a href="{% url 'environnement_bo:anomalies' %}" class="env-ano-retour">{% include "includes/icon.html" with i="arrow-left" %} Retour aux anomalies</a>
+    <h1>{{ a.objet.get_mesure_display }} : situation inhabituelle</h1>
+    <p><span data-env-sans-traduction>{{ a.objet.zone.nomZone }}</span> · {% if a.episode %}Du {{ a.debut|date:"d/m/Y" }} au {{ a.fin|date:"d/m/Y" }}{% else %}Le {{ a.debut|date:"d/m/Y" }}{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'environnement_bo:detail' a.objet.zone_id %}" class="btn btn-ghost">{% include "includes/icon.html" with i="pin" %} Fiche de la zone</a>
+  </div>
+</header>
+
+<div class="grid-aside env-ano-detail">
+  <div class="stack">
+    {% include "frontoffice/environnementapp/_anomalie_corps.html" with espace="bo" %}
+
+    <section class="panel" aria-labelledby="titre-technique">
+      <div class="panel-head"><h2 id="titre-technique">{% include "includes/icon.html" with i="settings" %} Informations techniques</h2></div>
+      <dl class="env-facts env-ano-faits">
+        <div><dt>Identifiant</dt><dd data-env-sans-traduction>{{ a.objet.pk }}</dd></div>
+        <div><dt>Type de données</dt><dd>{{ a.objet.get_type_donnees_display }}</dd></div>
+        <div><dt>Source</dt><dd>{{ a.objet.get_source_observation_display }}{% if a.objet.modele_meteo %} (<span data-env-sans-traduction>{{ a.objet.modele_meteo }}</span>){% endif %}</dd></div>
+        {% if a.objet.modele %}
+        <div><dt>Modèle</dt><dd><a href="{% url 'environnement_bo:anomalies_modele_detail' a.objet.modele_id %}"><span data-env-sans-traduction>{{ a.objet.modele.cle_cellule }}</span> · v{{ a.objet.modele.version }}</a></dd></div>
+        {% endif %}
+        {% if a.objet.execution %}
+        <div><dt>Exécution</dt><dd>{{ a.objet.execution.get_type_display }} · {{ a.objet.execution.lancee_le|date:"d/m/Y H:i" }} · <span data-env-sans-traduction>{{ a.objet.execution.version_pipeline }}</span></dd></div>
+        <div><dt>Lancée par</dt><dd data-env-sans-traduction>{{ a.objet.execution.lancee_par|default:"—" }}</dd></div>
+        {% endif %}
+        {% if a.objet.bornes.seuils_scores %}
+        <div><dt>Seuils du score</dt><dd>Information {{ a.objet.bornes.seuils_scores.information|floatformat:3 }} · À vérifier {{ a.objet.bornes.seuils_scores.a_verifier|floatformat:3 }} · Importante {{ a.objet.bornes.seuils_scores.importante|floatformat:3 }}</dd></div>
+        {% endif %}
+        {% if a.objet.valeurs.methode_contributions %}
+        <div><dt>Calcul des contributions</dt><dd>{% if a.objet.valeurs.methode_contributions == "ablation" %}Ablation (neutralisation de chaque variable){% else %}Ampleur des écarts{% endif %}</dd></div>
+        {% endif %}
+        <div><dt>Donnée de test</dt><dd>{% if a.objet.donnee_de_test %}Oui{% else %}Non{% endif %}</dd></div>
+      </dl>
+      {% if a.source_explication == "groq" %}
+      <details class="env-ano-details"><summary>Explication automatique d'origine</summary><p>{{ a.objet.valeurs.explication_automatique }}</p></details>
+      {% endif %}
+      {% if a.objet.anomalie_precedente %}
+      <p class="muted">Cet épisode prolonge l'anomalie <a href="{% url 'environnement_bo:anomalie_detail' a.objet.anomalie_precedente_id %}">n° <span data-env-sans-traduction>{{ a.objet.anomalie_precedente_id }}</span></a> déjà signalée.</p>
+      {% endif %}
+      {% for s in suites %}
+      <p class="muted">Prolongée par l'anomalie <a href="{% url 'environnement_bo:anomalie_detail' s.pk %}">n° <span data-env-sans-traduction>{{ s.pk }}</span></a>.</p>
+      {% endfor %}
+    </section>
+  </div>
+
+  <aside class="stack">
+    <section class="panel env-ano-decision" id="decision" aria-labelledby="titre-decision">
+      <div class="panel-head"><h2 id="titre-decision">{% include "includes/icon.html" with i="check" %} Validation humaine</h2></div>
+      <p>Statut actuel : <span class="badge {{ a.css_statut }}">{{ a.objet.get_statut_display }}</span></p>
+      {% if peut_ecrire %}
+      <form method="post" action="{% url 'environnement_bo:anomalie_decision' a.objet.pk %}" class="env-ano-form-decision" data-ano-decision novalidate>
+        {% csrf_token %}
+        <fieldset>
+          <legend>Nouveau statut</legend>
+          {% for v, l in statuts %}
+          <label class="env-ano-radio"><input type="radio" name="statut" value="{{ v }}" required {% if forloop.first %}checked{% endif %}> {{ l }}</label>
+          {% endfor %}
+        </fieldset>
+        <label for="ano-commentaire">Commentaire <span class="muted" data-ano-commentaire-requis hidden>(obligatoire pour un rejet)</span></label>
+        <textarea id="ano-commentaire" name="commentaire" rows="3" maxlength="2000" aria-describedby="ano-commentaire-aide"></textarea>
+        <p id="ano-commentaire-aide" class="muted env-ano-aide">Un rejet (artefact) doit toujours être justifié. Chaque décision est ajoutée à l'historique.</p>
+        <p class="env-ano-erreur" data-ano-erreur role="alert" hidden>Un commentaire est obligatoire pour rejeter une anomalie.</p>
+        <button type="submit" class="btn btn-honey">{% include "includes/icon.html" with i="check" %} Enregistrer la décision</button>
+      </form>
+      {% else %}
+      <p class="muted">Seuls les administrateurs peuvent enregistrer une décision.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titre-historique">
+      <div class="panel-head"><h2 id="titre-historique">{% include "includes/icon.html" with i="history" %} Historique des décisions</h2></div>
+      {% if decisions %}
+      <ol class="env-ano-chronologie">
+        {% for d in decisions %}
+        <li>
+          <p><strong>{{ d.get_ancien_statut_display }} → {{ d.get_nouveau_statut_display }}</strong></p>
+          <p class="muted">{{ d.decidee_le|date:"d/m/Y H:i" }} · <span data-env-sans-traduction>{{ d.auteur }}</span></p>
+          {% if d.commentaire %}<p class="env-ano-commentaire" data-env-sans-traduction>{{ d.commentaire }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="muted">Aucune décision pour le moment.</p>{% endif %}
+    </section>
+  </aside>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if graphiques %}<script src="{% static 'vendor/chart.umd.js' %}"></script>{% endif %}
+<script src="{% static 'js/environnement/anomalies.js' %}?v=2" defer></script>
+{% endblock %}
