@@ -61,10 +61,16 @@ class PagesDuModuleTest(TestCase):
         html = self.client.get(reverse("environnement_bo:liste")).content.decode()
         debut = html.index("data-env-racine")
         # L'en-tête global précède la racine, le pied de page global la suit : ils ne sont ni traduits ni thématisés.
+        # Le projet peut fixer la langue de <html> (« fr » ou « fr-fr ») : le
+        # module, lui, ne la modifie jamais (sa langue reste sur sa racine).
         self.assertLess(html.index('class="main"'), debut)
+        self.assertLess(html.index('class="topbar"'), debut)
+        self.assertGreater(html.rindex('class="back-footer"'), debut)
         self.assertGreater(html.rindex("BeeFlow, administration"), debut)
         self.assertNotIn('dir="rtl"', html)
-        self.assertIn('<html lang="fr">', html)
+        self.assertRegex(html, r'<html lang="fr(-fr)?">')
+        self.assertEqual(html.count("<html"), 1)
+        self.assertEqual(html.count('class="back-footer"'), 1)
 
     def test_application_precoce_sans_flash(self):
         html = self.client.get(reverse("environnement:evaluation")).content.decode()

@@ -2167,10 +2167,25 @@ class CopyrightEvaluationBackOfficeTest(TestCase):
             self.assertNotIn("data-page-evaluation-bo", admin.get(reverse(autre)).content.decode())
 
     def test_pied_de_page_global_inchange(self):
+        # Le pied de page global reste celui du projet : le module ne le
+        # remplace pas. Ses libellés peuvent être traduits par le projet
+        # ({% translate %}), d'où les deux formes acceptées.
         from django.template.loader import get_template
         source = open(get_template("includes/backoffice_footer.html").origin.name, encoding="utf-8").read()
-        self.assertIn('<span>© {% now "Y" %} BeeFlow, administration</span>', source)
-        self.assertIn("<span>Version 2.0</span>", source)
+        self.assertIn('<footer class="back-footer">', source)
+        self.assertRegex(
+            source,
+            r'<span>© \{% now "Y" %\} BeeFlow, (administration|\{% translate "administration" %\})</span>',
+        )
+        self.assertRegex(source, r'<span>(Version 2\.0|\{% translate "Version 2\.0" %\})</span>')
+        # Aucun élément propre au module Environnement dans le gabarit global.
+        for propre_au_module in ("data-env", "environnement", "env-racine"):
+            self.assertNotIn(propre_au_module, source)
+        # Rendu en français : le texte attendu reste affiché.
+        html = client_admin("admin_pied_global").get(reverse("environnement_bo:liste")).content.decode()
+        self.assertEqual(html.count('class="back-footer"'), 1)
+        self.assertIn("BeeFlow, administration", html)
+        self.assertIn("Version 2.0", html)
 
 
 class LecturesFrontOfficeTest(TestCase):
