@@ -222,7 +222,8 @@
         // Date (back office)
         const dateElement = document.getElementById("currentDate");
         if (dateElement) {
-            dateElement.textContent = new Date().toLocaleDateString("fr-FR", {
+            const locale = document.documentElement.lang || "fr-FR";
+            dateElement.textContent = new Date().toLocaleDateString(locale, {
                 weekday: "long", day: "numeric", month: "long", year: "numeric"
             });
         }
@@ -322,18 +323,29 @@
         // Formulaire « Modifier mon compte » : vérifications avant envoi
         document.querySelectorAll("[data-account-form]").forEach(form => {
             const erreur = form.querySelector("[data-form-error]");
+            const messages = {
+                username: form.dataset.msgUsernameRequired || "Le nom d'utilisateur est obligatoire.",
+                email: form.dataset.msgEmailInvalid || "L'adresse e-mail n'est pas valide.",
+                telephone: form.dataset.msgPhoneRequired || "Le numéro de téléphone est obligatoire.",
+                telephoneFormat: form.dataset.msgPhoneInvalid || "Numéro de téléphone invalide (8 à 12 chiffres).",
+                birthDate: form.dataset.msgBirthDateRequired || "La date de naissance est obligatoire.",
+                gender: form.dataset.msgGenderRequired || "Veuillez sélectionner le sexe.",
+                currentPassword: form.dataset.msgCurrentPasswordRequired || "Saisissez votre mot de passe actuel pour enregistrer.",
+                newPasswordLength: form.dataset.msgNewPasswordLength || "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+                newPasswordMatch: form.dataset.msgNewPasswordMatch || "Les deux nouveaux mots de passe ne sont pas identiques."
+            };
             form.addEventListener("submit", e => {
                 const v = name => (form.elements[name] ? form.elements[name].value.trim() : "");
                 let msg = "";
-                if (!v("username")) msg = "Le nom d'utilisateur est obligatoire.";
-                else if (v("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) msg = "L'adresse e-mail n'est pas valide.";
-                else if (!v("telephone")) msg = "Le numéro de téléphone est obligatoire.";
-                else if (!/^\+?[0-9]{8,12}$/.test(v("telephone").replace(/\s+/g, ''))) msg = "Numéro de téléphone invalide (8 à 12 chiffres).";
-                else if (!v("date_naissance")) msg = "La date de naissance est obligatoire.";
-                else if (!v("sexe")) msg = "Veuillez sélectionner le sexe.";
-                else if (!v("old_password")) msg = "Saisissez votre mot de passe actuel pour enregistrer.";
-                else if (v("new_password1") && v("new_password1").length < 8) msg = "Le nouveau mot de passe doit contenir au moins 8 caractères.";
-                else if (v("new_password1") !== v("new_password2")) msg = "Les deux nouveaux mots de passe ne sont pas identiques.";
+                if (!v("username")) msg = messages.username;
+                else if (v("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) msg = messages.email;
+                else if (!v("telephone")) msg = messages.telephone;
+                else if (!/^\+?[0-9]{8,12}$/.test(v("telephone").replace(/\s+/g, ''))) msg = messages.telephoneFormat;
+                else if (!v("date_naissance")) msg = messages.birthDate;
+                else if (!v("sexe")) msg = messages.gender;
+                else if (!v("old_password")) msg = messages.currentPassword;
+                else if (v("new_password1") && v("new_password1").length < 8) msg = messages.newPasswordLength;
+                else if (v("new_password1") !== v("new_password2")) msg = messages.newPasswordMatch;
                 erreur.hidden = !msg;
                 erreur.innerHTML = msg ? icon("alert") + " " + msg : "";
                 if (msg) { e.preventDefault(); return; }

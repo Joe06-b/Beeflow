@@ -1,9 +1,10 @@
 {% extends "layouts/base_backoffice.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}BeeFlow | Statistiques des utilisateurs{% endblock %}
+{% block title %}BeeFlow | {% translate "Statistiques des utilisateurs" %}{% endblock %}
 
 {% block extra_css %}
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
 <link rel="stylesheet" href="{% static 'css/suivi_sanitaire.css' %}">
 <link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_list.css' %}">
 {% endblock %}
@@ -11,20 +12,20 @@
 {% block content %}
 <!-- Grande barre en marron du haut -->
 <section class="welcome">
-    <h1>Gestion des utilisateurs</h1>
-    <p>Tableau de bord statistique : effectifs, répartition des rôles, statuts et dynamique des inscriptions.</p>
+    <h1>{% translate "Gestion des utilisateurs" %}</h1>
+    <p>{% translate "Tableau de bord statistique : effectifs, répartition des rôles, statuts et dynamique des inscriptions." %}</p>
 </section>
 
 <!-- Onglets : Gestion des utilisateurs & Statistiques -->
 {% include "backoffice/Utilisateurs/_onglets.html" with onglet="stats" %}
 
 <!-- Cartes d'indicateurs KPIs -->
-<section class="kpis kpis-3 ss-kpis-2rows" aria-label="Indicateurs clés">
+<section class="kpis kpis-3 ss-kpis-2rows" aria-label="{% translate 'Indicateurs clés' %}">
     <div class="kpi">
         <span class="hex hex-honey">{% include "includes/icon.html" with i="users" %}</span>
         <div>
             <div class="kpi-value">{{ stats.total }}</div>
-            <div class="kpi-label">Utilisateurs enregistrés</div>
+            <div class="kpi-label">{% translate "Utilisateurs enregistrés" %}</div>
         </div>
     </div>
 
@@ -32,7 +33,7 @@
         <span class="hex">{% include "includes/icon.html" with i="check" %}</span>
         <div>
             <div class="kpi-value">{{ stats.nb_actifs }}<small> ({{ stats.taux_actifs }}%)</small></div>
-            <div class="kpi-label">Comptes actifs</div>
+            <div class="kpi-label">{% translate "Comptes actifs" %}</div>
         </div>
     </div>
 
@@ -40,7 +41,7 @@
         <span class="hex">{% include "includes/icon.html" with i="user-x" %}</span>
         <div>
             <div class="kpi-value">{{ stats.nb_inactifs|add:stats.nb_suspendus }}</div>
-            <div class="kpi-label">Comptes inactifs / suspendus</div>
+            <div class="kpi-label">{% translate "Comptes inactifs / suspendus" %}</div>
         </div>
     </div>
 
@@ -48,7 +49,7 @@
         <span class="hex">{% include "includes/icon.html" with i="hive" %}</span>
         <div>
             <div class="kpi-value">{{ stats.nb_apiculteurs }}<small> ({{ stats.taux_apiculteurs }}%)</small></div>
-            <div class="kpi-label">Apiculteurs</div>
+            <div class="kpi-label">{% translate "Apiculteurs" %}</div>
         </div>
     </div>
 
@@ -56,7 +57,7 @@
         <span class="hex">{% include "includes/icon.html" with i="box" %}</span>
         <div>
             <div class="kpi-value">{{ stats.nb_responsables }}</div>
-            <div class="kpi-label">Responsables prod. & stock</div>
+            <div class="kpi-label">{% translate "Responsables prod. & stock" %}</div>
         </div>
     </div>
 
@@ -64,7 +65,7 @@
         <span class="hex">{% include "includes/icon.html" with i="calendar" %}</span>
         <div>
             <div class="kpi-value">+{{ stats.nouveaux_30j }}</div>
-            <div class="kpi-label">Nouveaux (30 derniers jours)</div>
+            <div class="kpi-label">{% translate "Nouveaux (30 derniers jours)" %}</div>
         </div>
     </div>
 </section>
@@ -74,19 +75,19 @@
 <div class="grid-2" style="margin-top: 22px;">
     <section class="panel">
         <div class="panel-head">
-            <h2>{% include "includes/icon.html" with i="users" %} Répartition par rôle apicole</h2>
+            <h2>{% include "includes/icon.html" with i="users" %} {% translate "Répartition par rôle apicole" %}</h2>
         </div>
         <div class="ss-chart ss-chart-short">
-            <canvas id="chart-roles" role="img" aria-label="Nombre d'utilisateurs par rôle"></canvas>
+            <canvas id="chart-roles" role="img" aria-label="{% translate 'Effectif par rôle' %}"></canvas>
         </div>
     </section>
 
     <section class="panel">
         <div class="panel-head">
-            <h2>{% include "includes/icon.html" with i="alert" %} Répartition par statut de compte</h2>
+            <h2>{% include "includes/icon.html" with i="alert" %} {% translate "Répartition par statut de compte" %}</h2>
         </div>
         <div class="ss-chart ss-chart-short">
-            <canvas id="chart-statuts" role="img" aria-label="Nombre d'utilisateurs par statut"></canvas>
+            <canvas id="chart-statuts" role="img" aria-label="{% translate 'Effectif par statut' %}"></canvas>
         </div>
     </section>
 </div>
@@ -94,10 +95,10 @@
 <!-- Graphique : Évolution mensuelle -->
 <section class="panel" style="margin-top: 22px;">
     <div class="panel-head">
-        <h2>{% include "includes/icon.html" with i="chart" %} Dynamique des inscriptions (6 derniers mois)</h2>
+        <h2>{% include "includes/icon.html" with i="chart" %} {% translate "Dynamique des inscriptions (6 derniers mois)" %}</h2>
     </div>
     <div class="ss-chart">
-        <canvas id="chart-evolution" role="img" aria-label="Nouvelles inscriptions par mois"></canvas>
+        <canvas id="chart-evolution" role="img" aria-label="{% translate 'Nouvelles inscriptions par mois' %}"></canvas>
     </div>
 </section>
 
@@ -106,7 +107,7 @@
     <!-- Niveaux d'expérience & Spécialités -->
     <section class="panel">
         <div class="panel-head">
-            <h2>{% include "includes/icon.html" with i="note" %} Expérience des responsables</h2>
+            <h2>{% include "includes/icon.html" with i="note" %} {% translate "Expérience des responsables" %}</h2>
         </div>
         <ul class="ss-rank" style="margin-top: 14px;">
             {% for exp in stats.niveaux_exp %}
@@ -122,7 +123,7 @@
 
         {% if stats.top_specialites %}
         <div class="panel-head ss-mt">
-            <h2>{% include "includes/icon.html" with i="hive" %} Spécialités d'apiculteurs</h2>
+            <h2>{% include "includes/icon.html" with i="hive" %} {% translate "Spécialités d'apiculteurs" %}</h2>
         </div>
         <ul class="ss-rank" style="margin-top: 14px;">
             {% for s in stats.top_specialites %}
@@ -141,16 +142,16 @@
     <!-- Derniers utilisateurs enregistrés -->
     <section class="panel">
         <div class="panel-head">
-            <h2>{% include "includes/icon.html" with i="user" %} Dernières inscriptions</h2>
+            <h2>{% include "includes/icon.html" with i="user" %} {% translate "Dernières inscriptions" %}</h2>
         </div>
         <div class="table-scroll" style="margin-top: 14px; border: 1px solid var(--line-2); border-radius: var(--r);">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Utilisateur</th>
-                        <th>Rôle</th>
-                        <th>Statut</th>
-                        <th>Date</th>
+                        <th>{% translate "Utilisateur" %}</th>
+                        <th>{% translate "Rôle" %}</th>
+                        <th>{% translate "Statut" %}</th>
+                        <th>{% translate "Date" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -163,27 +164,27 @@
                         </td>
                         <td>
                             {% if u.role == 'admin' %}
-                                <span class="role-badge role-admin">Admin</span>
+                                <span class="role-badge role-admin">{% translate "Administrateur" %}</span>
                             {% elif u.role == 'apiculteur' %}
-                                <span class="role-badge role-apiculteur">Apiculteur</span>
+                                <span class="role-badge role-apiculteur">{% translate "Apiculteur" %}</span>
                             {% elif u.role == 'responsable' %}
-                                <span class="role-badge role-responsable">Responsable</span>
+                                <span class="role-badge role-responsable">{% translate "Responsable" %}</span>
                             {% endif %}
                         </td>
                         <td>
                             {% if u.statut == 'actif' %}
-                                <span class="badge lvl-actif">Actif</span>
+                                <span class="badge lvl-actif">{% translate "Actif" %}</span>
                             {% elif u.statut == 'inactif' %}
-                                <span class="badge lvl-inactif">Inactif</span>
+                                <span class="badge lvl-inactif">{% translate "Inactif" %}</span>
                             {% elif u.statut == 'suspendu' %}
-                                <span class="badge lvl-suspendu">Suspendu</span>
+                                <span class="badge lvl-suspendu">{% translate "Suspendu" %}</span>
                             {% endif %}
                         </td>
                         <td style="font-size: 13px; color: var(--muted);">{{ u.created_at|date:"d/m/Y" }}</td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="4" class="text-center" style="padding: 20px; color: var(--muted);">Aucun utilisateur récent</td>
+                        <td colspan="4" class="text-center" style="padding: 20px; color: var(--muted);">{% translate "Aucun utilisateur récent" %}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -194,15 +195,16 @@
 {% else %}
 <section class="panel empty" style="margin-top: 22px;">
     <span class="hex">{% include "includes/icon.html" with i="chart" %}</span>
-    <h3>Pas encore de données statistiques</h3>
-    <p>Les indicateurs et graphiques apparaîtront dès qu'un premier utilisateur sera inscrit.</p>
+    <h3>{% translate "Pas encore de données statistiques" %}</h3>
+    <p>{% translate "Les indicateurs et graphiques apparaîtront dès qu'un premier utilisateur sera inscrit." %}</p>
     <a href="{% url 'utilisateurs:ajouter' %}" class="btn btn-honey">
-        {% include "includes/icon.html" with i="plus" %} Ajouter un utilisateur
+        {% include "includes/icon.html" with i="plus" %} {% translate "Ajouter un utilisateur" %}
     </a>
 </section>
 {% endif %}
 
 {{ graphiques|json_script:"donnees-graphiques" }}
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}
 
 {% block extra_js %}
@@ -250,7 +252,7 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: { label: c => ` ${c.raw} utilisateur(s)` } }
+                    tooltip: { callbacks: { label: c => `{% translate 'Utilisateurs' %} : ${c.raw}` } }
                 },
                 scales: {
                     x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: GRILLE } },
@@ -280,7 +282,7 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: { label: c => ` ${c.raw} compte(s)` } }
+                    tooltip: { callbacks: { label: c => `{% translate 'Comptes' %} : ${c.raw}` } }
                 },
                 scales: {
                     x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: GRILLE } },
@@ -298,7 +300,7 @@
             data: {
                 labels: g.evolution.labels,
                 datasets: [{
-                    label: "Nouvelles inscriptions",
+                    label: "{% translate 'Inscriptions' %}",
                     data: g.evolution.data,
                     borderColor: SERIE_1,
                     backgroundColor: "rgba(233, 185, 73, 0.15)",
@@ -319,7 +321,7 @@
                         align: "start",
                         labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 14 }
                     },
-                    tooltip: { callbacks: { label: c => ` ${c.raw} nouvel/nouveaux inscrit(s)` } }
+                    tooltip: { callbacks: { label: c => `{% translate 'Inscriptions' %} : ${c.raw}` } }
                 },
                 scales: axes
             }

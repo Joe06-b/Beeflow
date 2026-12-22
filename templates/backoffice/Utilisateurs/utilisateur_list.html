@@ -1,17 +1,18 @@
 {% extends "layouts/base_backoffice.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}BeeFlow | Liste des utilisateurs{% endblock %}
+{% block title %}BeeFlow | {% translate "Liste des utilisateurs" %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_list.css' %}">
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_list.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
 <!-- Grande barre en marron du haut -->
 <section class="welcome">
-    <h1>Gestion des utilisateurs</h1>
-    <p>Consultez, filtrez et gérez les utilisateurs de BeeFlow.</p>
+    <h1>{% translate "Gestion des utilisateurs" %}</h1>
+    <p>{% translate "Consultez, filtrez et gérez les utilisateurs de BeeFlow." %}</p>
 </section>
 
 <!-- Onglets : Gestion des utilisateurs & Statistiques -->
@@ -21,45 +22,45 @@
 <form method="get" class="toolbar" role="search">
     <div class="search">
         {% include "includes/icon.html" with i="search" %}
-        <input type="text" name="username" placeholder="Rechercher (nom, e-mail...)" value="{{ request.GET.username|default:'' }}">
+        <input type="text" name="username" placeholder="{% translate 'Rechercher (nom, e-mail...)' %}" value="{{ request.GET.username|default:'' }}">
     </div>
 
     <!-- Filtre par Rôle -->
-    <select name="role" aria-label="Filtrer par rôle">
-        <option value="">Tous les rôles</option>
-        <option value="admin" {% if request.GET.role == 'admin' %}selected{% endif %}>Administrateur</option>
-        <option value="apiculteur" {% if request.GET.role == 'apiculteur' %}selected{% endif %}>Apiculteur</option>
-        <option value="responsable" {% if request.GET.role == 'responsable' %}selected{% endif %}>Responsable prod. & stock</option>
+    <select name="role" aria-label="{% translate 'Filtrer par rôle' %}">
+        <option value="">{% translate "Tous les rôles" %}</option>
+        <option value="admin" {% if request.GET.role == 'admin' %}selected{% endif %}>{% translate "Administrateur" %}</option>
+        <option value="apiculteur" {% if request.GET.role == 'apiculteur' %}selected{% endif %}>{% translate "Apiculteur" %}</option>
+        <option value="responsable" {% if request.GET.role == 'responsable' %}selected{% endif %}>{% translate "Responsable prod. & stock" %}</option>
     </select>
 
     <!-- Filtre par Sexe -->
-    <select name="sexe" aria-label="Filtrer par sexe">
-        <option value="">Tous les sexes</option>
-        <option value="homme" {% if request.GET.sexe == 'homme' %}selected{% endif %}>Homme</option>
-        <option value="femme" {% if request.GET.sexe == 'femme' %}selected{% endif %}>Femme</option>
+    <select name="sexe" aria-label="{% translate 'Filtrer par sexe' %}">
+        <option value="">{% translate "Tous les sexes" %}</option>
+        <option value="homme" {% if request.GET.sexe == 'homme' %}selected{% endif %}>{% translate "Homme" %}</option>
+        <option value="femme" {% if request.GET.sexe == 'femme' %}selected{% endif %}>{% translate "Femme" %}</option>
     </select>
 
     <!-- Filtre par Statut -->
-    <select name="statut" aria-label="Filtrer par statut">
-        <option value="">Tous les statuts</option>
-        <option value="actif" {% if request.GET.statut == 'actif' %}selected{% endif %}>Actif</option>
-        <option value="inactif" {% if request.GET.statut == 'inactif' %}selected{% endif %}>Inactif</option>
-        <option value="suspendu" {% if request.GET.statut == 'suspendu' %}selected{% endif %}>Suspendu</option>
+    <select name="statut" aria-label="{% translate 'Filtrer par statut' %}">
+        <option value="">{% translate "Tous les statuts" %}</option>
+        <option value="actif" {% if request.GET.statut == 'actif' %}selected{% endif %}>{% translate "Actif" %}</option>
+        <option value="inactif" {% if request.GET.statut == 'inactif' %}selected{% endif %}>{% translate "Inactif" %}</option>
+        <option value="suspendu" {% if request.GET.statut == 'suspendu' %}selected{% endif %}>{% translate "Suspendu" %}</option>
     </select>
 
     <!-- Tri -->
-    <select name="tri" aria-label="Trier par">
-        <option value="">Tri : Plus récents</option>
-        <option value="ancien" {% if request.GET.tri == 'ancien' %}selected{% endif %}>Plus anciens</option>
-        <option value="nom_asc" {% if request.GET.tri == 'nom_asc' %}selected{% endif %}>Nom (A → Z)</option>
-        <option value="nom_desc" {% if request.GET.tri == 'nom_desc' %}selected{% endif %}>Nom (Z → A)</option>
-        <option value="statut_asc" {% if request.GET.tri == 'statut_asc' or request.GET.tri_statut == 'asc' %}selected{% endif %}>Statut (A → Z)</option>
-        <option value="statut_desc" {% if request.GET.tri == 'statut_desc' or request.GET.tri_statut == 'desc' %}selected{% endif %}>Statut (Z → A)</option>
+    <select name="tri" aria-label="{% translate 'Trier par' %}">
+        <option value="">{% translate "Tri : Plus récents" %}</option>
+        <option value="ancien" {% if request.GET.tri == 'ancien' %}selected{% endif %}>{% translate "Plus anciens" %}</option>
+        <option value="nom_asc" {% if request.GET.tri == 'nom_asc' %}selected{% endif %}>{% translate "Nom (A → Z)" %}</option>
+        <option value="nom_desc" {% if request.GET.tri == 'nom_desc' %}selected{% endif %}>{% translate "Nom (Z → A)" %}</option>
+        <option value="statut_asc" {% if request.GET.tri == 'statut_asc' or request.GET.tri_statut == 'asc' %}selected{% endif %}>{% translate "Statut (A → Z)" %}</option>
+        <option value="statut_desc" {% if request.GET.tri == 'statut_desc' or request.GET.tri_statut == 'desc' %}selected{% endif %}>{% translate "Statut (Z → A)" %}</option>
     </select>
 
     <div class="toolbar-actions">
         <button type="submit" class="btn btn-dark">
-            {% include "includes/icon.html" with i="filter" %} Filtrer
+            {% include "includes/icon.html" with i="filter" %} {% translate "Filtrer" %}
         </button>
         {% if filtres_actifs %}
         <a href="{% url 'utilisateurs:liste' %}" class="icon-btn" title="Effacer tous les filtres" aria-label="Effacer les filtres">
@@ -80,14 +81,14 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Nom d'utilisateur</th>
-                    <th>Nom complet</th>
-                    <th>Email</th>
-                    <th>Téléphone</th>
-                    <th>Sexe</th>
-                    <th>Rôle</th>
-                    <th>Statut</th>
-                    <th>Date de création</th>
+                    <th>{% translate "Nom d'utilisateur" %}</th>
+                    <th>{% translate "Nom complet" %}</th>
+                    <th>{% translate "Email" %}</th>
+                    <th>{% translate "Téléphone" %}</th>
+                    <th>{% translate "Sexe" %}</th>
+                    <th>{% translate "Rôle" %}</th>
+                    <th>{% translate "Statut" %}</th>
+                    <th>{% translate "Date de création" %}</th>
                     <th class="text-center"><span class="sr-only">Actions</span>Actions</th>
                 </tr>
             </thead>
@@ -106,27 +107,27 @@
                     <td>{{ utilisateur.telephone|default:"—" }}</td>
                     <td>
                         {% if utilisateur.sexe == 'homme' %}
-                            Homme
+                            {% translate "Homme" %}
                         {% elif utilisateur.sexe == 'femme' %}
-                            Femme
+                            {% translate "Femme" %}
                         {% else %}
                             —
                         {% endif %}
                     </td>
                     <td>
                         {% if utilisateur.role == 'admin' %}
-                            <span class="role-badge role-admin">{% include "includes/icon.html" with i="lock" class="ico-sm" %} Admin</span>
+                            <span class="role-badge role-admin">{% include "includes/icon.html" with i="lock" class="ico-sm" %} {% translate "Admin" %}</span>
                         {% elif utilisateur.role == 'apiculteur' %}
-                            <span class="role-badge role-apiculteur">{% include "includes/icon.html" with i="hive" class="ico-sm" %} Apiculteur</span>
+                            <span class="role-badge role-apiculteur">{% include "includes/icon.html" with i="hive" class="ico-sm" %} {% translate "Apiculteur" %}</span>
                         {% elif utilisateur.role == 'responsable' %}
-                            <span class="role-badge role-responsable">{% include "includes/icon.html" with i="box" class="ico-sm" %} Responsable</span>
+                            <span class="role-badge role-responsable">{% include "includes/icon.html" with i="box" class="ico-sm" %} {% translate "Responsable" %}</span>
                         {% else %}
                             <span class="badge">{{ utilisateur.role }}</span>
                         {% endif %}
                     </td>
                     <td>
                         {% if utilisateur.statut == 'actif' %}
-                            <span class="badge lvl-actif">Actif</span>
+                            <span class="badge lvl-actif">{% translate "Actif" %}</span>
                         {% elif utilisateur.statut == 'inactif' %}
                             <span class="badge lvl-inactif">Inactif</span>
                         {% elif utilisateur.statut == 'suspendu' %}
@@ -185,4 +186,5 @@
     </nav>
     {% endif %}
 </div>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
 {% endblock %}

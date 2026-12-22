@@ -1,10 +1,10 @@
-{% with nom_admin=request.user.username|default:"Admin" %}
+{% load i18n %}{% with nom_admin=request.user.username|default:"Admin" %}
 <header class="topbar">
     <div class="topbar-left">
-        <button class="menu-toggle icon-btn" type="button" data-toggle-menu aria-label="Ouvrir le menu">
+        <button class="menu-toggle icon-btn" type="button" data-toggle-menu aria-label="{% translate 'Ouvrir le menu' %}">
             {% include "includes/icon.html" with i="menu" %}
         </button>
-        <h2 id="pageTitle">{{ page_title|default:"Tableau de bord" }}</h2>
+        <h2 id="pageTitle">{% if page_title %}{% translate page_title %}{% else %}{% translate "Tableau de bord" %}{% endif %}</h2>
     </div>
 
     <div class="topbar-right">
@@ -20,13 +20,13 @@
             <div class="account-menu" role="menu" hidden>
                 <div class="account-head">
                     <strong>{{ nom_admin }}</strong>
-                    <span>Administrateur</span>
+                    <span>{% translate "Administrateur" %}</span>
                 </div>
                 <button type="button" role="menuitem" data-modal-open="modal-compte">
-                    {% include "includes/icon.html" with i="edit" %} Modifier mon compte
+                    {% include "includes/icon.html" with i="edit" %} {% translate "Modifier mon compte" %}
                 </button>
                 <button type="button" role="menuitem" class="is-danger" data-modal-open="modal-supprimer-compte">
-                    {% include "includes/icon.html" with i="user-x" %} Supprimer mon compte
+                    {% include "includes/icon.html" with i="user-x" %} {% translate "Supprimer mon compte" %}
                 </button>
             </div>
         </div>
@@ -44,19 +44,18 @@
         {% csrf_token %}
         <div class="modal-body modal-center">
             <span class="hex modal-danger-icon">{% include "includes/icon.html" with i="user-x" %}</span>
-            <h2 id="modal-suppr-titre">Supprimer mon compte ?</h2>
-            <p class="muted">Le compte <strong>{{ nom_admin }}</strong> sera définitivement supprimé. Vous serez
-                déconnecté et ne pourrez plus accéder à l'administration.</p>
+            <h2 id="modal-suppr-titre">{% translate "Supprimer mon compte ?" %}</h2>
+            <p class="muted">{% translate "Le compte" %} <strong>{{ nom_admin }}</strong> {% translate "sera définitivement supprimé. Vous serez déconnecté et ne pourrez plus accéder à l'administration." %}</p>
             <div class="field">
-                <label for="del-mdp">Confirmez avec votre mot de passe</label>
-                <input class="bf-input" id="del-mdp" name="password" type="password" placeholder="Mot de passe" required
+                <label for="del-mdp">{% translate "Confirmez avec votre mot de passe" %}</label>
+                <input class="bf-input" id="del-mdp" name="password" type="password" placeholder="{% translate 'Mot de passe' %}" required
                     autocomplete="current-password">
             </div>
         </div>
         <div class="modal-foot">
-            <button type="button" class="btn btn-ghost" data-modal-close>Annuler</button>
+            <button type="button" class="btn btn-ghost" data-modal-close>{% translate "Annuler" %}</button>
             <button type="submit" class="btn btn-danger" disabled>{% include "includes/icon.html" with i="trash" %}
-                Supprimer mon compte</button>
+                {% translate "Supprimer mon compte" %}</button>
         </div>
     </form>
 </dialog>

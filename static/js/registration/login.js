@@ -217,7 +217,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabPassword = document.getElementById('tabPassword');
     const tabFace = document.getElementById('tabFace');
     const loginForm = document.getElementById('loginForm');
+    const browserCountryIn = document.getElementById('browserCountry');
+    const browserLocationIn = document.getElementById('browserLocation');
+    if (browserCountryIn || browserLocationIn) {
+        const fillGeo = (country, city, region) => {
+            if (browserCountryIn && country) browserCountryIn.value = country;
+            if (browserLocationIn) {
+                const parts = [city, region].filter(Boolean);
+                if (parts.length) browserLocationIn.value = parts.join(', ');
+            }
+        };
+        fetch('https://ipwho.is/')
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.success !== false && (data.country || data.city)) {
+                    fillGeo(data.country, data.city, data.region);
+                } else {
+                    return fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
+                        if (d && (d.country_name || d.city)) fillGeo(d.country_name, d.city, d.region);
+                    });
+                }
+            })
+            .catch(() => {
+                fetch('https://ipapi.co/json/')
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d && (d.country_name || d.city)) fillGeo(d.country_name, d.city, d.region);
+                    })
+                    .catch(() => {});
+            });
+    }
     const faceAuthPane = document.getElementById('faceAuthPane');
+    const authTabs = document.querySelector('.auth-tabs');
+    if (authTabs && authTabs.dataset.atoChallenge === 'true' && faceAuthPane) {
+        faceAuthPane.style.display = 'block';
+    }
 
     let activeMediaStream = null;
 

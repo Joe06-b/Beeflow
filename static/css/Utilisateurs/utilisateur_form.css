@@ -296,3 +296,18 @@
     background: var(--wax);
     border-color: var(--brown-2);
 }
+
+html[data-ss-theme="dark"] .user-rules li.is-ok {
+    background: rgba(63, 122, 74, 0.22);
+    color: #A3D9AC;
+}
+
+html[data-ss-theme="dark"] .user-rules li.is-pending {
+    background: rgba(224, 165, 38, 0.2);
+    color: #F7D57F;
+}
+
+html[data-ss-theme="dark"] .user-rules li.is-bad {
+    background: rgba(169, 60, 48, 0.22);
+    color: #F8B4AC;
+}

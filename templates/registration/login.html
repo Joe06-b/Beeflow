@@ -241,7 +241,8 @@
                 </div>
 
                 <!-- Sélecteur de méthode de connexion -->
-                <div class="auth-tabs" role="tablist">
+                <div class="auth-tabs" role="tablist" {% if ato_challenge %}data-ato-challenge="true"{% endif %}>
+                    {% if not ato_challenge %}
                     <button type="button" class="auth-tab active" id="tabPassword" role="tab" aria-selected="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="3" y="11" width="18" height="11" rx="3" />
@@ -249,7 +250,8 @@
                         </svg>
                         <span>Mot de passe</span>
                     </button>
-                    <button type="button" class="auth-tab" id="tabFace" role="tab" aria-selected="false">
+                    {% endif %}
+                    <button type="button" class="auth-tab {% if ato_challenge %}active{% endif %}" id="tabFace" role="tab" aria-selected="{% if ato_challenge %}true{% else %}false{% endif %}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path
                                 d="M7 3H5a2 2 0 00-2 2v2M17 3h2a2 2 0 012 2v2M3 17v2a2 2 0 002 2h2M21 17v2a2 2 0 01-2 2h-2" />
@@ -261,9 +263,12 @@
                     </button>
                 </div>
 
+                {% if not ato_challenge %}
                 <!-- Option 1 : Connexion par Identifiants -->
                 <form method="post" id="loginForm" autocomplete="off" novalidate>
                     {% csrf_token %}
+                    <input type="hidden" name="browser_country" id="browserCountry">
+                    <input type="hidden" name="browser_location" id="browserLocation">
 
                     <div class="field" id="fieldUsername">
                         <label for="username">
@@ -351,9 +356,10 @@
                         <div class="btn-ripple"></div>
                     </button>
                 </form>
+                {% endif %}
 
                 <!-- Option 2 : Connexion par Face ID -->
-                <div class="face-auth-pane" id="faceAuthPane" style="display:none;">
+                <div class="face-auth-pane" id="faceAuthPane" {% if not ato_challenge %}style="display:none;"{% endif %}>
                     <div class="face-guide-text">
                         <p>Placez votre visage face à la caméra pour vous connecter instantanément.</p>
                     </div>

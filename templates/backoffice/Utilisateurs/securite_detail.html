@@ -1,0 +1,78 @@
+{% extends "layouts/base_backoffice.html" %}
+{% load static i18n %}
+
+{% block title %}{% translate "Détail de la connexion" %} | BeeFlow{% endblock %}
+{% block extra_css %}
+{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/Utilisateurs/utilisateur_securite.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="welcome">
+    <h1>{% translate "Détail de la connexion" %}</h1>
+    <p>{% translate "Informations complètes de l'événement de sécurité" %} #{{ evenement.pk }}.</p>
+</section>
+
+<nav class="breadcrumb user-bo-crumb" aria-label="{% translate 'Fil d\'Ariane' %}">
+    <a href="{% url 'utilisateurs:securite' %}">
+        {% include "includes/icon.html" with i="arrow-left" %} {% translate "Retour à la sécurité" %}
+    </a>
+</nav>
+
+<section class="sec-panel">
+    <div class="sec-panel-head">
+        <h2>{% include "includes/icon.html" with i="lock" %} {{ evenement.nom_utilisateur }}</h2>
+        <span class="sec-badge {% if evenement.statut == 'normal' or evenement.statut == 'validee_faceid' %}is-good{% elif evenement.statut == 'en_attente_faceid' %}is-warn{% else %}is-bad{% endif %}">
+            {{ evenement.get_statut_display }}
+        </span>
+    </div>
+    <dl class="sec-detail-grid">
+        <div class="sec-detail-item">
+            <dt>{% translate "Date et heure" %}</dt>
+            <dd>{{ evenement.date_evenement|date:"d/m/Y à H:i:s" }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Utilisateur" %}</dt>
+            <dd>{{ evenement.nom_utilisateur }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Niveau de risque" %}</dt>
+            <dd>
+                {% if evenement.score is None %}
+                    <span class="sec-badge is-warn">Indisponible</span>
+                {% elif evenement.seuil is not None and evenement.score >= evenement.seuil %}
+                    <span class="sec-badge is-bad">Risque élevé</span>
+                {% else %}
+                    <span class="sec-badge is-good">Normal</span>
+                {% endif %}
+            </dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Empreinte IP (hash)" %}</dt>
+            <dd><code>{{ evenement.ip_hash|default:"—" }}</code></dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Appareil" %}</dt>
+            <dd>{{ evenement.appareil|default:"—" }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Navigateur" %}</dt>
+            <dd>{{ evenement.navigateur|default:"—" }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Système d'exploitation" %}</dt>
+            <dd>{{ evenement.os|default:"—" }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Pays" %}</dt>
+            <dd>{{ evenement.pays|default:"Non disponible (local)" }}</dd>
+        </div>
+        <div class="sec-detail-item">
+            <dt>{% translate "Emplacement" %}</dt>
+            <dd>{{ evenement.emplacement|default:"Non disponible (local)" }}</dd>
+        </div>
+    </dl>
+</section>
+{% include "frontoffice/suivi_sanitaire/_preferences.html" %}
+{% endblock %}

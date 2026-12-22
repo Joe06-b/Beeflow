@@ -376,7 +376,10 @@ class UtilisateurChangeForm(UserChangeForm):
 class PremiereConnexionForm(SetPasswordForm):
     face_data = forms.CharField(
         widget=forms.HiddenInput(),
-        required=False
+        required=True,
+        error_messages={
+            'required': "La configuration du Face ID est obligatoire pour activer votre compte."
+        }
     )
 
 

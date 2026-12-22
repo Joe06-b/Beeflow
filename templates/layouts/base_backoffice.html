@@ -1,9 +1,10 @@
-{% load static %}
+{% load static i18n %}{% get_current_language as LANGUE_ACTIVE %}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ LANGUE_ACTIVE }}"{% if LANGUE_ACTIVE == "ar" %} dir="rtl"{% endif %}>
 <head>
     {% include "includes/_head.html" %}
     <title>{% block title %}BeeFlow | Administration{% endblock %}</title>
+    {% if active_page == "dashboard" %}{% include "frontoffice/suivi_sanitaire/_preferences_tete.html" %}{% endif %}
     {% block extra_css %}{% endblock %}
 </head>
 <body class="backoffice" data-icons="{% static 'img/icons.svg' %}">
@@ -20,7 +21,7 @@
 
     {% include "includes/_toasts.html" %}
 
-    <script src="{% static 'js/beeflow.js' %}?v=9"></script>
+    <script src="{% static 'js/beeflow.js' %}?v=10"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

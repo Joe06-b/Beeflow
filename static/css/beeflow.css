@@ -456,6 +456,19 @@ button.profile:hover, .profile[aria-expanded="true"] { border-color: var(--line)
     background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg);
     animation: menu-in .18s ease-out;
 }
+/* En RTL, la sidebar fixe peut masquer le menu lorsqu'il déborde du contenu. */
+html[dir="rtl"] .main:has(.account-menu:not([hidden])) { z-index: 45; }
+html[dir="rtl"] .account-menu {
+    width: min(250px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+}
+html[dir="rtl"] body.backoffice .topbar .account { position: static; }
+html[dir="rtl"] body.backoffice .topbar .account-menu {
+    top: calc(100% - 4px);
+    right: auto;
+    left: 0;
+}
 .account-menu[hidden] { display: none; }
 .account-head { padding: 10px 12px 12px; border-bottom: 1px solid var(--line-2); margin-bottom: 6px; }
 .account-head strong { display: block; color: var(--propolis); }
@@ -619,3 +632,12 @@ button.profile-dark:hover, .profile-dark[aria-expanded="true"] { background: rgb
 .frontoffice .toasts { top: 84px; }
 .front-nav .account-menu a:not(.btn):hover { color: var(--propolis); }
 .front-nav .account-menu a.is-danger:hover { color: var(--bad); }
+
+.sidebar-foot {
+    margin-bottom: 64px;
+}
+
+html[data-ss-theme="dark"] .sidebar .menu a:hover {
+    background: rgba(233, 185, 73, 0.16);
+    color: #F7D57F;
+}

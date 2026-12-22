@@ -128,3 +128,64 @@ class HistoriqueUtilisateur(models.Model):
             action=action,
             changements=changements,
         )
+
+
+class StatutEvenementSecurite(models.TextChoices):
+    NORMAL = "normal", "Connexion normale"
+    EN_ATTENTE_FACEID = "en_attente_faceid", "En attente Face ID"
+    VALIDEE_FACEID = "validee_faceid", "Validée par Face ID"
+    AUTORISEE_ADMIN = "autorisee_admin", "Autorisée par l'administrateur"
+    REFUSEE_FACEID = "refusee_faceid", "Refusée (Face ID échoué)"
+    REFUSEE_SANS_FACEID = "refusee_sans_faceid", "Refusée (Face ID non configuré)"
+    APPAREIL_BLOQUE = "appareil_bloque", "Appareil bloqué"
+    EXPIREE = "expiree", "Expirée"
+
+
+class EvenementSecurite(models.Model):
+    utilisateur = models.ForeignKey(
+        Utilisateur,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="evenements_securite",
+    )
+    nom_utilisateur = models.CharField(max_length=150)
+    statut = models.CharField(
+        max_length=30,
+        choices=StatutEvenementSecurite.choices,
+        db_index=True,
+    )
+    score = models.FloatField(null=True, blank=True)
+    seuil = models.FloatField(null=True, blank=True)
+    ip_hash = models.CharField(max_length=64, blank=True)
+    navigateur = models.CharField(max_length=50, blank=True)
+    os = models.CharField(max_length=50, blank=True)
+    appareil = models.CharField(max_length=50, blank=True)
+    pays = models.CharField(max_length=100, blank=True)
+    emplacement = models.CharField(max_length=100, blank=True)
+    details_features = models.JSONField(default=dict, blank=True)
+    date_evenement = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        db_table = "evenement_securite"
+        ordering = ["-date_evenement", "-id"]
+        verbose_name = "Événement de sécurité"
+        verbose_name_plural = "Événements de sécurité"
+
+    def __str__(self):
+        return f"{self.nom_utilisateur} — {self.get_statut_display()}"
+
+
+class AppareilBloque(models.Model):
+    ip_hash = models.CharField(max_length=64, blank=True, db_index=True)
+    navigateur = models.CharField(max_length=50, blank=True)
+    os = models.CharField(max_length=50, blank=True)
+    appareil = models.CharField(max_length=50, blank=True)
+    date_blocage = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "appareil_bloque"
+        unique_together = ("ip_hash", "navigateur", "os", "appareil")
+
+    def __str__(self):
+        return f"{self.appareil} · {self.navigateur} ({self.os})"
